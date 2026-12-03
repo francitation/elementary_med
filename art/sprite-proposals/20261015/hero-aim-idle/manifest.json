@@ -1,0 +1,19 @@
+{
+  "source": "assets/story/story-hero-actions-v1.png",
+  "aimFrame": 11,
+  "frames": 8,
+  "frameWidth": 64,
+  "frameHeight": 64,
+  "delayMs": 120,
+  "bodyOffsetY": [
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0
+  ],
+  "feetFixedFromY": 58
+}

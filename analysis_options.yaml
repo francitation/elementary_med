@@ -1,0 +1,10 @@
+include: package:flutter_lints/flutter.yaml
+analyzer:
+  exclude:
+    - build_today/**
+    - .tools/**
+    - lib/data/database.g.dart
+    - build/**
+    - android/**
+    - integration_test/**
+    - third_party/**

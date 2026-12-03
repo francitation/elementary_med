@@ -1,0 +1,4 @@
+interface:
+  display_name: "Elementary•med Explorar"
+  short_description: "Fichas médicas de fármacos y laboratorio"
+  default_prompt: "Usa $elementarymed-explorar para crear una ficha médica bien fundamentada."

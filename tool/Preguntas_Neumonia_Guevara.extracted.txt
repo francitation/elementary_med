@@ -1,0 +1,552 @@
+Preguntas de Neumonía
+Recopilación de preguntas clínicas para practicar reconocimiento y conducta. Se incluyen subtipos de neumonía, diagnóstico etiológico, tratamiento y complicaciones pleurales. Las respuestas reproducen la pauta histórica del banco y las explicaciones se presentan solo cuando constan en el PDF.
+Fuentes y criterio
+Libro de banco de preguntas MEDICINA INTERNA(3).docx: clave vinculada por sección, prueba y número. GUEVARA 100% REAL FULL NO FAKE(2).pdf: respuesta explícita en la revisión del intento; página física del PDF. Se excluyeron menciones incidentales de neumonía cuando la decisión evaluada correspondía a otra materia.
+Neumonía adquirida en la comunidad y evaluación
+Pregunta 1
+La conducta más adecuada ante un paciente diagnosticado de neumonía ATS 1, que no responde al tratamiento con amoxicilina oral, luego de 72 horas, es:
+A. Mantener el tratamiento con amoxicilina y reevaluar en 24 horas
+B. Iniciar tratamiento con amoxicilina + ácido clavulánico
+C. Hospitalizar y solicitar radiografía de tórax
+D. Solicitar cultivo de expectoración con antibiograma
+E. Iniciar tratamiento con moxifloxacino oral
+Respuesta del banco: C. Hospitalizar y solicitar radiografía de tórax
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, CARDIOLOGÍA, prueba 5, pregunta 4
+Pregunta 2
+Los niños con fibrosis quística suelen contraer neumonías causadas por:
+A. Mycoplasma pneumoniae
+B. Legionella peumoniae
+C. Streptococcus pneumoniae
+D. Peudomona aureginosa
+E. Streptococcus pyogenes
+Respuesta del banco: D. Peudomona aureginosa
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 2, pregunta 9
+Pregunta 3
+Un paciente de 65 años, fumador de 20 cigarrillos al día, ha presentado 4 episodios de neumonía en los últimos 6 meses, que han respondido bien al tratamiento antibiótico, todos ellos localizados en el lóbulo inferior izquierdo. El examen físico no aporta mayor información. El diagnóstico más probable es:
+A. Bronquitis crónica
+B. EPOC
+C. Cáncer bronquial
+D. Bronquiectasias
+E. Fibrosis pulmonar
+Respuesta del banco: C. Cáncer bronquial
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 5
+Pregunta 4
+Un paciente de 58 años presenta al mismo tiempo una neumonía neumocócica y una infección urinaria por Escherichia coli sensible. ¿Qué tratamiento antibiótico sería más recomendable?
+A. Ciprofloxacino
+B. Ceftriaxona
+C. Metronidazol
+D. Moxifloxacino
+E. Gentamicina
+Respuesta del banco: B. Ceftriaxona
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, GASTROENTEROLOGÍA, prueba 3, pregunta 10
+Pregunta 5
+Una paciente de 30 años presenta un cuadro de tos con expectoración, asociada a fiebre y disnea, de 3 días de evolución y cuyos síntomas han ido empeorando. Al examen físico se aprecia bastante taquipneica y se auscultan crépitos en la base pulmonar derecha y en la mitad superior del campo pulmonar izquierdo. Se solicita radiografía de tórax que es compatible con una neumonía multilobar, con compromiso de los lóbulos medio e inferior derecho y superior izquierdo. El tratamiento antibiótico más adecuado es:
+A. Amoxicilina
+B. Amoxicilina más ácido clavulánico
+C. Ceftriaxona
+D. Ceftriaxona + levofloxacino
+E. Gentamicina + vancomicina
+Respuesta del banco: B. Amoxicilina más ácido clavulánico
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 4, pregunta 7
+Pregunta 6
+Una paciente está hospitalizada hace 10 horas por una neumonía del lóbulo inferior izquierdo, adquirida en la comunidad, ATS III, con fiebre hasta 41,5°C y escasos requerimientos de oxígeno. Su presión arterial es 120/80 mmHg y su pulso es de 100 lpm. Se solicitan tres hemocultivos y se inicia tratamiento con ceftriaxona, de los que uno de ellos resulta positivo para Staphilococcus aureus, mientras que los otros 2 resultan negativos. La conducta más adecuada es:
+A. Iniciar vancomicina y supender la ceftriaxona
+B. Iniciar cefazolina y suspender la ceftriaxona
+C. Agregar vancomicina al tratamiento con ceftriaxona
+D. Agregar cloxacilina al tratamiento con ceftriaxona
+E. Mantener la ceftriaxona, ya que muy probablemente se trata de contaminación de la muestra
+Respuesta del banco: D. Agregar cloxacilina al tratamiento con ceftriaxona
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 5, pregunta 6
+Pregunta 7
+Un paciente cursando una neumonía grave, con insuficiencia respiratoria y necesidad de ventilación mecánica debe ser tratado con:
+A. Ceftriaxona sola
+B. Ceftazidina + vancomicina
+C. Cefotaximo + clindamicina
+D. Vancomicina + ampicilina
+E. Claritromicina + cefalosporina de tercera generación
+Respuesta del banco: B. Ceftazidina + vancomicina
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 6, pregunta 20
+Pregunta 8
+¿Qué tratamiento antibiótico indicaría a un adulto mayor postrado, que cursa simultáneamente con una infección urinaria y una neumonía adquirida en la comunidad ATS II, que se niega a ser hospitalizado?
+A. Clindamicina
+B. Claritromicina
+C. Moxifloxacino
+D. Amoxicilina + ácido clavulánico
+E. Cefuroximo
+Respuesta del banco: E. Cefuroximo
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 11, pregunta 15
+Pregunta 9
+Un paciente de 29 años, alérgico a la penicilina, sin patologías pulmonares de base, es diagnosticado deuna neumonía del lóbulo inferior izquierdo, mediante una radiografía de tórax. Está en buenas condiciones,eupneico, aunque se siente decaído y presenta abundante tos. Su saturación arterial de oxígeno es normal.¿Qué antibiótico es más adecuado para su tratamiento?
+A. Azitromicina
+B. Moxifloxacino
+C. Ceftriaxona
+D. Clindamicina
+E. Cefadroxilo
+Respuesta del banco: A. Azitromicina
+Explicación original: Tiene una neumonía sin signos de gravedad, por lo que no requiere hospitalización y debe ser manejadoambulatoriamente. Es una neumonía típica, por lo que, si no fuera alérgico, debería tratarse conamoxicilina, pero por ser alérgico a la penicilina, se debe tratar con macrólidos. El moxifloxacino también esuna respuesta aceptable, pero tiene una cobertura mayor a lo necesario, por lo que no es de elección.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 12–13
+Pregunta 10
+Un paciente de 70 años, con antecedente de haber presentado un shock anafiláctico conamoxicilina, presenta un cuadro de tos, asociado a fiebre y expectoración, con dolor torácico,que aumenta al respirar. Al examen físico presenta FC: 75x', PA: 120/80 mmHg, FR: 15x',saturación arterial de O2: 96%, examen pulmonar con crepitaciones pulmonares en la basederecha, examen cardiaco normal. Se solicita una radiografía de tórax, que se muestra acontinuación: ¿Qué antibiótico es el más adecuado?
+A. Ceftriaxona
+B. Amoxicilina + ácido clavulánico
+C. Azitromicina
+D. Clindamicina
+E. Ciprofloxacino
+Respuesta del banco: C. Azitromicina
+Explicación original: Tiene una neumonía de tratamiento ambulatorio, en adulto mayor (en teoría sería amoxicilina-clavulánico), pero por ser alérgico, de elección será un macrólido.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 3, página PDF 74
+Pregunta 11
+Un paciente de 9 años presenta un cuadro de tos de 2 semanas de evolución, asociado arinorrea escasa. En los últimos días la tos ha aumentado y se ha agregado disnea de esfuerzo.Al examen físico se auscultan sibilancias bilaterales, espiratorias y algunos crépitos. Se solicitaradiografía, que se muestra a continuación: ¿Cuál es la conducta más adecuada?
+A. Iniciar tratamiento sintomático
+B. Iniciar amoxicilina oral
+C. Iniciar azitromicina oral
+D. Iniciar tratamiento con corticoides inhalados cada 12 horas y salbutamol inhalado SOS
+E. Solicitar ecocardiografía
+Respuesta del banco: C. Iniciar azitromicina oral
+Explicación original: Es una neumonía atípica por Mycoplasma, tanto por la clínica arrastrada en un escolar, conobstrucción, como por lo que se alcanza a ver en la radiografía (patrón intersticial, mayor en lasbases). Se trata con macrólidos (azitromicina) o con levofloxacino (en niños no se recomiendanlas quinolonas).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 245
+Pregunta 12
+Un niño de 5 años presenta un cuadro de tos con expectoración mucopurulenta de 3 días deevolución, asociado a fiebre y malestar general. Al examen físico se aprecia en buenascondiciones generales, saturando 96% con FiO2 ambiental. Se auscultan crepitaciones en ellóbulo inferior izquierdo. Se solicita una radiografía de tórax, que muestra una imagen de rellenode todo el lóbulo inferior izquierdo. El tratamiento más adecuado es:
+A. Sintomático
+B. Amoxicilina
+C. Ceftriaxona
+D. Clindamicina
+E. Manejo broncoscópico
+Respuesta del banco: B. Amoxicilina
+Explicación original: Tiene una neumonía del lóbulo inferior izquierdo. Por condensar en un lóbulo, el agente másprobable es un neumococo. Además, por no tener criterios de gravedad (satura bien, etc.), sepuede tratar ambulatoriamente, con amoxicilina v.o.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 2, página PDF 279
+Pregunta 13
+Un paciente de 70 años es diagnosticado de una neumonía del lóbulo inferior derecho, mediante unaradiografía. Al examen físico está en buenas condiciones, satura 96% a FiO2 ambiental y sus signos vitalesson normales. ¿Qué antibiótico es más adecuado para el tratamiento de este paciente?
+A. Clindamicina
+B. Ceftriaxona
+C. Amoxicilina
+D. Amoxicilina + ácido clavulánico
+E. Azitromicina
+Respuesta del banco: D. Amoxicilina + ácido clavulánico
+Explicación original: Es una neumonía adquirida en la comunidad, sin criterios de severidad, por lo que no requierehospitalización. Se deben indicar antibióticos orales y por tener más de 65 años, de elección es laamoxicilina con ácido clavulánico (ya que cubre bien Haemophilus). La azitromicina también es unarespuesta correcta, ya que cubre perfectamente todos los gérmenes, pero por regla general, la primeralínea es la amoxicilina-clavulánico y los macrólidos solo se indican en pacientes alérgicos o con neumoníaspor atípicos (ej. Mycoplasma). Si hubiese tenido menos de 65 años, la respuesta hubiese sido amoxicilina.Si hubiese estado más grave, con indicación de hospitalización, habría sido correcta la ceftriaxona.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 349
+Pregunta 14
+Un paciente, cursando una neumonía neumocócica, con antecedente de insuficiencia cardíaca, evolucionacon franco deterioro del estado general. En su examen físico destaca PA: 70/30 mmHg y FC: 130 lpm. Serealiza monitorización invasiva, constatándose una marcada disminución de la resistencia vascularperiférica. El diagnóstico más probable es:
+A. Shock séptico
+B. Shock hipovolémico
+C. Shock cardiogénico
+D. Shock anafiláctico
+E. Shock medular
+Respuesta del banco: A. Shock séptico
+Explicación original: La marcada disminución de la RVP es diagnóstica de un shock vasodilatador, que incluye al séptico,medular y anafiláctico. Tanto shock hipovolémico, como cardiogénico tienen elevada la RVP.Por la infección de base, lo más probable es que sea séptico. Si hubiese recibido un fármaco yevolucionado con urticaria y angioedema, sería anafiláctico. Asimismo, el antecedente de trauma medularsugiere shock medular.Vale la pena recordar que en contexto de una infección, lo más frecuente es que se trate de un shockhipovolémico, por lo que la primera medida es siempre dar el SF y solo si no responde, se asume que esséptico y se inicia la noradrenalina.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Cardiología 2.2, página PDF 390
+Pregunta 15
+Un paciente cursando una neumonía grave, presenta los siguientes gases arteriales:PaO2: 55 mmHg, PaCO2: 58 mmHg, pH: 7,28. El diagnostico gasométrico es:
+A. Insuficiencia respiratoria global con acidosis respiratoria
+B. Insuficiencia respiratoria parcial con acidosis respiratoria
+C. Insuficiencia respiratoria global con acidosis metabólica
+D. Insuficiencia respiratoria parcial con acidosis metabólica
+E. Error de la muestra, con toma de gases venosos
+Respuesta del banco: A. Insuficiencia respiratoria global con acidosis respiratoria
+Explicación original: Tiene la PaO2 menor a 60, por lo que tiene una insuficiencia respiratoria. La PaCO2 es mayor a 49, por loque hay una hipercarbia grave y por tanto la insuficiencia respiratoria es de tipo global. Finalmente, tiene elpH bajo (menor a 7,36), lo que asociado al CO2 alto, es una acidosis respiratoria.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 419
+Pregunta 16
+La asociación de matidez, crepitaciones y broncofonía, en un lóbulo pulmonar, sugiere un(a):
+A. Derrame pleural
+B. Neumotórax
+C. Neumonía
+D. Cuerpo extraño
+E. Atelectasia
+Respuesta del banco: C. Neumonía
+Explicación original: El derrame tiene matidez, disminución del MP.El neumotórax tiene hipersonoridad y disminución del MP.La neumonía tiene todo lo descrito.El CE tiene clínica obstructiva (disminución del MP, sibilancias e hipersonoridad), pero localizada en unazona o de atelectasia.La atelectasia tiene una clínica similar a la neumonía, con la única diferencia que suele presentardisminución de las vibraciones vocales (la neumonía las aumenta y tiene broncofonía), salvo excepciones.Además, puede desviar la tráquea o el mediastino hacia ipsilateral.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 423
+Pregunta 17
+Un paciente de 30 años presenta un cuadro de fiebre y tos con expectoración, asociado a malestar generalintenso y disnea. Al examen físico está taquipneico con 35 rpm, satura 85% a FiO2 ambiental y seauscultan crepitaciones en la base pulmonar derecha. Se solicita una radiografía de tórax, que muestra unaimagen de condensación de los lóbulos medio y superior derecho. El tratamiento más adecuado es:
+A. Clindamcicina
+B. Ceftriaxona
+C. Amoxicilina
+D. Amoxicilina + ácido clavulánico
+E. Moxifloxacino
+Respuesta del banco: B. Ceftriaxona
+Explicación original: Tiene una neumonía adquirida en la comunidad (NAC). Por CURB-65 tiene solo 1 punto (FR mayor a 30),sin embargo, no es posible manejarlo de manera ambulatoria, ya que 1. Satura apenas 85% (recordar quebajo 90%, suele haber una PaO2 menor a 60 mmHg, es decir, suele estar en insuficiencia respiratoria) y 2.Tiene compromiso de 2 lóbulos.Por tanto, se debe hospitalizar y tratar con ceftriaxona endovenosa, que es el antibiótico de elección parael manejo de las neumonías graves en los adultos (los niños se tratan sin problemas con ampicilina openicilina endovenosa, aunque también se pueden tratar con ceftriaxona).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 424–425
+Pregunta 18
+Un paciente de 59 años, diagnosticado de fibrosis pulmonar, consulta por fiebre hasta 38,6°C, asociado amalestar general y tos con expectoración mucopurulenta. Al examen físico se encuentra en buenascondiciones, satura 95% a FiO2 ambiental y tiene una frecuencia cardíaca de 90x'. El examen pulmonarmuestra crepitaciones difusas, compatibles con su patología de base. Se solicita una radiografía de tóraxque muestra imágenes compatibles con fibrosis pulmonar, asociadas a una zona de relleno alveolar en ellóbulo superior izquierdo. ¿Cuál es la conducta más adecuada?
+A. Indicar tratamiento ambulatorio con amoxicilina
+B. Indicar tratamiento ambulatorio con amoxicilina más ácido clavulánico
+C. Indicar tratamiento endovenoso con ceftriaxona
+D. Indicar tratamiento endovenoso con ceftazidima más clindamicina
+E. Indicar tratamiento endovenoso con ceftriaxona más metronidazol
+Respuesta del banco: B. Indicar tratamiento ambulatorio con amoxicilina más ácido clavulánico
+Explicación original: Es una neumonía, en un paciente en buenas condiciones generales, sin criterios de hospitalización. Portanto debe ser manejado de manera ambulatoria. Por tener de base una patología pulmonar, el tratamientode elección es la amoxicilina más ácido clavulánico (cubrir además Haemophilus: en mayores de 65 años yen patología pulmonar).La amoxicilina sola habría sido la respuesta, si no tuviese la fibrosis pulmonar.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 426; GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final USS Capítulo 1 con nota, página PDF 1028
+Pregunta 19
+Identifique la asociación CORRECTA entre la patología y el mecanismo de hipoxemia:
+A. Alteración neuromuscular - Trastorno V/Q
+B. Neumonía - Shunt
+C. EPOC - Trastorno de la Difusión
+D. Fibrosis pulmonar - Hipoventilación
+E. Tromboembolismo pulmonar - Shunt
+Respuesta del banco: B. Neumonía - Shunt
+Explicación original: Las neumonías producen hipoxemia principalmente por el mecanismo de shunt o cortocircuito. Por ello esque no responden bien a oxígeno y toda neumonía con insuficiencia respiratoria asociada, deberíaconectarse al ventilador mecánico, en lugar de simplemente administrar oxígeno. Respecto a las demás:Alteración neuromuscular - Hipoventilación.EPOC - Trastorno V/Q (se afecta la ventilación).Fibrosis pulmonar - Trastorno de la difusión.Tromboembolismo pulmonar - Trastorno V/Q (se afecta la perfusión).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 428
+Pregunta 20
+¿Qué tratamiento antibiótico le parece más adecuado para un paciente cursando una neumonía grave, querequiere ventilación mecánica y uso de drogas vasoactivas?
+A. Ceftriaxona sola
+B. Ceftriaxona + penicilina
+C. Clindamicina + penicilina
+D. Ceftriaxona + levofloxacino
+E. Cefotaximo + metronidazol
+Respuesta del banco: D. Ceftriaxona + levofloxacino
+Explicación original: En general, los pacientes con neumonías graves, que requieren de cuidados intensivos, deben recibirantibióticos biasociados con una cefalosporina de tercera generación (ceftriaxona o cefotaximo) más unmacrólido (ej. Azitromicina/claritromicina) o quinolona respiratoria (levofloxacino).Si es una neumonía intrahospitalaria, en cambio, se debe indicar antibióticos que cubran además losgérmenes de dicho centro hospitalario (ej. Carbapenémicos, cefepime, etc, según la flora específica delhospital).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 429
+Pregunta 21
+Un paciente de 66 años, diagnosticado de EPOC leve, consulta por fiebre, asociada a tos conexpectoración. Al examen se ve en buenas condiciones, algo decaído, con saturación arterial de 94% (susaturación basal es de 95%). Se auscultan sibilancias escasas bilaterales, espiración prolongada y algunoscrépitos en la mitad superior del campo pulmonar izquierdo. Se solicita una radiografía de tórax, quedemuestra una imagen de condensación en parte del lóbulo superior izquierdo. El tratamiento másadecuado para este paciente es:
+A. Amoxicilina
+B. Amoxicilina más ácido clavulánico
+C. Clindamicina
+D. Ceftriaxona
+E. Ceftriaxona más levofloxacino
+Respuesta del banco: B. Amoxicilina más ácido clavulánico
+Explicación original: El diagnóstico es una neumonía adquirida en la comunidad (NAC), sin criterios de hospitalización, ya que elEPOC de base no está descompensado. Por lo tanto, se tratará de manera ambulatoria. Tanto por tenermás de 65 años, como por tener una enfermedad respiratoria de base, es de elección la amoxicilina másácido clavulánico (para cubrir Haemophilus además). Si fuera menor de 65 años, sin comorbilidad, larespuesta habría sido amoxicilina. SI hubiese tenido criterios de hospitalización, sería ceftriaxona. Laclindamicina se usa para el tratamiento del absceso pulmonar.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 433
+Pregunta 22
+Un paciente presenta un cuadro de mialgias y fiebre alta, asociada a tos seca. Al tercer día evoluciona condificultad respiratoria, con pequeños esfuerzos. Al examen físico está taquipneico, satura 91% y seauscultan crepitaciones pulmonares bilaterales, por lo que se solicita una radiografía de tórax, que muestraun patrón intersticial bilateral. Se solicita panel viral, que resulta positivo para virus influenza A. Laconducta más adecuada es:
+A. Enviar a domicilio con tratamiento sintomático
+B. Enviar a domicilio con amoxicilina oral
+C. Enviar a domicilio con levofloxacino oral
+D. Hospitalizar, iniciar oxígeno y oseltamivir
+E. Hospitalizar, iniciar oxígeno y ceftriaxona
+Respuesta del banco: D. Hospitalizar, iniciar oxígeno y oseltamivir
+Explicación original: Es una influenza clínica, complicada con una neumonitis viral (neumonía intersticial) y confirmada con elpanel viral y la radiografía. Por tanto, es una influenza grave que requiere tratamiento con soporterespiratorio y oseltamivir endovenoso. Probablemente también se le darán antibióticos (ceftriaxona), perolo importante es el oseltamivir. Recordar que también existe la neumonía estafilocócica postinfluenza (que se trata con cloxacilina), peroque suele aparecer 1 a 2 semanas después de la influenza y se presenta como una neumonía bilateralsevera y cavitada (con abscesos).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 435
+Pregunta 23
+La conducta más adecuada ante un paciente de 30 años, diagnosticado de neumonía adquirida en lacomunidad, que no responde al tratamiento con amoxicilina oral, luego de 72 horas, persistiendo febril,decaído y con dolor con tope inspiratorio, es:
+A. Mantener el tratamiento con amoxicilina y reevaluar en 24 horas
+B. Iniciar tratamiento con amoxicilina + ácido clavulánico
+C. Hospitalizar y solicitar radiografía de tórax
+D. Solicitar cultivo de expectoración con antibiograma
+E. Iniciar tratamiento con moxifloxacino oral
+Respuesta del banco: C. Hospitalizar y solicitar radiografía de tórax
+Explicación original: La causa más frecuente de falta de respuesta al tratamiento antibióticos, luego de 48 a 72 horas, es lapresencia de un empiema o un derrame paraneumónico, es decir, la presencia de una complicación. Porello, lo primero es solicitar una radiografía de tórax, para buscar dicha complicación. Es raro que hayaresistencia, por lo que solo se cambia el antibiótico si es que no responde y se descarta la complicación.En cambio, en las otitis medias agudas y en las sinusitis bascterianas, que no responden en 3 días, se debe
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 437–438
+Pregunta 24
+Un paciente de 35 años, presenta un cuadro compatible con una influenza, que evoluciona favorablemente,con tratamiento sintomático. Sin embargo, siete días después inicia un cuadro de tos, con expectoraciónmucopurulenta y fiebre alta, asociada a dificultad respiratoria y marcado compromiso del estado general.Se solicita una radiografía de tórax, que muestra zonas de relleno bilaterales e imágenes sugerentes demúltiples abscesos pulmonares. El agente etiológico más probable es:
+A. Neumococo
+B. Virus hanta
+C. Anaerobios
+D. Adenovirus
+E. Estafilococo áureo
+Respuesta del banco: E. Estafilococo áureo
+Explicación original: Es una clásica neumonía estafilocócica postinfluenza. Ocurre 1 a 2 semanas después de una infección porinfluenza y se caracteriza por ser grave y con afectación bilateral, frecuentemente cavitada, con múltiplesabscesos. La importancia es que se debe agregar cloxacilina o cefazolina endovenosa al tratamiento, paracubrir el S. aureus.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.5, página PDF 440
+Pregunta 25
+Una paciente de 50 años, diagnosticada de fibrosis pulmonar consulta por fiebre y tos productiva. Alexamen físico se encuentra en buenas condiciones, con pulso 87x' regular, presión arterial: 120/80 mmHg,frecuencia respiratoria: 17x', temperatura axilar: 38, 5°C y saturación arterial de oxígeno: 94%. Al examenpulmonar se auscultan crépitos bilaterales. Se solicita radiografía de tórax que muestra los cambiospropios de la fibrosis pulmonar, asociados a una zona de relleno alveolar en el lóbulo inferior izquierdo, queno aparecía en las radiografías anteriores. La conducta más adecuada es:
+A. Indicar amoxicilina oral
+B. Iniciar amoxicilina más ácido clavulánico oral y controlar de forma ambulatoria
+C. Hospitalizar e iniciar ceftriaxona endovenosa
+D. Hospitalizar en UCI e iniciar una asociación entre un macrólido y una cefalosporina de tercera generación
+E. Hospitalizar en UCI e iniciar una asociación entre una quinolona y una cefalosporina de tercera generación
+Respuesta del banco: B. Iniciar amoxicilina más ácido clavulánico oral y controlar de forma ambulatoria
+Explicación original: El diagnóstico es una neumonía adquirida en la comunidad (NAC), sin criterios de hospitalización, ya que apesar de tener una fibrosis pulmonar, no hay desaturación arteril ni mayor descompensación. Por lo tanto,se tratará de manera ambulatoria. Por tener una enfermedad respiratoria de base, es de elección laamoxicilina más ácido clavulánico (para cubrir Haemophilus además). Si fuera menor de 65 años, sincomorbilidad, la respuesta habría sido amoxicilina. Si hubiese tenido criterios de hospitalización, seríaceftriaxona. Si hubiese estado muy grave, con requerimiento de UCI, la respuesta habría sido la D o la E:cefalosporina de tercera generación más un macrólido o quinolona respiratoria (levofloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.5, página PDF 445–446
+Pregunta 26
+Un paciente de 14 años consulta por disnea y malestar general, asociado a tos frecuente. Refiere que hace15 días inició un cuadro catarral, con rinorrea y tos y que esta última fue aumentando, agregándose disneade esfuerzo en el último tiempo. Al examen físico se auscultan algunas sibilancias y crepitaciones difusas.La radiografía de tórax muestra engrosamientos peribronquiales y un patrón alveolointersticial. Eltratamiento más adecuado es:
+A. Amoxicilina
+B. Ceftriaxona
+C. Levofloxacino
+D. Broncodilatadores + corticoides
+E. Amoxicilina + ácido clavulánico
+Respuesta del banco: C. Levofloxacino
+Explicación original: La clínica es de una neumonía atípica, causadas habitualmente por Mycoplasma pneumoniae y Chlamydiapneumoniae. Comienza como un cuadro catarral (parecido a viral y luego empeora y aparecen los signosde afectación pulmonar. Asimismo, suele tener compromiso bilateral, mayores en las bases y síntomasobstructivos (sibilancias). La radiografía también suele mostrar un patrón alveolointersticial y afectaciónperibronquial.Como el Mycoplasma no tiene pared celular, no sirve ningún betalactámico (penicilinas y ni cefalosporinas),ya que actúan inhibiendo la síntesis de la pared celular. Se debe tratar con macrólidos de elección(azitromicina / claritromicina) o bien con quinolonas respiratorias (levofloxacino / moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 447
+Pregunta 27
+¿Cuál de las siguientes conductas es MENOS indicada en un paciente EPOC cursando una neumonía y quesatura 80% a FiO2 ambiental?
+A. Iniciar oxígeno al 50%
+B. Administrar corticoides sistémicos
+C. Realizar nebulización con broncodilatadores de corta acción por vía inhalatoria
+D. Solicitar gases de sangre arterial
+E. Administrar antibióticos endovenosos
+Respuesta del banco: A. Iniciar oxígeno al 50%
+Explicación original: El manejo del EPOC descompensado (recordando que la mayoría de las descompensaciones se deben ainfecciones bacterianas), se realiza con O2 en dosis bajas (al 24% de elección), ya que de lo contrario,aumenta el riesgo de evolucionar a una hipercarbia severa, con encefalopatía, ya que el oxígeno deprime elcentro respiratorio y se produce hipoventilación.De hecho, cuando es necesario dar dosis mayores de oxígeno, necesariamente se debe conectar alventilador mecánico (ej. PaO2 menor a 35 mmHg o PCO2 mayor a 60 mmHg)
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 450
+Pregunta 28
+¿Cuál de los siguientes es la mejor opción para un paciente alérgico a la penicilina, con una NAC de manejoambulatorio?
+A. Amoxicilina + ácido clavulánico
+B. Azitromicina
+C. Ceftriaxona
+D. Clindamicina
+E. Ampicilina + clorfenamina
+Respuesta del banco: B. Azitromicina
+Explicación original: La amoxicilina y ampicilina son penicilinas, así que no se pueden indicar, por ser alérgico. La azitromicina (ylos macrólidos en general) son el tratamiento de elección en alérgicos, ya que cubren muy bien alneumococo y al Haemophilus influenzae, que son los agentes más frecuentes. También cubren a losatípicos (micoplasma, Chlamydia), por lo que además son de elección en la neumonía atípica. La ceftriaxona se da por vía endovenosa, así que se da en pacientes hospitalizados. Además, hayreactividad alérgica cruzada entre las penicilinas y las cefalosporinas en un 10% de los casos, por lo quehay una contraindicación relativa. Eso sí, solo el shock anafiláctico o el angioedema laríngeo, en relación aluso de penicilinas, son contraindicación absoluta del uso de cefalosporinas.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 452
+Pregunta 29
+Un paciente de 59 años, sin antecedentes de importancia, presenta un cuadro de malestar general, fiebrey tos con expectoración mucopurulenta de dos días de evolución. Al examen físico está en buenascondiciones generales, eupneico y con signos vitales normales, pero se auscultan crepitacioneslocalizadas en el lóbulo superior izquierdo. Se solicita una radiografía de tórax, que muestra una imagen decondensación en dicho lóbulo. El tratamiento antibiótico más adecuado para este paciente es:
+A. Amoxicilina
+B. Clindamicina
+C. Penicilina G
+D. Amoxicilina +ácido clavulánico
+E. Moxifloxacino
+Respuesta del banco: A. Amoxicilina
+Explicación original: Tiene una neumonía típica, confirmada con la radiografía. No tiene ningún criterio de gravedad por lo quese debe manejar ambulatoriamente. Además, por ser menor de 65 años y sin patología crónica, de elecciónse tratará con amoxicilina sola. Si hubiese sido mayor de 65 años o con patología crónica, de elección seríaamoxicilina más ácido clavulánico.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 593
+Pregunta 30
+Un paciente de 20 años presenta un cuadro de rinorrea y tos de 15 días de evolución, que en último tiempoha empeorado, agregándose disnea de esfuerzos. Al examen físico presenta buen estado general, connormalidad de las frecuencias cardíaca y respiratoria, la presión arterial y la saturación arterial de oxígeno.Tiene sibilancias y crepitaciones bilaterales y está febril a 38°C. Su radiografía de tórax muestra un patrónalveolointersticial bilateral, con engrosamiento peribronquial. La conducta más adecuada es:
+A. Solicitar cultivo de expectoración y hemocultivos
+B. Iniciar amoxicilina más ácido clavulánico oral
+C. Iniciar ceftriaxona endovenosa
+D. Iniciar azitromicina oral
+E. Iniciar clindamicina oral
+Respuesta del banco: D. Iniciar azitromicina oral
+Explicación original: Tiene una clínica clásica de neumonía atípica (generalmente causada por mycoplasma): cuadro arrastrado,similar a una infección viral, que evoluciona a una neumonía bilateral, con patrón alveolo-intersticial.Se trata con macrólidos (azitromicina, claritromicina o eritromicina), o bien con quinolonas respiratorias(levofloxacino o moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 594–595
+Pregunta 31
+Una paciente de 35 años, embarazada presenta un cuadro de fiebre, mialgias y aparición de un exantemavesicular generalizado, muy pruriginoso. Dos días después inicia cuadro de tos, con disnea, constatándosetaquipnea importante y desaturación arterial de oxígeno, por lo que se solicita una radiografía de tórax, quemuestra un infiltrado intersticial bilateral, difuso. El diagnóstico más probable es:
+A. Listeriosis
+B. Leptospirosis
+C. Neumonía varicelatosa
+D. Neumonía estafilocócica
+E. Tuberculosis miliar
+Respuesta del banco: C. Neumonía varicelatosa
+Explicación original: Comenzó como una varicela clásica: exantema pruriginoso vesiculopustular (aunque luego se vuelvepolimorfo), precedido por fiebre, mialgias y compromiso del estado general.En los adultos y especialmente en las embarazadas tiene riesgo de evolucionar a una neumonía viral grave(neumonía varicelatosa o neumonitis varicelatosa), la que se debe tratar con sopor y aciclovir por víaendovenosa.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.4, página PDF 604–605
+Pregunta 32
+Un paciente de 30 años presenta un cuadro de tos, con expectoración, asociado a malestar general, fiebrey posteriormente, dificultad respiratoria. Al examen físico está taquipneico a 35 rpm, febril y taquicárdico a100xʼ, con saturación arterial de 90% a FiO2 ambiental. El examen pulmonar muestra crepitaciones en labase izquierda. Se solicita una radiografía de tórax, que muestra una imagen de condensación del lóbuloinferior izquierdo. ¿Qué tratamiento antibiótico es el más adecuado para este paciente?
+A. Ceftriaxona
+B. Amoxicilina más ácido clavulánico
+C. Amoxicilina
+D. Ceftriaxona más levofloxacino
+E. Azitromicina
+Respuesta del banco: A. Ceftriaxona
+Explicación original: Es una neumonía con criterios de hospitalización, por lo que se trata con ceftriaxona. Si bien no cumplecon los criterios del CURB 65, sí tiene una desaturación arterial importante, por lo que requiere oxígeno.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.5, página PDF 606
+Pregunta 33
+Un paciente de 80 años presenta un cuadro de dificultad respiratoria, asociada a fiebre y tos conexpectoración mucopurulenta. Al examen físico se ve desorientado, con taquipnea de 40 rpm y cianosis.Su saturación arterial de oxígeno es de 66%, que mejora a 75% al dar oxígeno al 40%. Su frecuenciacardíaca es 110 xʼ, y su presión arterial es de 90/50 mmHg, además de tener una temperatura de 40°C. Sesolicita una radiografía de tórax que demuestra una imagen sugerente de neumonía bilateral, que afecta loslóbulos inferiores de ambos pulmones y el lóbulo medio. Su hemograma muestra leucocitosis depredominio neutrofílico. ¿Qué tratamiento antibiótico es el más adecuado para este paciente?
+A. Ceftriaxona
+B. Amoxicilina más ácido clavulánico
+C. Vancomicina más clindamicina
+D. Ceftriaxona más levofloxacino
+E. Azitromicina más cloxacilina
+Respuesta del banco: D. Ceftriaxona más levofloxacino
+Explicación original: Requiere de hospitalización en UCI, porque necesita conectarse a Ventilación mecánica, dado que tieneuna insuficiencia respiratoria severa. Por regla general, las neumonías en la UCI se tratan con ceftriaxonamás azitromicina o levofloxacino.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.6, página PDF 612
+Pregunta 34
+Un paciente de 50 años consulta por malestar general, fiebre y tos con expectoración mucopurulenta de 4días de evolución. Refiere que ha presentado hasta 40°C y presenta calofríos solemnes. Al examen físicose constatan crépitos en la base pulmonar derecha, asociada a respiración soplante y aumento de latransmisión de la voz, por lo que se solicita una radiografía de tórax, que muestra condensación de todo ellóbulo inferior derecho. El agente etiológico más probable es:
+A. Mycoplasma pneumoniae
+B. Estafilococo dorado
+C. Neumococo
+D. Anaerobios
+E. Pseudomona aureginosa
+Respuesta del banco: C. Neumococo
+Explicación original: Es una neumonía típica clásica (fiebre, tos y expectoración, más signos clínicos y radiológicos decondensación en un lóbulo). La causa más frecuente de NAC clásica es el neumococo.El Mycoplasma es causa de las neumonías atípicas (cuadro que inicia como un resfrío, que dura varios díasy va empeorando, con compromiso bilateral, mayor en las bases y patrón alveolointersticial bilateral.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.2, página PDF 626–627
+Neumonía atípica
+Pregunta 35
+Un adolescente de 13 años presenta cuadro de tos, rinorrea, odinofagia de 12 días de evolución. En las últimas 48 horas se produce un aumento de la tos y se agregan malestar general y disnea de esfuerzos. Al examen físico destaca fiebre de 38°C y examen pulmonar con crépitos bibasales, mayores a derecha y sibilancias escasas. El resto del examen no aporta mayor información. El diagnóstico más probable es:
+A. Bronquitis aguda
+B. Neumonía neumocócica
+C. Neumonía atípica
+D. Crisis asmática
+E. Tromboembolismo pulmonar
+Respuesta del banco: C. Neumonía atípica
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 18
+Pregunta 36
+Un paciente de 14 años consulta por tos de 13 días de evolución, asociada disnea que inició hace cerca de4 días y que ha ido en aumento. Al examen físico se constatan algunas sibilancias y crepitacionesbilaterales, por lo que se solicita una radiografía, que demuestra imágenes de infiltrado alveolointersticialbilateral, con predominancia en las bases. El agente etiológico más probable es:
+A. Bordetella pertusis
+B. Mycoplasma pneumoniae
+C. Micobacterium tuberculosis
+D. Streptococcus pneumoniae
+E. Aspergillus fumigatus
+Respuesta del banco: B. Mycoplasma pneumoniae
+Explicación original: Tiene una clínica clásica de neumonía atípica (generalmente causada por micoplasma y en segundo lugarChlamyda penumoniae): cuadro arrastrado, similar a una infección viral, que evoluciona a una neumoníabilateral, con patrón alveolo-intersticial.Se trata con macrólidos (azitromicina, claritromicina o eritromicina), o bien con quinolonas respiratorias(levofloxacino o moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.4, página PDF 600
+Neumonía neonatal y pediátrica
+Pregunta 37
+La primera causa de Neumonía en el recién nacido es:
+A. Neumococo
+B. Virus respiratorio sincicial
+C. Estreptococo agalactiae
+D. Bacilos gram negativos
+E. Mycoplasma pneumoniae
+Respuesta del banco: C. Estreptococo agalactiae
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 1, pregunta 11
+Pregunta 38
+Un recién nacido de 2 días de vida, es diagnosticado de neumonía. La terapia antibiótica empírica más adecuada es:
+A. Ampicilina sola
+B. Cefotaximo + vancomicina
+C. Ceftriaxona + claritromicina
+D. Gentamicina + clindamicina
+E. Cefotaximo + ampicilina
+Respuesta del banco: E. Cefotaximo + ampicilina
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 5, pregunta 3
+Pregunta 39
+Identifique la asociación INCORRECTA entre la patología y su agente causal
+A. Bronquiolitis – Virus sincicial
+B. Laringitis obstructiva – Virus parainfluenza
+C. Sinusitis bacteriana – Neumococo
+D. Neumonía neonatal – Streptococcus pneumoniae
+E. Neumonía atípica – Mycoplasma pneumoniae
+Respuesta del banco: D. Neumonía neonatal – Streptococcus pneumoniae
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 9, pregunta 19
+Pregunta 40
+¿Cuál es el agente causal de la mayoría de las neumonías del lactante menor de un año?
+A. Neumococo
+B. Haemophilus influenza
+C. Mycoplasma pneumoniae
+D. Adenovirus
+E. Virus respiratorio sincicial
+Respuesta del banco: D. Adenovirus
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 7, pregunta 15
+Neumonía aspirativa
+Pregunta 41
+¿Qué tratamiento indicaría a un paciente con trastorno de la deglución que presenta una neumonía?
+A. Amoxicilina
+B. Ceftriaxona
+C. Ceftriaxona + clindamicina
+D. Levofloxacino + cloxacilina
+E. Claritromicina
+Respuesta del banco: C. Ceftriaxona + clindamicina
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 6, pregunta 17
+Pregunta 42
+Un paciente con un accidente vascular reciente presenta un cuadro de fiebre y tos con expectoraciónpurulenta, de 2 días de evolución, que ha ido empeorando. Al examen físico está muy decaído, taquipneico,satura 91% a FiO2 ambiental y se auscultan crépitos pulmonares en la base derecha. Se solicita unaradiografía de tórax que demuestra una zona de relleno alveolar en el lóbulo inferior derecho. El tratamientomás adecuado es:
+A. Amoxicilina oral
+B. Metronidazol endovenoso
+C. Ceftriaxona endovenosa
+D. Azitromicina oral
+E. Ceftriaxona + clindamicina endovenosa
+Respuesta del banco: E. Ceftriaxona + clindamicina endovenosa
+Explicación original: Por el antecedente de AVE reciente, más la clínica y radiografía de neumonía, el diagnóstico es unaneumonía asprativa. Se debe tratar con antibióticos empíricos, pero agregando cobertura para anaerobios(por ser aspirativa). En este caso requiere hospitalización, dado que satura menos de 93% y por el mismohecho de ser aspirativa, por lo que se tratará con ceftriaxona más cobertura para anaerobios (conclindamicina o metronidazol). El metronidazol solo no es suficiente, ya que además se deben cubrir los microorganismos más frecuentes.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 437
+Neumonías especiales
+Pregunta 43
+El tratamiento de la neumonía por Pneucystis jiroveci consiste en:
+A. Amoxicilina
+B. Metronidazol
+C. Mebendazol
+D. Azitrmicina
+E. Cotrimoxazol
+Respuesta del banco: E. Cotrimoxazol
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 10, pregunta 15
+Pregunta 44
+Un paciente de 22 años, es diagnosticado de una neumonía intrahospitalaria, por lo que se solicita cultivode expectoración, que resulta positivo para pseudomona aureginosa. El estudio de sensibilidad está aúnpendiente. ¿Cuál de los siguientes tratamientos le parece más acorde para esto?
+A. Amykacina + Ceftazidima
+B. Ceftriaxona + metronidazol
+C. Cefazolina + clindamicina
+D. Penicilina en dosis altas
+E. Ampicilina + clindamicina + eritromicina
+Respuesta del banco: A. Amykacina + Ceftazidima
+Explicación original: La pseudomona se cubre con ceftazidima, cefoperazona o cefepime (cefalosporinas antipseudomona).También con amikacina, tobramicina o kanamicina (aminoglicósidos). También con carbapenémicos.También con piperacilina y ticarcilina (penicilinas antipseudomona). También con quinolonas (ej.cirpofloxacino, levofloxacino).Lo más usado son los carbapenémicos o bien la mezcla de cefalosporinas antipseudomona más unaminoglicósido antipseudomona
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 594
+Pregunta 45
+El tratamiento de la neumonía por Pneumocystis jiroveci, en el paciente VIH, es:
+A. Albendazol
+B. Metronidazol
+C. Anfotericina B
+D. Cotrimoxazol
+E. Fluconazol
+Respuesta del banco: D. Cotrimoxazol
+Explicación original: El cotrimoxazol es el tratamiento de elección de la infección por P. jiroveci. Si es alérgico a las sulfas, sepueden usar dapsona, pirimetamina, clindamicina o pentamidina (en general se usan dos de los anteriores).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.2, página PDF 628
+Derrame paraneumónico y empiema
+Pregunta 46
+Un paciente de 20 años ingresa por una neumonía, complicada con un derrame pleural paraneumónico. Al examen físico está en buenas condiciones, eupneico, con signos vitales normales. El examen pulmonar es compatible con un derrame pleural pequeño. Se solicitan gases de sangre arterial con los siguientes valores: PaO2: 38 mmHg, PaCO2: 47 mmHg, HCO3: 25 mEq/l, pH: 7,39. El diagnóstico más probable es:
+A. Insuficiencia respiratoria global severa
+B. Insuficiencia respiratoria parcial, con alcalosis respiratoria
+C. Acidosis respiratoria, con alcalosis metabólica
+D. Insuficiencia respiratoria grave, con acidosis metabólica y alcalosis respiratoria
+E. Gases venosos
+Respuesta del banco: E. Gases venosos
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 2, pregunta 7
+Pregunta 47
+Frente a un paciente cursando una neumonía, complicada con un empiema, se debe:
+A. Realizar toracocentesis evacuadora
+B. Instalar un tubo de toracostomía
+C. Aumentar la cobertura del tratamiento antibiótico, contra anaerobios
+D. Aumentar la duración del tratamiento antibiótico a 4 semanas
+E. Administrar antibióticos intrapleurales
+Respuesta del banco: B. Instalar un tubo de toracostomía
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 12
+Pregunta 48
+Un paciente cursando una neumonía adquirida en la comunidad inicia tratamiento con amoxicilina, sin embargo persiste febril, luego de 72 horas de tratamiento antibiótico, por lo que se decide solicitar una nueva radiografía que demuestra un derrame pleural derecho, el cual se punciona, dando salida a un líquido compatible con un exudado de predominio polimorfonuclear, con lactato: 8 mMol/dl, pH: 7,1, sin visualización de bacterias a la tinción de Gram. La conducta más adecuada es:
+A. Cambiar el tratamiento antibiótico a amoxicilina más ácido clavulánico
+B. Hospitalizar e iniciar ceftriaxona
+C. Hospitalizar, drenar el líquido mediante toracocentesis y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+D. Hospitalizar, instalar una toracostomía con trampa de agua y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+E. Hospitalizar, drenar el líquido mediante toracocentesis y cambiar el tratamiento a ceftriaxona más clindamicina endovenosas
+Respuesta del banco: D. Hospitalizar, instalar una toracostomía con trampa de agua y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 4, pregunta 17
+Pregunta 49
+Se realiza una toracocentesis a un paciente diagnosticado de derrame pleural, obteniéndose LDH pleural: 180 UI/l, Proteínas pleurales: 4,5 g/dl, células: 1.200 x mm3, polimorfonucleares: 85%, mononucleares: 15%, lactato: 3 mmol/l, pH: 7,36. Además se midió la LDH plasmática: 210 UI/l y las proteínas plasmáticas: 6,4 g/dl. El diagnóstico más probable es:
+A. Insuficiencia cardíaca
+B. Cáncer
+C. Tuberculosis
+D. Empiema
+E. Derrame paraneumónico simple
+Respuesta del banco: E. Derrame paraneumónico simple
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 6, pregunta 4
+Pregunta 50
+Paciente de 38 años, en tratamiento antibiótico por neumonía adquirida en la comunidad, con buena respuesta inicial. Al quinto día de tratamiento, consulta por reaparición de la fiebre y dolor tipo puntada de costado al mismo lado de la neumonía.¿Cuál es el diagnóstico más probable?
+A. Absceso pulmonar
+B. Resistencia antibiótica
+C. Embolia pulmonar
+D. Reacción adversa a medicamentos
+E. Derrame pleural
+Respuesta del banco: E. Derrame pleural
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, ENDOCRINOLOGÍA, DIABETES Y NUTRICIÓN, prueba 7, pregunta 3
+Pregunta 51
+Un paciente de 50 años, presenta un cuadro de fiebre, tos expectoración mucopurulenta y dolor tipopuntada de costado. Se solicita una radiografía de tórax, que muestra una zona de condensación en ellóbulo medio, asociado a un derrame pleural derecho, el que se punciona, dando salida a un líquido pleuralcon 1.000 células por mm3, con un 96% de polimorfonucleares, LDH: 320 UI/L, pH: 7,0 y ADA: 80 UI/L. Laconducta más adecuada es:
+A. Iniciar antibióticos endovenosos e instalar un tubo pleural
+B. Iniciar antibióticos endovenosos y realizar drenaje del derrame por toracocentesis
+C. Iniciar antituberculosos orales
+D. Realizar videotoracoscopía y tomar biopsias
+E. Solicitar biopsias pleurales percutáneas
+Respuesta del banco: A. Iniciar antibióticos endovenosos e instalar un tubo pleural
+Explicación original: Tiene un derrame paraneumónico complicado (probable empiema), dado que es un exudadopolimorfonuclear, con pH menor a 7,2. El empiema también eleva la ADA, pero es de predominiomononuclear.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 19
+Pregunta 52
+Un paciente de 17 años, cursando una neumonía del lóbulo inferior izquierdo ATS1, en tratamiento conamoxicilina, consulta 72 horas después del inicio del tratamiento, por persistir con fiebre y compromiso delestado general. Se solicita una nueva radiografía que muestra un derrame pleural moderado. Se realizapunción, dando salida un exudado de predominio polimorfonuclear, con lactato de 10 mmol/L y pH: 7,15. Latinción de Gram no visualiza bacterias. La conducta más adecuada es:
+A. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa e instalar un tubo pleural
+B. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa y drenar el derrame, mediante toracocentesis
+C. Agregar ácido clavulánico al tratamiento
+D. Realizar biopsias pleurales
+E. Administrar antibióticos y trombolíticos intrapleurales
+Respuesta del banco: A. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa e instalar un tubo pleural
+Explicación original: Se trata de un derrame paraneumónico complicado (DPNC) o infectado (equivale al empiema, solo que elempiema es un diagnóstico clínico: pus en la pleura, mientras el que el DPNC es un diagnóstico delaboratorio). Se caracteriza por ser un exudado polimorfonuclear con pH menor a 7,2 y/o lactato mayor a 5mmol/L. Si el cultivo o el Gram están positivos, también corresponde a un DPNC. Al igual que el empiema,se trata con drenaje, más instalación de un tubo pleural, más antibióticos. Solo si no drena, por estarloculado, se administran trombolíticos intrapleurales y si no responden, se procede a la decorticacióni úiidtí
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 350–351
+Pregunta 53
+Un paciente de 70 años consulta por malestar general, fiebre, tos con expectoración mucopurulenta ydolor tipo puntada de costado. Se solicita una radiografía de tórax, que muestra derrame pulmonarizquierdo de un 60% del hemitórax. Se realiza pleurocentesis, obteniéndose un líquido con 1.200 célulaspor mm3, con un 95% de polimorfonucleares, LDH: 210 UI/L, ADA: 110 UI/L y pH: 7,0. El diagnóstico másprobable es:
+A. Cáncer
+B. Derrame paraneumónico simple
+C. Tuberculosis pulmonar
+D. Transudado pleural
+E. Empiema
+Respuesta del banco: E. Empiema
+Explicación original: El cuadro clínico inicial sugiere una neumonía. Luego, se confirma que tiene asociado un derrame pleural,de tipo exudado (LDH mayor a 180), de predominio polimorfonuclear (95%), con pH bajo (menor a 7,2), porlo que se trata de un empiema o al menos un derrame paraneumónico complicado (equivalente alempiema, pero de diagnóstico de laboratorio), el que se trata con instalación de un tubo pleural, más losantibióticos de la neumonía (ceftriaxona). El empiema puede tener ADA (adenosin deaminasa) muy alta.El cáncer y la TBC son derrames mononucleares (TBC con ADA alta y cáncer con ADA baja).El DPN simple tiene pH mayor a 7,2 (sí es exudado PMN).El transudado pleural tiene LDH baja (menor a 180).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 420
+Pregunta 54
+Un paciente cursando un síndrome neumónico, se realiza una radiografía, que visualiza una zona decondensación en el lóbulo inferior izquierdo, asociado a un derrame pleural que abarca el 25% inferior delcampo pulmonar izquierdo. La conducta más adecuada es:
+A. Instalar un tubo pleural y administrar antibióticos por vía endovenosa e intrapleural
+B. Iniciar antibióticos y realizar pleurocentesis, con análisis del líquido pleural y decidir conducta según hallazgos
+C. Iniciar ceftriaxona, asociada a fármacos antituberculosos
+D. Iniciar antibióticos y solicitar biopsias pleurales
+E. Indicar ceftriaxona + clindamicina y controlar evolución
+Respuesta del banco: B. Iniciar antibióticos y realizar pleurocentesis, con análisis del líquido pleural y decidir conducta según hallazgos
+Explicación original: Todo derrame debe ser puncionado, en particular si está asociado a una neumonía, ya que se debediferenciar entre un empiema y un derrame paraneumónico simple (DPNS), ya que tienen tratamientosdistintos. El empiema se trata con antibióticos más un tubo pleural y el DPNS con antibióticos, más eldrenaje del derrame, mediante una punción pleural (sin necesidad de instalar y dejar un tubo).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 430–431
+Pregunta 55
+Un paciente presenta un cuadro de tos con expectoración y dolor tipo puntada de costado. Se solicita unaradiografía que muestra una zona de relleno alveolar, asociada a un derrame pleural moderado. Sepunciona el derrame, dando salida a un líquido pleural turbio, con 2.000 células por mm3, 96%polimorfonucleares, con pH: 7,0, lactato: 12 mmol/L, LDH: 230 UI/L, proteínas: 7 g/dl y ADA: 100 UI/L. Laconducta más adecuada es:
+A. Iniciar tratamiento antituberculoso
+B. Solicitar biopsias pleurales
+C. Iniciar tratamiento antibiótico endovenoso e instalar un tubo pleural con trampa de agua
+D. Iniciar tratamiento antibiótico endovenoso y drenar el drenaje mediante la toracocentesis
+E. Iniciar tratamiento antibiótico endovenoso, biasociado, con cobertura para anaerobios
+Respuesta del banco: C. Iniciar tratamiento antibiótico endovenoso e instalar un tubo pleural con trampa de agua
+Explicación original: Es un empiema, por lo que se debe tratar con antibióticos endovenosos más drebaje con tubo pleural. Esun empiema tanto por el aspecto turbio del derrame, como por el análisis del líquido pleural: es un exudado(LDH mayor a 180), de tipo polimorfonuclear, con pH menor a 7,2 y lactato mayor a 5 mmol/L. Que la ADAesté alta no hace que sea tuberculoso, ya que el empiema también tiene ADA alta y la TBC suele sermononuclear (sí puede ser PMN en un 10% de los casos, pero no tiene pH bajo).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 449
+Pregunta 56
+Un paciente de 58 años, con antecedente de tuberculosis tratada hace dos años, consulta por fiebre, tos con expectoraciónmucopurulenta y dolor tipo puntada de costado. Se realiza radiografía de tórax, que muestra zonas de relleno en el lóbulo superiorderecho, asociado a derrame pleural ipsilateral. Se realiza punción pleural, que da salida a líquido amarillo, de aspecto algo turbio, con800 células por mm3, con 90% de polimorfonucleares, ADA: 89 UI/L, LDH: 280 UI/L, proteínas: 4,0 g/dl, pH: 7,1 y lactato: 8 mmol/L. Latinción de Gram y las baciloscopías de líquido pleural resultan negativas. El diagnóstico más probable es:
+A. Transudado pleural
+B. Derrame tuberculoso
+C. Derrame pleural maligno
+D. Derrame paraneumónico complicado
+E. Derrame paraneumónico simple
+Respuesta del banco: D. Derrame paraneumónico complicado
+Explicación original: Aunque tenga ADA alta (clásico de TBC), es de predominio PMN, por lo que es un derrame paraneumónico. El pH menor a 7,2 y ellactato mayor a 5 muestran que está complicado (infectado), al igual que la turbiedad, por lo que es un empiema en formación. El Gramsin bacterias no descarta.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final USS Capítulo 1 con nota, página PDF 1052
+Recuento
+56 preguntas únicas; 20 apariciones en Word y 37 en PDF, incluidas las versiones repetidas. 0 observaciones técnicas.

@@ -1,0 +1,1457 @@
+Preguntas de Infecciones Respiratorias
+Banco para repaso EUNACOM. Incluye infecciones altas y bajas, neumonía y tuberculosis. Las respuestas corresponden a las pautas originales de Guevara.
+Infecciones respiratorias altas y otitis
+Pregunta 1
+El tratamiento de primera línea para la rinosinusitis bacteriana aguda es:
+A. Amoxicilina
+B. Levofloxacino
+C. Clindamicina
+D. Claritromicina
+E. Cloxacilina
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 3, pregunta 9
+Pregunta 2
+Niño de 3 años, ha presentado 3 episodios de otitis media aguda en los últimos 6 meses. Consulta por nuevo episodio de otalgia y otorrea escasa a derecha. A la otoscopía se observa tímpano derecho eritematoso y abombado, con salida de pus. El tratamiento antibiótico de elección, para este nuevo episodio de otitis media aguda es:
+A. Amoxicilina
+B. Cefadroxilo
+C. Amoxicilina más ácido clavulánico
+D. Azitromicina
+E. Ciprofloxacino
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 5, pregunta 17
+Pregunta 3
+El tratamiento de primera línea de una sinusitis bacteriana aguda es:
+A. Amoxicilina
+B. Clindamicina
+C. Cloxacilina
+D. Amoxicilina + ácido clavulánico
+E. Levofloxacino
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 6, pregunta 5
+Pregunta 4
+Un niño de 3 años presenta un cuadro de fiebre y tos, seguido de disnea, con respiración ruidosa, por lo que su madre decide llevarlo a la urgencia, cediendo los síntomas en el trayecto de manera significativa. El diagnóstico más probable es:
+A. Bronquiolitis
+B. Aspiración de cuerpo extraño
+C. Laringitis obstructiva
+D. Neumotórax
+E. Laringomalacia
+Respuesta del banco. C. Laringitis obstructiva
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 6, pregunta 16
+Pregunta 5
+Un niño de 3 años, sin antecedentes de importancia, presenta un cuadro de tos y fiebre hasta 38,7°C, seguido de dificultad respiratoria y respiración ruidosa. Al examen físico tose con frecuencia y se escucha estridor inspiratorio. El agente etiológico más probable es:
+A. Virus respiratorio sincicial
+B. Virus parainfluenza
+C. Haemphilus influenzae
+D. Mycoplasma pneumoniae
+E. Streptococcus pneumoniae
+Respuesta del banco. B. Virus parainfluenza
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 8, pregunta 8
+Pregunta 6
+EL tratamiento de elección de la otitis media aguda es:
+A. Observación
+B. Penicilina benzatina intramuscular
+C. Amoxicilina oral
+D. Claritromicina oral
+E. Amoxicilina más ácido clavulánico
+Respuesta del banco. C. Amoxicilina oral
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 8, pregunta 11
+Pregunta 7
+Un paciente presenta una sinusitis aguda de 10 días de evolución. ¿Qué antibiótico le parece más adecuado como tratamiento inicial?
+A. Amoxicilina
+B. Amoxicilina + ácido clavulánico
+C. Moxifloxacino
+D. Clindamicina
+E. Cefadroxilo
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 9, pregunta 11
+Pregunta 8
+¿Cuál de las siguientes alteraciones es más específica para una sinusitis aguda?
+A. Radiografía de senos paranasales, con velamiento de un seno maxilar
+B. Obstrucción nasal
+C. Descarga posterior
+D. Visualización de salida de pus desde el meato medio
+E. Sensación de presión facial
+Respuesta del banco. C. Descarga posterior
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 12
+Pregunta 9
+¿Cuál de los siguientes tratamientos es el más adecuado para una amigdalitis pultácea?
+A. Amoxicilina + ibuprofeno
+B. Ciprofloxacino + diclofenaco
+C. Gentamicina + ibuprofeno
+D. Cefotaximo + ketoprofeno
+E. Metronidazol + paracetamol
+Respuesta del banco. A. Amoxicilina + ibuprofeno
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 13
+Pregunta 10
+Un paciente de 16 años presenta una amigdalitis ulceronecrótica (angina de Vincent), por lo que se inicia clindamicina, evolucionando con diarrea y dolor abdominal al sexto día de tratamiento. La conducta más adecuada es:
+A. Mantener el tratamiento con clindamicina y agregar sales de rehidratación oral y antiespasmódicos
+B. Agregar metronidazol al tratamiento con clindamicina
+C. Suspender la clindamicina e iniciar vancomicina
+D. Suspender la clindamicina e iniciar amoxicilina más ácido clavulánico
+E. Solicitar toxinas A y B de Clostridium difficile en deposiciones
+Respuesta del banco. D. Suspender la clindamicina e iniciar amoxicilina más ácido clavulánico
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 6, pregunta 7
+Pregunta 11
+Un niño de 3 años presenta un cuadro de dificultad respiratoria, asociado a estridor inspiratorio.La madre refiere que el día de ayer comenzó con fiebre hasta 38°C, disfonía y tos disfónica. Nopresentó mayor compromiso del estado general, pero que desde hace 20 minutos se le agregódisnea y respiración ruidosa. El agente etiológico más probable es:
+A. Virus respiratorio sincicial
+B. Virus influenza
+C. Virus parainfluenza
+D. Neumococo
+E. Haemophilus influenzae
+Respuesta del banco. C. Virus parainfluenza
+Explicación original. Tiene una laringitis aguda obstructiva clásica, causada por virus parainfluenza.
+Procedencia. Guevara 100% real, Prueba Final 2, página PDF 43
+Pregunta 12
+Un paciente de 30 años presenta un cuadro de cefalea, rinorrea purulenta y descarga posterior, asociado ahiposmia y obstrucción nasal de 2 semanas de evolución. La conducta más adecuada es:
+A. Diagnosticar sinusitis aguda e iniciar tratamiento antibiótico
+B. Solicitar TAC de cavidades paranasales y decidir conducta según resultado
+C. Diagnosticar cuerpo extraño nasal y derivar a otorrinolaringología
+D. Diagnosticar rinosinusitis viral e iniciar tratamiento sintomático
+E. Diagnosticar sinusitis subaguda e iniciar amoxicilina + ácido clavulánico
+Respuesta del banco. A. Diagnosticar sinusitis aguda e iniciar tratamiento antibiótico
+Explicación original. Tiene una sinusitis clínica, por lo que tiene sinusitis. Además, por tener menos de 4 semanas, es aguda (lasubaguda es entre 4 y 12 semanas y la crónica es mayor a 12 semanas). Además, por tener 14 días, lo másprobable es que sea bacteriana y no viral (menor a 7 días son virales), por lo que se debe tratar conantibióticos (amoxicilina oral).El TAC de cavidades paranasales se puede pedir, pero la indicación más importante es que tenga más de 4semanas, es decir, que sea subaguda o crónica (para buscar una causa anatómica), ya que el diagnósticode sinusitis es clínico y la TAC es solo un elemento más a considerar.
+Procedencia. Guevara 100% real, Cuestionario 2.3 (Prueba con puntaje), página PDF 97
+Pregunta 13
+Un niño de 5 años presenta una otitis media aguda izquierda, la que es manejada conamoxicilina oral, con buena respuesta. Acude a control 10 días después, sin síntomas y trae unaimpedanciometría, que se muestra a continuación: La conducta más adecuada es:
+A. Indicar alta
+B. Citar a control en 3 meses con una nueva impedanciometría
+C. Solicitar una audiometría
+D. Iniciar antiinflamatorios orales
+E. Iniciar amoxicilina con ácido clavulánico
+Respuesta del banco. A. Indicar alta
+Explicación original. Tiene curvas A que son normales y además no debió haberse pedido el examen, ya que sesolicita para estudiar la hipoacusia (que no tiene) y la sospecha de OME (que tampoco tiene).
+Procedencia. Guevara 100% real, Prueba Final 2, página PDF 168
+Pregunta 14
+Un niño de 2 años presenta un cuadro de fiebre hasta 41°C y malestar general marcado, asociado a tosdisfónica y dificultad para respirar. Al examen físico está en malas condiciones generales, presenta estridorinspiratorio, uso de musculatura accesoria y se inclina hacia atrás para poder respirar. El diagnóstico másprobable es:
+A. Laringitis obstructiva
+B. Bronquiolitis aguda
+C. Neumonía
+D. Coqueluche
+E. Epiglotitis bacteriana
+Respuesta del banco. E. Epiglotitis bacteriana
+Explicación original. Tanto la laringitis obstructiva como la epiglotitis bacteriana (por Hib) presentan tos disfónica y obstrucciónrespiratoria alta, con estridor inspiratorio. Sin embargo, la epiglotitis se caracteriza porque el paciente estáséptico (fiebre alta, mucho compromiso del estado general, signos de shock) y por adoptar la posición deltrípode (se inclina hacia atrás para respirar). Por tanto, la respuesta es E. La laringitis obstructiva sí puedetener fiebre.La bronquiolitis tiene obstrucción baja (sibilancias).El coqueluche se caracteriza por tos en accesos, con gallo inspiratorio y se asocia a apneas, petequias,vómitos y convulsiones, en relación a la tos.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.2, página PDF 420–421
+Pregunta 15
+Un niño de 3 años presenta un cuadro de dificultad respiratoria, asociado a estridor inspiratorio. La madrerefiere que el día de ayer comenzó con fiebre hasta 38°C, disfonía y tos disfónica. No presentó mayorcompromiso del estado general, pero que desde hace 20 minutos se le agregó disnea y respiraciónruidosa. El agente etiológico más probable es:
+A. Virus respiratorio sincicial
+B. Virus influenza
+C. Virus parainfluenza
+D. Neumococo
+E. Haemophilus influenzae
+Respuesta del banco. C. Virus parainfluenza
+Explicación original. Es una laringitis obstructiva clásica (dificultad respiratoria, con obstrucción alta y estridor inspiratorio),causada por virus parainfluenza.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.3, página PDF 429
+Pregunta 16
+Paciente de 21 años, previamente sano, inicia fiebre, malestar general, cefalea y rinorrea purulenta. Refiereademás disminución del olfato y obstrucción nasal izquierda. Al examen físico sólo se aprecia faringeeritematosa, sin exudado. ¿Cuál es el diagnóstico más probable?
+A. Cuerpo extraño nasal
+B. Amigdalitis aguda estreptocócica
+C. Neumonía
+D. Gripe
+E. Sinusitis aguda
+Respuesta del banco. E. Sinusitis aguda
+Explicación original. Tiene varios criterios clínicos de sinusitis aguda y el diagnóstico es clínico. Fiebre, cefalea, rinorreapurulenta, hiposmia, obstrucción nasal (faltan descarga posterior, sensación de presión facial). El cuerpo extraño nasal se presenta como rinorrea purulenta y fétida, unilateral (generalmente en niños).La amigdalitis bacteriana no tiene rinorrea, sino que solo odinofagia intensa, fiebre, adenopatías y exudadofaríngeo.La neumonía tiene clínica pulmonar baja (crepitaciones, etc.) más tos con expectoración.La gripe o influenza tiene la triada de fiebre, mialgias y tos (suele cursar además con cefalea).
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.4, página PDF 438
+Pregunta 17
+El tratamiento de primera línea de una sinusitis bacteriana aguda es:
+A. Amoxicilina
+B. Clindamicina
+C. Cloxacilina
+D. Amoxicilina + ácido clavulánico
+E. Levofloxacino
+Respuesta del banco. A. Amoxicilina
+Explicación original. Por regla general basta cubrir neumococo, por lo que se indica amoxicilina sola. Solo si es que no respondeen 72 horas se agrega ácido clavulánico. En cambio en la sinusitis subaguda (mayor a 4 semanas) y en lacrónica (mayor a 12 semanas), además hay que cubrir Haemophilus y Estafilococo áureo, por lo que comomínimo se trata con amoxicilina-clavulánico o con cefuroximo.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.5, página PDF 445
+Pregunta 18
+¿Cuál de las siguientes alternativas es más adecuada para el tratamiento de una amigdalitis de origenbacteriano por S. pyogenes?
+A. Penicilina
+B. Cloxacilina
+C. Cefuroximo
+D. Ciprofloxacino
+E. Cotrimoxazol
+Respuesta del banco. A. Penicilina
+Explicación original. De elección se usa la penicilina benzatina 1,2 millones de unidades por una vez, o la amoxicilina por 10 días.En alérgicos, se prefieren los macrólidos.La cloxacilina y el cefuroximo sí lo cubren, pero tienen un espectro más amplio del necesario.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.3, página PDF 598
+Pregunta 19
+Paciente de 59 años, con antecedente de otitis media aguda a repetición en la niñez, consulta por cuadrode meses de otorrea del oído derecho, la cual ha aumentado en los últimos días agregándose fiebre. Alexamen físico se observa eritema en zona retroauricular derecha, sensible a la palpación, y a la otoscopíase observa perforación timpánica ipsilateral con presencia de secreción purulenta. El tratamiento deelección frente a este paciente es:
+A. Antibióticos endovenosos
+B. Corticoides endovenosos
+C. Cirugía de urgencia
+D. Antibióticos tópicos (gotas óticas)
+E. Antiinflamatorios orales
+Respuesta del banco. A. Antibióticos endovenosos
+Explicación original. Tiene una otitis media crónica (OMC) clásica (por la perforación y otorrea), complicada con una mastoiditisaguda (por la fiebre y eritema retroauricular). Si bien la OMC se trata con antibióticos tópicos, la mastoiditisobliga a hospitalizarlo y tratarlo con antibióticos endovenosos.
+Procedencia. Guevara 100% real, Cuestionario 2.1, página PDF 695
+Pregunta 20
+Paciente de 5 años de edad, sin antecedentes, es traído por cuadro de tos ronca, mayor en la noche,asociado a irritabilidad y fiebre (38°C), al que luego se agrega dificultad respiratoria. Al examen físico seaprecia cianosis perioral, saturación arterial de oxígeno de 93%, estridor inspiratorio, uso de musculaturaintercostal. El agente etiológico más probable es:
+A. Virus parainfluenza
+B. Haemophilus influenzae B
+C. Neumococo
+D. Streptococcus pyogenes
+E. Staphilococcus aureus
+Respuesta del banco. A. Virus parainfluenza
+Explicación original. Tiene una laringitis obstructiva clásica, que es causada por virus parainfluenza.
+Procedencia. Guevara 100% real, Cuestionario 2.1, página PDF 697
+Pregunta 21
+El diagnóstico de la otitis media crónica se basa en:
+A. La audiometría
+B. La historia clínica
+C. La otoscopía
+D. La impedanciometría
+E. El TAC de oídos
+Respuesta del banco. C. La otoscopía
+Explicación original. La OMC se ve como una perforación timpánica crónica en la otoscopía y se asocia a otorrea y levehipoacusia crónicas.
+Procedencia. Guevara 100% real, Cuestionario 2.2, página PDF 704
+Pregunta 22
+Un niño de 6 años presenta un cuadro compatible con una rinosinusitis aguda. Evoluciona con eritemaperiocular izquierdo, asociado limitación de los movimientos de dicho ojo. El diagnóstico más probable es:
+A. Infección por adenovirus
+B. Rinitis alérgica, asociada a conjuntivitis alérgica
+C. Obstrucción del conducto nasolacrimal
+D. Celulitis orbitaria
+E. Celulitis preorbitaria
+Respuesta del banco. D. Celulitis orbitaria
+Explicación original. Las celulitis orbitaria y preorbitaria son las complicaciones más frecuentes de las sinusitis bacterianas.Ambas tienen eritema y edema periocular. La orbitaria, además, tiene oftalmoplejía u oftalmoparesia (comoen este caso), proptosis, quemosis y disminución de la agudeza visual y de los reflejos fotomotor y deacomodación. Por la oftalmoparesia es orbitaria.
+Procedencia. Guevara 100% real, Cuestionario 2.2, página PDF 704
+Pregunta 23
+Una niña de 5 años, cursando una sinusitis aguda, presenta eritema periocular izquierdo. Al examen físicopresenta oculomotilidad conservada, reflejos fotomotor, de acomodación y corneal presentes y agudezavisual 20/20 en ambos ojos. El tratamiento más adecuado es:
+A. Sintomático
+B. Ciprofloxacino
+C. Cefuroximo
+D. Penicilina
+E. Clindamicina
+Respuesta del banco. C. Cefuroximo
+Explicación original. Tiene una celulitis preorbitaria o preseptal. Es una complicación muy frecuente de las sinusitis bacterianas.Se diferencia de la orbitaria o postseptal, que esta última tiene propotosis, disminución de la agudezavisual, afectación de la oculomotilidad o quemosis. Se trata con amoxicilina-clavulánico o con cefuroximo,ya que cubren bien al neumococo y también al estafilococo áureo, que son las dos causas más frecuentes.
+Procedencia. Guevara 100% real, Cuestionario 3.2, página PDF 707
+Pregunta 24
+Respecto a la sinusitis crónica es cierto que:
+A. El germen más habitualmente aislado es el estafilococo aúreo
+B. La imagen de elección para iniciar su estudio es la radiografía de cavidades paranasales
+C. Habitualmente se acompaña de obstrucción del meato medio
+D. El tratamiento de elección es la amoxicilina
+E. Se define como aquella sinusitis que dura más de 2 semanas
+Respuesta del banco. C. Habitualmente se acompaña de obstrucción del meato medio
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Dermatología, prueba 5, pregunta 19
+Pregunta 25
+Niño de 3 años, ha presentado 3 episodios de otitis media aguda en los últimos 6 meses. Consulta por nuevo episodio de otalgia y otorrea escasa a derecha. A la otoscopía se observa tímpano derecho eritematoso y abombado, con salida de pus. El tratamiento antibiótico para este nuevo episodio de otitis media aguda es:
+A. Amoxicilina
+B. Cefadroxilo
+C. Amoxicilina más ácido clavulánico
+D. Azitromicina
+E. Ciprofloxacino
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Otorrinolaringología y Oftalmología, prueba 1, pregunta 1
+Pregunta 26
+El tratamiento de elección de la sinusitis bacteriana aguda es:
+A. Amoxicilina
+B. Amoxicilina más ácido clavulánico
+C. Clindamicina
+D. Cefazolina
+E. Ceftriaxona
+Respuesta del banco. A. Amoxicilina
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Otorrinolaringología y Oftalmología, prueba 3, pregunta 2
+Pregunta 27
+¿Cuál de las siguientes opciones supone una mayor gravedad en una amigdalitis pultácea?
+A. Fiebre
+B. Trismus
+C. Petequias palatinas
+D. Exudado
+E. Ulcera amigdalina
+Respuesta del banco. B. Trismus
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Otorrinolaringología y Oftalmología, prueba 3, pregunta 6
+Pregunta 28
+el diagnóstico de la otitis media aguda se establece por:
+A. La otoscopía
+B. La impedanciometría
+C. La audiometría
+D. La prueba calórica
+E. La respuesta al tratamiento
+Respuesta del banco. A. La otoscopía
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Otorrinolaringología y Oftalmología, prueba 3, pregunta 18
+Pregunta 29
+¿Cuál de los siguientes enunciados es más representativo de una amigdalitis pultácea complicada?
+A. Fiebre de 40°C, asociada a compromiso del estado general
+B. Presencia de múltiples adenopatías cervicales, sensibles a la palpación
+C. Dolor muy intenso, que impide la apertura bucal
+D. Náuseas y vómitos alimentarios en varias oportunidades
+E. “Vos de papa caliente” y ronquidos en el sueño
+Respuesta del banco. C. Dolor muy intenso, que impide la apertura bucal
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Pruebas grandes, prueba 1, pregunta 57
+Pregunta 30
+Respecto a la sinusitis crónica es FALSO que:
+A. Suele causarse por una obstrucción crónica del complejo ostiomeatal en el meato medio
+B. Los senos más frecuentemente comprometidos son los maxilares, frontales y etmoidales
+C. Su tratamiento antibiótico de elección es la amoxicilina más ácido clavulánico
+D. Se diagnostica cuando presenta una duración mayor a 4 semanas
+E. La radiografía es la imagen de elección para el estudio anatómico de estos pacientes
+Respuesta del banco. A. Suele causarse por una obstrucción crónica del complejo ostiomeatal en el meato medio
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Pruebas grandes, prueba 2, pregunta 38
+Pregunta 31
+¿Cuál de las siguientes opciones es un dato con mayor especificidad, para el diagnóstico de una sinusitis?
+A. Sensación de presión facial
+B. Descarga posterior
+C. Visualización de pus saliendo por el meato medio
+D. Radiografía de senos paranasales con velamiento del seno maxilar derecho
+E. Cultivo nasal positivo para Staphilococcus aureus
+Respuesta del banco. C. Visualización de pus saliendo por el meato medio
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Pruebas grandes, prueba 3, pregunta 4
+Pregunta 32
+Un niño de 5 años, es traído por su madre, ya que tiene una voz muy ronca y frecuentemente queda afónico. Dice que es hiperactivo, que habla fuerte y que grita y llora con frecuencia. Cuando grita mucho queda disfónico. El examen físico no aporta mayor información. El diagnóstico más probable es:
+A. Bridas o adherencias
+B. Cáncer
+C. Hernias
+D. Edema de Reinke
+E. Cáncer de Laringe
+Respuesta del banco. B. Cáncer
+Sin explicación en la fuente.
+Procedencia. Banco de Cirugía y Especialidades, Pruebas grandes, prueba 3, pregunta 42
+Influenza, bronquiolitis, coqueluche y absceso pulmonar
+Pregunta 33
+Paciente de 21 años, previamente sano, que inicia bruscamente hace dos días un cuadro de malestar general, osteomialgias, cefalea intensa y sensación febril. Especialmente molestas son la cefalea y las mialgias de los óculomotores. Consulta hoy por persistencia de los síntomas mencionados, a los que se ha agregado ligera odinofagia y tos irritativa. Se comprueba fiebre de 39,5  y el examen segmentario sólo muestra eritema faríngeo, sin exudado. ¿Cuál es el diagnóstico más probable?
+A. Neumonitis por Hantavirus
+B. Amigdalitis aguda estreptocócica
+C. Neumonía neumocócica
+D. Influenza
+E. Neumonía por Mycoplasma
+Respuesta del banco. D. Influenza
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 1, pregunta 20
+Pregunta 34
+El tratamiento de elección para el absceso pulmonar es:
+A. Cirugía
+B. Amoxicilina + ácido clavulánico oral
+C. Drenaje por punción transtorácica y metronidazol oral
+D. Ceftriaxona endovenosa
+E. Clindamicina endovenosa y drenaje postural
+Respuesta del banco. E. Clindamicina endovenosa y drenaje postural
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 2, pregunta 15
+Pregunta 35
+Un lactante de 4 meses, sin antecedentes de importancia, ni cuadros respiratorios previos, inicia cuadro de tos y dificultad respiratoria. Al examen se observa con cianosis perioral, uso de musculatura accesoria y el examen pulmonar demuestra sibilancias difusas bilaterales. El diagnóstico más probable es:
+A. Bronquiolitis aguda
+B. Bronquitis aguda
+C. Neumonía bacteriana
+D. Displasia broncopulmonar
+E. Crisis asmática
+Respuesta del banco. A. Bronquiolitis aguda
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 5, pregunta 2
+Pregunta 36
+Un paciente de 40 años consulta por un cuadro de malestar general y fiebre hasta 40,7°C, asociado a tos, odinofagia, cefalea y mialgias intensas. El examen pulmonar es normal y la faringe se aprecia eritematosa, sin exudado. El diagnóstico más probable es:
+A. Hanta
+B. Sinusitis aguda
+C. Influenza
+D. Neumonía neumocócica
+E. Faringitis estreptocócica
+Respuesta del banco. C. Influenza
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 8, pregunta 17
+Pregunta 37
+El tratamiento de elección del absceso pulmonar es:
+A. Clindamicina
+B. Ceftriaxona
+C. Metronidazol
+D. Cloxacilina
+E. Macrólidos
+Respuesta del banco. A. Clindamicina
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 9, pregunta 17
+Pregunta 38
+Un niño de 18 meses de edad, sin antecedentes de importancia, presenta un cuadro de 24horas de evolución de fiebre alta (40,8 grados centígrados), asociado a tos. Este cuadro se daen contexto de una epidemia de influenza, por lo que se realiza un panel viral, que confirmapresencia de virus influenza A. El niño está decaído, sin compromiso respiratorio. ¿Cuál es laconducta más adecuada?
+A. Iniciar paracetamol y manejar ambulatoriamente
+B. Iniciar aspirina y manejar ambulatoriamente
+C. Iniciar paracetamol más oseltamivir y manejar ambulatoriamente
+D. Iniciar aspirina más oseltamivir y manejar ambulatoriamente
+E. Hospitalizar para tratamiento con oseltamivir endovenoso
+Respuesta del banco. A. Iniciar paracetamol y manejar ambulatoriamente
+Explicación original. El paracetamol es el medicamento de elección en la influenza. Los AINEs, en especial laaspirina, tienen riesgo del síndrome de Reye (hepatitis y edema cerebral). El uso de oseltamivires controvertido y actualmente solo se recomienda (tanto en el tratamiento, como profilaxis)para adultos con factores de riesgo, es decir, no en niños (con o sin factores de riesgo), ni enadultos sanos. El oseltamivir endovenoso sí está indicado si hay una neumonía por influenza,con compromiso respiratorio bajo, tanto en niños, como en adultos.
+Procedencia. Guevara 100% real, Prueba Final 1, página PDF 248
+Pregunta 39
+En una sala cuna hay un brote de coqueluche, con 4 casos. ¿Cuál es la conducta para con losdemás niños?
+A. Observarlos
+B. Vacunarlos
+C. Darles profilaxis antibiótica
+D. Darles inmunoglobulina
+E. Medirles los niveles de inmunoglobulina
+Respuesta del banco. C. Darles profilaxis antibiótica
+Explicación original. Si bien es un tema discutido, en la sala cuna hay lactantes, quienes, por tener menos de 1 año(la pregunta no es clara, pero se debe suponer), tienen indicación de profilaxis con macrólidos:azitromicina. Si fueran niños mayores, solo se indicaría la profilaxis antibiótica si fueransintomáticos (lo que dice la evidencia) o factores de riesgo (patología pulmonar o respiratoria,menor de 2 años con menos de 3 dosis de vacuna, mayores de 65 años, embarazadas deltercer trimestre (parto prematuro)).
+Procedencia. Guevara 100% real, Prueba Final 1, página PDF 268
+Pregunta 40
+Un lactante de 5 meses de edad, sin antecedentes de importancia presenta un cuadro de tos ydificultad respiratoria, que inició el día de ayer y que ha ido en franco empeoramiento. Alexamen físico se aprecian sibilancias bilaterales y retracción subcostal. El diagnóstico másprobable es:
+A. Bronquiolitis
+B. Cuerpo extraño
+C. Laringitis obstructiva
+D. Asma
+E. Neumonía
+Respuesta del banco. A. Bronquiolitis
+Explicación original. Tiene un síndrome bronquial obstructivo clásico: dificultad respiratoria, con obstrucción baja:sibilancias. Por ser el primer episodio en un lactante menor a 1 año, se lo llama bronquiolitisaguda y suele ser por VRS. El cuerpo extraño es unilateral y tiene tos, seguida de sibilanciaslocalizadas en el lóbulo inferior derecho, por regla general. La laringitis obstructiva suele ser enlactantes mayores y prescolares y tiene estridor.
+Procedencia. Guevara 100% real, Prueba Final 3, página PDF 329
+Pregunta 41
+El tratamiento más adecuado para un paciente con un absceso pulmonar es:
+A. Amoxicilina
+B. Ceftriaxona
+C. Metronidazol
+D. Clindamicina
+E. Levofloxacino
+Respuesta del banco. D. Clindamicina
+Explicación original. La clindamicina es el tratamiento de elección para el absceso pulmonar (cubre bien anaerobios y tambiénlos gram positivos). Se debe además, realizar drenaje postural (si falla, se hace transbronquial).
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.6, página PDF 613
+Pregunta 42
+La vigilancia epidemiológica de la influenza y otros virus respiratorios se realiza mediante:
+A. Sistema de notificación diaria obligatoria
+B. Sistema de cribado en colegios y salas cuna
+C. Sistema de notificación inmediata a la Seremi de Salud
+D. Sistema de reportes voluntarios desde los centros de salud públicos y privados
+E. Sistema de vigilancia por centros centinela
+Respuesta del banco. E. Sistema de vigilancia por centros centinela
+Explicación original. Las enfermedades respiratorias (también las diarreas) se estudian mediante centros centinelas.
+Procedencia. Guevara 100% real, Cuestionario 5.1, página PDF 754
+Neumonía y complicaciones
+Neumonía adquirida en la comunidad y evaluación
+Pregunta 43
+La conducta más adecuada ante un paciente diagnosticado de neumonía ATS 1, que no responde al tratamiento con amoxicilina oral, luego de 72 horas, es:
+A. Mantener el tratamiento con amoxicilina y reevaluar en 24 horas
+B. Iniciar tratamiento con amoxicilina + ácido clavulánico
+C. Hospitalizar y solicitar radiografía de tórax
+D. Solicitar cultivo de expectoración con antibiograma
+E. Iniciar tratamiento con moxifloxacino oral
+Respuesta del banco: C. Hospitalizar y solicitar radiografía de tórax
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, CARDIOLOGÍA, prueba 5, pregunta 4
+Pregunta 44
+Los niños con fibrosis quística suelen contraer neumonías causadas por:
+A. Mycoplasma pneumoniae
+B. Legionella peumoniae
+C. Streptococcus pneumoniae
+D. Peudomona aureginosa
+E. Streptococcus pyogenes
+Respuesta del banco: D. Peudomona aureginosa
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 2, pregunta 9
+Pregunta 45
+Un paciente de 65 años, fumador de 20 cigarrillos al día, ha presentado 4 episodios de neumonía en los últimos 6 meses, que han respondido bien al tratamiento antibiótico, todos ellos localizados en el lóbulo inferior izquierdo. El examen físico no aporta mayor información. El diagnóstico más probable es:
+A. Bronquitis crónica
+B. EPOC
+C. Cáncer bronquial
+D. Bronquiectasias
+E. Fibrosis pulmonar
+Respuesta del banco: C. Cáncer bronquial
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 5
+Pregunta 46
+Un paciente de 58 años presenta al mismo tiempo una neumonía neumocócica y una infección urinaria por Escherichia coli sensible. ¿Qué tratamiento antibiótico sería más recomendable?
+A. Ciprofloxacino
+B. Ceftriaxona
+C. Metronidazol
+D. Moxifloxacino
+E. Gentamicina
+Respuesta del banco: B. Ceftriaxona
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, GASTROENTEROLOGÍA, prueba 3, pregunta 10
+Pregunta 47
+Una paciente de 30 años presenta un cuadro de tos con expectoración, asociada a fiebre y disnea, de 3 días de evolución y cuyos síntomas han ido empeorando. Al examen físico se aprecia bastante taquipneica y se auscultan crépitos en la base pulmonar derecha y en la mitad superior del campo pulmonar izquierdo. Se solicita radiografía de tórax que es compatible con una neumonía multilobar, con compromiso de los lóbulos medio e inferior derecho y superior izquierdo. El tratamiento antibiótico más adecuado es:
+A. Amoxicilina
+B. Amoxicilina más ácido clavulánico
+C. Ceftriaxona
+D. Ceftriaxona + levofloxacino
+E. Gentamicina + vancomicina
+Respuesta del banco: B. Amoxicilina más ácido clavulánico
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 4, pregunta 7
+Pregunta 48
+Una paciente está hospitalizada hace 10 horas por una neumonía del lóbulo inferior izquierdo, adquirida en la comunidad, ATS III, con fiebre hasta 41,5°C y escasos requerimientos de oxígeno. Su presión arterial es 120/80 mmHg y su pulso es de 100 lpm. Se solicitan tres hemocultivos y se inicia tratamiento con ceftriaxona, de los que uno de ellos resulta positivo para Staphilococcus aureus, mientras que los otros 2 resultan negativos. La conducta más adecuada es:
+A. Iniciar vancomicina y supender la ceftriaxona
+B. Iniciar cefazolina y suspender la ceftriaxona
+C. Agregar vancomicina al tratamiento con ceftriaxona
+D. Agregar cloxacilina al tratamiento con ceftriaxona
+E. Mantener la ceftriaxona, ya que muy probablemente se trata de contaminación de la muestra
+Respuesta del banco: D. Agregar cloxacilina al tratamiento con ceftriaxona
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 5, pregunta 6
+Pregunta 49
+Un paciente cursando una neumonía grave, con insuficiencia respiratoria y necesidad de ventilación mecánica debe ser tratado con:
+A. Ceftriaxona sola
+B. Ceftazidina + vancomicina
+C. Cefotaximo + clindamicina
+D. Vancomicina + ampicilina
+E. Claritromicina + cefalosporina de tercera generación
+Respuesta del banco: B. Ceftazidina + vancomicina
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 6, pregunta 20
+Pregunta 50
+¿Qué tratamiento antibiótico indicaría a un adulto mayor postrado, que cursa simultáneamente con una infección urinaria y una neumonía adquirida en la comunidad ATS II, que se niega a ser hospitalizado?
+A. Clindamicina
+B. Claritromicina
+C. Moxifloxacino
+D. Amoxicilina + ácido clavulánico
+E. Cefuroximo
+Respuesta del banco: E. Cefuroximo
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 11, pregunta 15
+Pregunta 51
+Un paciente de 29 años, alérgico a la penicilina, sin patologías pulmonares de base, es diagnosticado deuna neumonía del lóbulo inferior izquierdo, mediante una radiografía de tórax. Está en buenas condiciones,eupneico, aunque se siente decaído y presenta abundante tos. Su saturación arterial de oxígeno es normal.¿Qué antibiótico es más adecuado para su tratamiento?
+A. Azitromicina
+B. Moxifloxacino
+C. Ceftriaxona
+D. Clindamicina
+E. Cefadroxilo
+Respuesta del banco: A. Azitromicina
+Explicación original: Tiene una neumonía sin signos de gravedad, por lo que no requiere hospitalización y debe ser manejadoambulatoriamente. Es una neumonía típica, por lo que, si no fuera alérgico, debería tratarse conamoxicilina, pero por ser alérgico a la penicilina, se debe tratar con macrólidos. El moxifloxacino también esuna respuesta aceptable, pero tiene una cobertura mayor a lo necesario, por lo que no es de elección.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 12–13
+Pregunta 52
+Un paciente de 70 años, con antecedente de haber presentado un shock anafiláctico conamoxicilina, presenta un cuadro de tos, asociado a fiebre y expectoración, con dolor torácico,que aumenta al respirar. Al examen físico presenta FC: 75x', PA: 120/80 mmHg, FR: 15x',saturación arterial de O2: 96%, examen pulmonar con crepitaciones pulmonares en la basederecha, examen cardiaco normal. Se solicita una radiografía de tórax, que se muestra acontinuación: ¿Qué antibiótico es el más adecuado?
+A. Ceftriaxona
+B. Amoxicilina + ácido clavulánico
+C. Azitromicina
+D. Clindamicina
+E. Ciprofloxacino
+Respuesta del banco: C. Azitromicina
+Explicación original: Tiene una neumonía de tratamiento ambulatorio, en adulto mayor (en teoría sería amoxicilina-clavulánico), pero por ser alérgico, de elección será un macrólido.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 3, página PDF 74
+Pregunta 53
+Un paciente de 9 años presenta un cuadro de tos de 2 semanas de evolución, asociado arinorrea escasa. En los últimos días la tos ha aumentado y se ha agregado disnea de esfuerzo.Al examen físico se auscultan sibilancias bilaterales, espiratorias y algunos crépitos. Se solicitaradiografía, que se muestra a continuación: ¿Cuál es la conducta más adecuada?
+A. Iniciar tratamiento sintomático
+B. Iniciar amoxicilina oral
+C. Iniciar azitromicina oral
+D. Iniciar tratamiento con corticoides inhalados cada 12 horas y salbutamol inhalado SOS
+E. Solicitar ecocardiografía
+Respuesta del banco: C. Iniciar azitromicina oral
+Explicación original: Es una neumonía atípica por Mycoplasma, tanto por la clínica arrastrada en un escolar, conobstrucción, como por lo que se alcanza a ver en la radiografía (patrón intersticial, mayor en lasbases). Se trata con macrólidos (azitromicina) o con levofloxacino (en niños no se recomiendanlas quinolonas).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 245
+Pregunta 54
+Un niño de 5 años presenta un cuadro de tos con expectoración mucopurulenta de 3 días deevolución, asociado a fiebre y malestar general. Al examen físico se aprecia en buenascondiciones generales, saturando 96% con FiO2 ambiental. Se auscultan crepitaciones en ellóbulo inferior izquierdo. Se solicita una radiografía de tórax, que muestra una imagen de rellenode todo el lóbulo inferior izquierdo. El tratamiento más adecuado es:
+A. Sintomático
+B. Amoxicilina
+C. Ceftriaxona
+D. Clindamicina
+E. Manejo broncoscópico
+Respuesta del banco: B. Amoxicilina
+Explicación original: Tiene una neumonía del lóbulo inferior izquierdo. Por condensar en un lóbulo, el agente másprobable es un neumococo. Además, por no tener criterios de gravedad (satura bien, etc.), sepuede tratar ambulatoriamente, con amoxicilina v.o.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 2, página PDF 279
+Pregunta 55
+Un paciente de 70 años es diagnosticado de una neumonía del lóbulo inferior derecho, mediante unaradiografía. Al examen físico está en buenas condiciones, satura 96% a FiO2 ambiental y sus signos vitalesson normales. ¿Qué antibiótico es más adecuado para el tratamiento de este paciente?
+A. Clindamicina
+B. Ceftriaxona
+C. Amoxicilina
+D. Amoxicilina + ácido clavulánico
+E. Azitromicina
+Respuesta del banco: D. Amoxicilina + ácido clavulánico
+Explicación original: Es una neumonía adquirida en la comunidad, sin criterios de severidad, por lo que no requierehospitalización. Se deben indicar antibióticos orales y por tener más de 65 años, de elección es laamoxicilina con ácido clavulánico (ya que cubre bien Haemophilus). La azitromicina también es unarespuesta correcta, ya que cubre perfectamente todos los gérmenes, pero por regla general, la primeralínea es la amoxicilina-clavulánico y los macrólidos solo se indican en pacientes alérgicos o con neumoníaspor atípicos (ej. Mycoplasma). Si hubiese tenido menos de 65 años, la respuesta hubiese sido amoxicilina.Si hubiese estado más grave, con indicación de hospitalización, habría sido correcta la ceftriaxona.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 349
+Pregunta 56
+Un paciente, cursando una neumonía neumocócica, con antecedente de insuficiencia cardíaca, evolucionacon franco deterioro del estado general. En su examen físico destaca PA: 70/30 mmHg y FC: 130 lpm. Serealiza monitorización invasiva, constatándose una marcada disminución de la resistencia vascularperiférica. El diagnóstico más probable es:
+A. Shock séptico
+B. Shock hipovolémico
+C. Shock cardiogénico
+D. Shock anafiláctico
+E. Shock medular
+Respuesta del banco: A. Shock séptico
+Explicación original: La marcada disminución de la RVP es diagnóstica de un shock vasodilatador, que incluye al séptico,medular y anafiláctico. Tanto shock hipovolémico, como cardiogénico tienen elevada la RVP.Por la infección de base, lo más probable es que sea séptico. Si hubiese recibido un fármaco yevolucionado con urticaria y angioedema, sería anafiláctico. Asimismo, el antecedente de trauma medularsugiere shock medular.Vale la pena recordar que en contexto de una infección, lo más frecuente es que se trate de un shockhipovolémico, por lo que la primera medida es siempre dar el SF y solo si no responde, se asume que esséptico y se inicia la noradrenalina.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Cardiología 2.2, página PDF 390
+Pregunta 57
+Un paciente cursando una neumonía grave, presenta los siguientes gases arteriales:PaO2: 55 mmHg, PaCO2: 58 mmHg, pH: 7,28. El diagnostico gasométrico es:
+A. Insuficiencia respiratoria global con acidosis respiratoria
+B. Insuficiencia respiratoria parcial con acidosis respiratoria
+C. Insuficiencia respiratoria global con acidosis metabólica
+D. Insuficiencia respiratoria parcial con acidosis metabólica
+E. Error de la muestra, con toma de gases venosos
+Respuesta del banco: A. Insuficiencia respiratoria global con acidosis respiratoria
+Explicación original: Tiene la PaO2 menor a 60, por lo que tiene una insuficiencia respiratoria. La PaCO2 es mayor a 49, por loque hay una hipercarbia grave y por tanto la insuficiencia respiratoria es de tipo global. Finalmente, tiene elpH bajo (menor a 7,36), lo que asociado al CO2 alto, es una acidosis respiratoria.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 419
+Pregunta 58
+La asociación de matidez, crepitaciones y broncofonía, en un lóbulo pulmonar, sugiere un(a):
+A. Derrame pleural
+B. Neumotórax
+C. Neumonía
+D. Cuerpo extraño
+E. Atelectasia
+Respuesta del banco: C. Neumonía
+Explicación original: El derrame tiene matidez, disminución del MP.El neumotórax tiene hipersonoridad y disminución del MP.La neumonía tiene todo lo descrito.El CE tiene clínica obstructiva (disminución del MP, sibilancias e hipersonoridad), pero localizada en unazona o de atelectasia.La atelectasia tiene una clínica similar a la neumonía, con la única diferencia que suele presentardisminución de las vibraciones vocales (la neumonía las aumenta y tiene broncofonía), salvo excepciones.Además, puede desviar la tráquea o el mediastino hacia ipsilateral.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 423
+Pregunta 59
+Un paciente de 30 años presenta un cuadro de fiebre y tos con expectoración, asociado a malestar generalintenso y disnea. Al examen físico está taquipneico con 35 rpm, satura 85% a FiO2 ambiental y seauscultan crepitaciones en la base pulmonar derecha. Se solicita una radiografía de tórax, que muestra unaimagen de condensación de los lóbulos medio y superior derecho. El tratamiento más adecuado es:
+A. Clindamcicina
+B. Ceftriaxona
+C. Amoxicilina
+D. Amoxicilina + ácido clavulánico
+E. Moxifloxacino
+Respuesta del banco: B. Ceftriaxona
+Explicación original: Tiene una neumonía adquirida en la comunidad (NAC). Por CURB-65 tiene solo 1 punto (FR mayor a 30),sin embargo, no es posible manejarlo de manera ambulatoria, ya que 1. Satura apenas 85% (recordar quebajo 90%, suele haber una PaO2 menor a 60 mmHg, es decir, suele estar en insuficiencia respiratoria) y 2.Tiene compromiso de 2 lóbulos.Por tanto, se debe hospitalizar y tratar con ceftriaxona endovenosa, que es el antibiótico de elección parael manejo de las neumonías graves en los adultos (los niños se tratan sin problemas con ampicilina openicilina endovenosa, aunque también se pueden tratar con ceftriaxona).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 424–425
+Pregunta 60
+Un paciente de 59 años, diagnosticado de fibrosis pulmonar, consulta por fiebre hasta 38,6°C, asociado amalestar general y tos con expectoración mucopurulenta. Al examen físico se encuentra en buenascondiciones, satura 95% a FiO2 ambiental y tiene una frecuencia cardíaca de 90x'. El examen pulmonarmuestra crepitaciones difusas, compatibles con su patología de base. Se solicita una radiografía de tóraxque muestra imágenes compatibles con fibrosis pulmonar, asociadas a una zona de relleno alveolar en ellóbulo superior izquierdo. ¿Cuál es la conducta más adecuada?
+A. Indicar tratamiento ambulatorio con amoxicilina
+B. Indicar tratamiento ambulatorio con amoxicilina más ácido clavulánico
+C. Indicar tratamiento endovenoso con ceftriaxona
+D. Indicar tratamiento endovenoso con ceftazidima más clindamicina
+E. Indicar tratamiento endovenoso con ceftriaxona más metronidazol
+Respuesta del banco: B. Indicar tratamiento ambulatorio con amoxicilina más ácido clavulánico
+Explicación original: Es una neumonía, en un paciente en buenas condiciones generales, sin criterios de hospitalización. Portanto debe ser manejado de manera ambulatoria. Por tener de base una patología pulmonar, el tratamientode elección es la amoxicilina más ácido clavulánico (cubrir además Haemophilus: en mayores de 65 años yen patología pulmonar).La amoxicilina sola habría sido la respuesta, si no tuviese la fibrosis pulmonar.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 426; GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final USS Capítulo 1 con nota, página PDF 1028
+Pregunta 61
+Identifique la asociación CORRECTA entre la patología y el mecanismo de hipoxemia:
+A. Alteración neuromuscular - Trastorno V/Q
+B. Neumonía - Shunt
+C. EPOC - Trastorno de la Difusión
+D. Fibrosis pulmonar - Hipoventilación
+E. Tromboembolismo pulmonar - Shunt
+Respuesta del banco: B. Neumonía - Shunt
+Explicación original: Las neumonías producen hipoxemia principalmente por el mecanismo de shunt o cortocircuito. Por ello esque no responden bien a oxígeno y toda neumonía con insuficiencia respiratoria asociada, deberíaconectarse al ventilador mecánico, en lugar de simplemente administrar oxígeno. Respecto a las demás:Alteración neuromuscular - Hipoventilación.EPOC - Trastorno V/Q (se afecta la ventilación).Fibrosis pulmonar - Trastorno de la difusión.Tromboembolismo pulmonar - Trastorno V/Q (se afecta la perfusión).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 428
+Pregunta 62
+¿Qué tratamiento antibiótico le parece más adecuado para un paciente cursando una neumonía grave, querequiere ventilación mecánica y uso de drogas vasoactivas?
+A. Ceftriaxona sola
+B. Ceftriaxona + penicilina
+C. Clindamicina + penicilina
+D. Ceftriaxona + levofloxacino
+E. Cefotaximo + metronidazol
+Respuesta del banco: D. Ceftriaxona + levofloxacino
+Explicación original: En general, los pacientes con neumonías graves, que requieren de cuidados intensivos, deben recibirantibióticos biasociados con una cefalosporina de tercera generación (ceftriaxona o cefotaximo) más unmacrólido (ej. Azitromicina/claritromicina) o quinolona respiratoria (levofloxacino).Si es una neumonía intrahospitalaria, en cambio, se debe indicar antibióticos que cubran además losgérmenes de dicho centro hospitalario (ej. Carbapenémicos, cefepime, etc, según la flora específica delhospital).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 429
+Pregunta 63
+Un paciente de 66 años, diagnosticado de EPOC leve, consulta por fiebre, asociada a tos conexpectoración. Al examen se ve en buenas condiciones, algo decaído, con saturación arterial de 94% (susaturación basal es de 95%). Se auscultan sibilancias escasas bilaterales, espiración prolongada y algunoscrépitos en la mitad superior del campo pulmonar izquierdo. Se solicita una radiografía de tórax, quedemuestra una imagen de condensación en parte del lóbulo superior izquierdo. El tratamiento másadecuado para este paciente es:
+A. Amoxicilina
+B. Amoxicilina más ácido clavulánico
+C. Clindamicina
+D. Ceftriaxona
+E. Ceftriaxona más levofloxacino
+Respuesta del banco: B. Amoxicilina más ácido clavulánico
+Explicación original: El diagnóstico es una neumonía adquirida en la comunidad (NAC), sin criterios de hospitalización, ya que elEPOC de base no está descompensado. Por lo tanto, se tratará de manera ambulatoria. Tanto por tenermás de 65 años, como por tener una enfermedad respiratoria de base, es de elección la amoxicilina másácido clavulánico (para cubrir Haemophilus además). Si fuera menor de 65 años, sin comorbilidad, larespuesta habría sido amoxicilina. SI hubiese tenido criterios de hospitalización, sería ceftriaxona. Laclindamicina se usa para el tratamiento del absceso pulmonar.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 433
+Pregunta 64
+Un paciente presenta un cuadro de mialgias y fiebre alta, asociada a tos seca. Al tercer día evoluciona condificultad respiratoria, con pequeños esfuerzos. Al examen físico está taquipneico, satura 91% y seauscultan crepitaciones pulmonares bilaterales, por lo que se solicita una radiografía de tórax, que muestraun patrón intersticial bilateral. Se solicita panel viral, que resulta positivo para virus influenza A. Laconducta más adecuada es:
+A. Enviar a domicilio con tratamiento sintomático
+B. Enviar a domicilio con amoxicilina oral
+C. Enviar a domicilio con levofloxacino oral
+D. Hospitalizar, iniciar oxígeno y oseltamivir
+E. Hospitalizar, iniciar oxígeno y ceftriaxona
+Respuesta del banco: D. Hospitalizar, iniciar oxígeno y oseltamivir
+Explicación original: Es una influenza clínica, complicada con una neumonitis viral (neumonía intersticial) y confirmada con elpanel viral y la radiografía. Por tanto, es una influenza grave que requiere tratamiento con soporterespiratorio y oseltamivir endovenoso. Probablemente también se le darán antibióticos (ceftriaxona), perolo importante es el oseltamivir. Recordar que también existe la neumonía estafilocócica postinfluenza (que se trata con cloxacilina), peroque suele aparecer 1 a 2 semanas después de la influenza y se presenta como una neumonía bilateralsevera y cavitada (con abscesos).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 435
+Pregunta 65
+La conducta más adecuada ante un paciente de 30 años, diagnosticado de neumonía adquirida en lacomunidad, que no responde al tratamiento con amoxicilina oral, luego de 72 horas, persistiendo febril,decaído y con dolor con tope inspiratorio, es:
+A. Mantener el tratamiento con amoxicilina y reevaluar en 24 horas
+B. Iniciar tratamiento con amoxicilina + ácido clavulánico
+C. Hospitalizar y solicitar radiografía de tórax
+D. Solicitar cultivo de expectoración con antibiograma
+E. Iniciar tratamiento con moxifloxacino oral
+Respuesta del banco: C. Hospitalizar y solicitar radiografía de tórax
+Explicación original: La causa más frecuente de falta de respuesta al tratamiento antibióticos, luego de 48 a 72 horas, es lapresencia de un empiema o un derrame paraneumónico, es decir, la presencia de una complicación. Porello, lo primero es solicitar una radiografía de tórax, para buscar dicha complicación. Es raro que hayaresistencia, por lo que solo se cambia el antibiótico si es que no responde y se descarta la complicación.En cambio, en las otitis medias agudas y en las sinusitis bascterianas, que no responden en 3 días, se debe
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 437–438
+Pregunta 66
+Un paciente de 35 años, presenta un cuadro compatible con una influenza, que evoluciona favorablemente,con tratamiento sintomático. Sin embargo, siete días después inicia un cuadro de tos, con expectoraciónmucopurulenta y fiebre alta, asociada a dificultad respiratoria y marcado compromiso del estado general.Se solicita una radiografía de tórax, que muestra zonas de relleno bilaterales e imágenes sugerentes demúltiples abscesos pulmonares. El agente etiológico más probable es:
+A. Neumococo
+B. Virus hanta
+C. Anaerobios
+D. Adenovirus
+E. Estafilococo áureo
+Respuesta del banco: E. Estafilococo áureo
+Explicación original: Es una clásica neumonía estafilocócica postinfluenza. Ocurre 1 a 2 semanas después de una infección porinfluenza y se caracteriza por ser grave y con afectación bilateral, frecuentemente cavitada, con múltiplesabscesos. La importancia es que se debe agregar cloxacilina o cefazolina endovenosa al tratamiento, paracubrir el S. aureus.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.5, página PDF 440
+Pregunta 67
+Una paciente de 50 años, diagnosticada de fibrosis pulmonar consulta por fiebre y tos productiva. Alexamen físico se encuentra en buenas condiciones, con pulso 87x' regular, presión arterial: 120/80 mmHg,frecuencia respiratoria: 17x', temperatura axilar: 38, 5°C y saturación arterial de oxígeno: 94%. Al examenpulmonar se auscultan crépitos bilaterales. Se solicita radiografía de tórax que muestra los cambiospropios de la fibrosis pulmonar, asociados a una zona de relleno alveolar en el lóbulo inferior izquierdo, queno aparecía en las radiografías anteriores. La conducta más adecuada es:
+A. Indicar amoxicilina oral
+B. Iniciar amoxicilina más ácido clavulánico oral y controlar de forma ambulatoria
+C. Hospitalizar e iniciar ceftriaxona endovenosa
+D. Hospitalizar en UCI e iniciar una asociación entre un macrólido y una cefalosporina de tercera generación
+E. Hospitalizar en UCI e iniciar una asociación entre una quinolona y una cefalosporina de tercera generación
+Respuesta del banco: B. Iniciar amoxicilina más ácido clavulánico oral y controlar de forma ambulatoria
+Explicación original: El diagnóstico es una neumonía adquirida en la comunidad (NAC), sin criterios de hospitalización, ya que apesar de tener una fibrosis pulmonar, no hay desaturación arteril ni mayor descompensación. Por lo tanto,se tratará de manera ambulatoria. Por tener una enfermedad respiratoria de base, es de elección laamoxicilina más ácido clavulánico (para cubrir Haemophilus además). Si fuera menor de 65 años, sincomorbilidad, la respuesta habría sido amoxicilina. Si hubiese tenido criterios de hospitalización, seríaceftriaxona. Si hubiese estado muy grave, con requerimiento de UCI, la respuesta habría sido la D o la E:cefalosporina de tercera generación más un macrólido o quinolona respiratoria (levofloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.5, página PDF 445–446
+Pregunta 68
+Un paciente de 14 años consulta por disnea y malestar general, asociado a tos frecuente. Refiere que hace15 días inició un cuadro catarral, con rinorrea y tos y que esta última fue aumentando, agregándose disneade esfuerzo en el último tiempo. Al examen físico se auscultan algunas sibilancias y crepitaciones difusas.La radiografía de tórax muestra engrosamientos peribronquiales y un patrón alveolointersticial. Eltratamiento más adecuado es:
+A. Amoxicilina
+B. Ceftriaxona
+C. Levofloxacino
+D. Broncodilatadores + corticoides
+E. Amoxicilina + ácido clavulánico
+Respuesta del banco: C. Levofloxacino
+Explicación original: La clínica es de una neumonía atípica, causadas habitualmente por Mycoplasma pneumoniae y Chlamydiapneumoniae. Comienza como un cuadro catarral (parecido a viral y luego empeora y aparecen los signosde afectación pulmonar. Asimismo, suele tener compromiso bilateral, mayores en las bases y síntomasobstructivos (sibilancias). La radiografía también suele mostrar un patrón alveolointersticial y afectaciónperibronquial.Como el Mycoplasma no tiene pared celular, no sirve ningún betalactámico (penicilinas y ni cefalosporinas),ya que actúan inhibiendo la síntesis de la pared celular. Se debe tratar con macrólidos de elección(azitromicina / claritromicina) o bien con quinolonas respiratorias (levofloxacino / moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 447
+Pregunta 69
+¿Cuál de las siguientes conductas es MENOS indicada en un paciente EPOC cursando una neumonía y quesatura 80% a FiO2 ambiental?
+A. Iniciar oxígeno al 50%
+B. Administrar corticoides sistémicos
+C. Realizar nebulización con broncodilatadores de corta acción por vía inhalatoria
+D. Solicitar gases de sangre arterial
+E. Administrar antibióticos endovenosos
+Respuesta del banco: A. Iniciar oxígeno al 50%
+Explicación original: El manejo del EPOC descompensado (recordando que la mayoría de las descompensaciones se deben ainfecciones bacterianas), se realiza con O2 en dosis bajas (al 24% de elección), ya que de lo contrario,aumenta el riesgo de evolucionar a una hipercarbia severa, con encefalopatía, ya que el oxígeno deprime elcentro respiratorio y se produce hipoventilación.De hecho, cuando es necesario dar dosis mayores de oxígeno, necesariamente se debe conectar alventilador mecánico (ej. PaO2 menor a 35 mmHg o PCO2 mayor a 60 mmHg)
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 450
+Pregunta 70
+¿Cuál de los siguientes es la mejor opción para un paciente alérgico a la penicilina, con una NAC de manejoambulatorio?
+A. Amoxicilina + ácido clavulánico
+B. Azitromicina
+C. Ceftriaxona
+D. Clindamicina
+E. Ampicilina + clorfenamina
+Respuesta del banco: B. Azitromicina
+Explicación original: La amoxicilina y ampicilina son penicilinas, así que no se pueden indicar, por ser alérgico. La azitromicina (ylos macrólidos en general) son el tratamiento de elección en alérgicos, ya que cubren muy bien alneumococo y al Haemophilus influenzae, que son los agentes más frecuentes. También cubren a losatípicos (micoplasma, Chlamydia), por lo que además son de elección en la neumonía atípica. La ceftriaxona se da por vía endovenosa, así que se da en pacientes hospitalizados. Además, hayreactividad alérgica cruzada entre las penicilinas y las cefalosporinas en un 10% de los casos, por lo quehay una contraindicación relativa. Eso sí, solo el shock anafiláctico o el angioedema laríngeo, en relación aluso de penicilinas, son contraindicación absoluta del uso de cefalosporinas.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 452
+Pregunta 71
+Un paciente de 59 años, sin antecedentes de importancia, presenta un cuadro de malestar general, fiebrey tos con expectoración mucopurulenta de dos días de evolución. Al examen físico está en buenascondiciones generales, eupneico y con signos vitales normales, pero se auscultan crepitacioneslocalizadas en el lóbulo superior izquierdo. Se solicita una radiografía de tórax, que muestra una imagen decondensación en dicho lóbulo. El tratamiento antibiótico más adecuado para este paciente es:
+A. Amoxicilina
+B. Clindamicina
+C. Penicilina G
+D. Amoxicilina +ácido clavulánico
+E. Moxifloxacino
+Respuesta del banco: A. Amoxicilina
+Explicación original: Tiene una neumonía típica, confirmada con la radiografía. No tiene ningún criterio de gravedad por lo quese debe manejar ambulatoriamente. Además, por ser menor de 65 años y sin patología crónica, de elecciónse tratará con amoxicilina sola. Si hubiese sido mayor de 65 años o con patología crónica, de elección seríaamoxicilina más ácido clavulánico.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 593
+Pregunta 72
+Un paciente de 20 años presenta un cuadro de rinorrea y tos de 15 días de evolución, que en último tiempoha empeorado, agregándose disnea de esfuerzos. Al examen físico presenta buen estado general, connormalidad de las frecuencias cardíaca y respiratoria, la presión arterial y la saturación arterial de oxígeno.Tiene sibilancias y crepitaciones bilaterales y está febril a 38°C. Su radiografía de tórax muestra un patrónalveolointersticial bilateral, con engrosamiento peribronquial. La conducta más adecuada es:
+A. Solicitar cultivo de expectoración y hemocultivos
+B. Iniciar amoxicilina más ácido clavulánico oral
+C. Iniciar ceftriaxona endovenosa
+D. Iniciar azitromicina oral
+E. Iniciar clindamicina oral
+Respuesta del banco: D. Iniciar azitromicina oral
+Explicación original: Tiene una clínica clásica de neumonía atípica (generalmente causada por mycoplasma): cuadro arrastrado,similar a una infección viral, que evoluciona a una neumonía bilateral, con patrón alveolo-intersticial.Se trata con macrólidos (azitromicina, claritromicina o eritromicina), o bien con quinolonas respiratorias(levofloxacino o moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 594–595
+Pregunta 73
+Una paciente de 35 años, embarazada presenta un cuadro de fiebre, mialgias y aparición de un exantemavesicular generalizado, muy pruriginoso. Dos días después inicia cuadro de tos, con disnea, constatándosetaquipnea importante y desaturación arterial de oxígeno, por lo que se solicita una radiografía de tórax, quemuestra un infiltrado intersticial bilateral, difuso. El diagnóstico más probable es:
+A. Listeriosis
+B. Leptospirosis
+C. Neumonía varicelatosa
+D. Neumonía estafilocócica
+E. Tuberculosis miliar
+Respuesta del banco: C. Neumonía varicelatosa
+Explicación original: Comenzó como una varicela clásica: exantema pruriginoso vesiculopustular (aunque luego se vuelvepolimorfo), precedido por fiebre, mialgias y compromiso del estado general.En los adultos y especialmente en las embarazadas tiene riesgo de evolucionar a una neumonía viral grave(neumonía varicelatosa o neumonitis varicelatosa), la que se debe tratar con sopor y aciclovir por víaendovenosa.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.4, página PDF 604–605
+Pregunta 74
+Un paciente de 30 años presenta un cuadro de tos, con expectoración, asociado a malestar general, fiebrey posteriormente, dificultad respiratoria. Al examen físico está taquipneico a 35 rpm, febril y taquicárdico a100xʼ, con saturación arterial de 90% a FiO2 ambiental. El examen pulmonar muestra crepitaciones en labase izquierda. Se solicita una radiografía de tórax, que muestra una imagen de condensación del lóbuloinferior izquierdo. ¿Qué tratamiento antibiótico es el más adecuado para este paciente?
+A. Ceftriaxona
+B. Amoxicilina más ácido clavulánico
+C. Amoxicilina
+D. Ceftriaxona más levofloxacino
+E. Azitromicina
+Respuesta del banco: A. Ceftriaxona
+Explicación original: Es una neumonía con criterios de hospitalización, por lo que se trata con ceftriaxona. Si bien no cumplecon los criterios del CURB 65, sí tiene una desaturación arterial importante, por lo que requiere oxígeno.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.5, página PDF 606
+Pregunta 75
+Un paciente de 80 años presenta un cuadro de dificultad respiratoria, asociada a fiebre y tos conexpectoración mucopurulenta. Al examen físico se ve desorientado, con taquipnea de 40 rpm y cianosis.Su saturación arterial de oxígeno es de 66%, que mejora a 75% al dar oxígeno al 40%. Su frecuenciacardíaca es 110 xʼ, y su presión arterial es de 90/50 mmHg, además de tener una temperatura de 40°C. Sesolicita una radiografía de tórax que demuestra una imagen sugerente de neumonía bilateral, que afecta loslóbulos inferiores de ambos pulmones y el lóbulo medio. Su hemograma muestra leucocitosis depredominio neutrofílico. ¿Qué tratamiento antibiótico es el más adecuado para este paciente?
+A. Ceftriaxona
+B. Amoxicilina más ácido clavulánico
+C. Vancomicina más clindamicina
+D. Ceftriaxona más levofloxacino
+E. Azitromicina más cloxacilina
+Respuesta del banco: D. Ceftriaxona más levofloxacino
+Explicación original: Requiere de hospitalización en UCI, porque necesita conectarse a Ventilación mecánica, dado que tieneuna insuficiencia respiratoria severa. Por regla general, las neumonías en la UCI se tratan con ceftriaxonamás azitromicina o levofloxacino.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.6, página PDF 612
+Pregunta 76
+Un paciente de 50 años consulta por malestar general, fiebre y tos con expectoración mucopurulenta de 4días de evolución. Refiere que ha presentado hasta 40°C y presenta calofríos solemnes. Al examen físicose constatan crépitos en la base pulmonar derecha, asociada a respiración soplante y aumento de latransmisión de la voz, por lo que se solicita una radiografía de tórax, que muestra condensación de todo ellóbulo inferior derecho. El agente etiológico más probable es:
+A. Mycoplasma pneumoniae
+B. Estafilococo dorado
+C. Neumococo
+D. Anaerobios
+E. Pseudomona aureginosa
+Respuesta del banco: C. Neumococo
+Explicación original: Es una neumonía típica clásica (fiebre, tos y expectoración, más signos clínicos y radiológicos decondensación en un lóbulo). La causa más frecuente de NAC clásica es el neumococo.El Mycoplasma es causa de las neumonías atípicas (cuadro que inicia como un resfrío, que dura varios díasy va empeorando, con compromiso bilateral, mayor en las bases y patrón alveolointersticial bilateral.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.2, página PDF 626–627
+Neumonía atípica
+Pregunta 77
+Un adolescente de 13 años presenta cuadro de tos, rinorrea, odinofagia de 12 días de evolución. En las últimas 48 horas se produce un aumento de la tos y se agregan malestar general y disnea de esfuerzos. Al examen físico destaca fiebre de 38°C y examen pulmonar con crépitos bibasales, mayores a derecha y sibilancias escasas. El resto del examen no aporta mayor información. El diagnóstico más probable es:
+A. Bronquitis aguda
+B. Neumonía neumocócica
+C. Neumonía atípica
+D. Crisis asmática
+E. Tromboembolismo pulmonar
+Respuesta del banco: C. Neumonía atípica
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 18
+Pregunta 78
+Un paciente de 14 años consulta por tos de 13 días de evolución, asociada disnea que inició hace cerca de4 días y que ha ido en aumento. Al examen físico se constatan algunas sibilancias y crepitacionesbilaterales, por lo que se solicita una radiografía, que demuestra imágenes de infiltrado alveolointersticialbilateral, con predominancia en las bases. El agente etiológico más probable es:
+A. Bordetella pertusis
+B. Mycoplasma pneumoniae
+C. Micobacterium tuberculosis
+D. Streptococcus pneumoniae
+E. Aspergillus fumigatus
+Respuesta del banco: B. Mycoplasma pneumoniae
+Explicación original: Tiene una clínica clásica de neumonía atípica (generalmente causada por micoplasma y en segundo lugarChlamyda penumoniae): cuadro arrastrado, similar a una infección viral, que evoluciona a una neumoníabilateral, con patrón alveolo-intersticial.Se trata con macrólidos (azitromicina, claritromicina o eritromicina), o bien con quinolonas respiratorias(levofloxacino o moxifloxacino).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.4, página PDF 600
+Neumonía neonatal y pediátrica
+Pregunta 79
+La primera causa de Neumonía en el recién nacido es:
+A. Neumococo
+B. Virus respiratorio sincicial
+C. Estreptococo agalactiae
+D. Bacilos gram negativos
+E. Mycoplasma pneumoniae
+Respuesta del banco: C. Estreptococo agalactiae
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 1, pregunta 11
+Pregunta 80
+Un recién nacido de 2 días de vida, es diagnosticado de neumonía. La terapia antibiótica empírica más adecuada es:
+A. Ampicilina sola
+B. Cefotaximo + vancomicina
+C. Ceftriaxona + claritromicina
+D. Gentamicina + clindamicina
+E. Cefotaximo + ampicilina
+Respuesta del banco: E. Cefotaximo + ampicilina
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 5, pregunta 3
+Pregunta 81
+Identifique la asociación INCORRECTA entre la patología y su agente causal
+A. Bronquiolitis – Virus sincicial
+B. Laringitis obstructiva – Virus parainfluenza
+C. Sinusitis bacteriana – Neumococo
+D. Neumonía neonatal – Streptococcus pneumoniae
+E. Neumonía atípica – Mycoplasma pneumoniae
+Respuesta del banco: D. Neumonía neonatal – Streptococcus pneumoniae
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 9, pregunta 19
+Pregunta 82
+¿Cuál es el agente causal de la mayoría de las neumonías del lactante menor de un año?
+A. Neumococo
+B. Haemophilus influenza
+C. Mycoplasma pneumoniae
+D. Adenovirus
+E. Virus respiratorio sincicial
+Respuesta del banco: D. Adenovirus
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 7, pregunta 15
+Neumonía aspirativa
+Pregunta 83
+¿Qué tratamiento indicaría a un paciente con trastorno de la deglución que presenta una neumonía?
+A. Amoxicilina
+B. Ceftriaxona
+C. Ceftriaxona + clindamicina
+D. Levofloxacino + cloxacilina
+E. Claritromicina
+Respuesta del banco: C. Ceftriaxona + clindamicina
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 6, pregunta 17
+Pregunta 84
+Un paciente con un accidente vascular reciente presenta un cuadro de fiebre y tos con expectoraciónpurulenta, de 2 días de evolución, que ha ido empeorando. Al examen físico está muy decaído, taquipneico,satura 91% a FiO2 ambiental y se auscultan crépitos pulmonares en la base derecha. Se solicita unaradiografía de tórax que demuestra una zona de relleno alveolar en el lóbulo inferior derecho. El tratamientomás adecuado es:
+A. Amoxicilina oral
+B. Metronidazol endovenoso
+C. Ceftriaxona endovenosa
+D. Azitromicina oral
+E. Ceftriaxona + clindamicina endovenosa
+Respuesta del banco: E. Ceftriaxona + clindamicina endovenosa
+Explicación original: Por el antecedente de AVE reciente, más la clínica y radiografía de neumonía, el diagnóstico es unaneumonía asprativa. Se debe tratar con antibióticos empíricos, pero agregando cobertura para anaerobios(por ser aspirativa). En este caso requiere hospitalización, dado que satura menos de 93% y por el mismohecho de ser aspirativa, por lo que se tratará con ceftriaxona más cobertura para anaerobios (conclindamicina o metronidazol). El metronidazol solo no es suficiente, ya que además se deben cubrir los microorganismos más frecuentes.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.4, página PDF 437
+Neumonías especiales
+Pregunta 85
+El tratamiento de la neumonía por Pneucystis jiroveci consiste en:
+A. Amoxicilina
+B. Metronidazol
+C. Mebendazol
+D. Azitrmicina
+E. Cotrimoxazol
+Respuesta del banco: E. Cotrimoxazol
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 10, pregunta 15
+Pregunta 86
+Un paciente de 22 años, es diagnosticado de una neumonía intrahospitalaria, por lo que se solicita cultivode expectoración, que resulta positivo para pseudomona aureginosa. El estudio de sensibilidad está aúnpendiente. ¿Cuál de los siguientes tratamientos le parece más acorde para esto?
+A. Amykacina + Ceftazidima
+B. Ceftriaxona + metronidazol
+C. Cefazolina + clindamicina
+D. Penicilina en dosis altas
+E. Ampicilina + clindamicina + eritromicina
+Respuesta del banco: A. Amykacina + Ceftazidima
+Explicación original: La pseudomona se cubre con ceftazidima, cefoperazona o cefepime (cefalosporinas antipseudomona).También con amikacina, tobramicina o kanamicina (aminoglicósidos). También con carbapenémicos.También con piperacilina y ticarcilina (penicilinas antipseudomona). También con quinolonas (ej.cirpofloxacino, levofloxacino).Lo más usado son los carbapenémicos o bien la mezcla de cefalosporinas antipseudomona más unaminoglicósido antipseudomona
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.3, página PDF 594
+Pregunta 87
+El tratamiento de la neumonía por Pneumocystis jiroveci, en el paciente VIH, es:
+A. Albendazol
+B. Metronidazol
+C. Anfotericina B
+D. Cotrimoxazol
+E. Fluconazol
+Respuesta del banco: D. Cotrimoxazol
+Explicación original: El cotrimoxazol es el tratamiento de elección de la infección por P. jiroveci. Si es alérgico a las sulfas, sepueden usar dapsona, pirimetamina, clindamicina o pentamidina (en general se usan dos de los anteriores).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Infectología 11.2, página PDF 628
+Derrame paraneumónico y empiema
+Pregunta 88
+Un paciente de 20 años ingresa por una neumonía, complicada con un derrame pleural paraneumónico. Al examen físico está en buenas condiciones, eupneico, con signos vitales normales. El examen pulmonar es compatible con un derrame pleural pequeño. Se solicitan gases de sangre arterial con los siguientes valores: PaO2: 38 mmHg, PaCO2: 47 mmHg, HCO3: 25 mEq/l, pH: 7,39. El diagnóstico más probable es:
+A. Insuficiencia respiratoria global severa
+B. Insuficiencia respiratoria parcial, con alcalosis respiratoria
+C. Acidosis respiratoria, con alcalosis metabólica
+D. Insuficiencia respiratoria grave, con acidosis metabólica y alcalosis respiratoria
+E. Gases venosos
+Respuesta del banco: E. Gases venosos
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 2, pregunta 7
+Pregunta 89
+Frente a un paciente cursando una neumonía, complicada con un empiema, se debe:
+A. Realizar toracocentesis evacuadora
+B. Instalar un tubo de toracostomía
+C. Aumentar la cobertura del tratamiento antibiótico, contra anaerobios
+D. Aumentar la duración del tratamiento antibiótico a 4 semanas
+E. Administrar antibióticos intrapleurales
+Respuesta del banco: B. Instalar un tubo de toracostomía
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 3, pregunta 12
+Pregunta 90
+Un paciente cursando una neumonía adquirida en la comunidad inicia tratamiento con amoxicilina, sin embargo persiste febril, luego de 72 horas de tratamiento antibiótico, por lo que se decide solicitar una nueva radiografía que demuestra un derrame pleural derecho, el cual se punciona, dando salida a un líquido compatible con un exudado de predominio polimorfonuclear, con lactato: 8 mMol/dl, pH: 7,1, sin visualización de bacterias a la tinción de Gram. La conducta más adecuada es:
+A. Cambiar el tratamiento antibiótico a amoxicilina más ácido clavulánico
+B. Hospitalizar e iniciar ceftriaxona
+C. Hospitalizar, drenar el líquido mediante toracocentesis y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+D. Hospitalizar, instalar una toracostomía con trampa de agua y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+E. Hospitalizar, drenar el líquido mediante toracocentesis y cambiar el tratamiento a ceftriaxona más clindamicina endovenosas
+Respuesta del banco: D. Hospitalizar, instalar una toracostomía con trampa de agua y cambiar el tratamiento antibiótico a ceftriaxona endovenosa
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 4, pregunta 17
+Pregunta 91
+Se realiza una toracocentesis a un paciente diagnosticado de derrame pleural, obteniéndose LDH pleural: 180 UI/l, Proteínas pleurales: 4,5 g/dl, células: 1.200 x mm3, polimorfonucleares: 85%, mononucleares: 15%, lactato: 3 mmol/l, pH: 7,36. Además se midió la LDH plasmática: 210 UI/l y las proteínas plasmáticas: 6,4 g/dl. El diagnóstico más probable es:
+A. Insuficiencia cardíaca
+B. Cáncer
+C. Tuberculosis
+D. Empiema
+E. Derrame paraneumónico simple
+Respuesta del banco: E. Derrame paraneumónico simple
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, RESPIRATORIO, prueba 6, pregunta 4
+Pregunta 92
+Paciente de 38 años, en tratamiento antibiótico por neumonía adquirida en la comunidad, con buena respuesta inicial. Al quinto día de tratamiento, consulta por reaparición de la fiebre y dolor tipo puntada de costado al mismo lado de la neumonía.¿Cuál es el diagnóstico más probable?
+A. Absceso pulmonar
+B. Resistencia antibiótica
+C. Embolia pulmonar
+D. Reacción adversa a medicamentos
+E. Derrame pleural
+Respuesta del banco: E. Derrame pleural
+Sin explicación en la fuente.
+Procedencia: Libro de banco de preguntas MEDICINA INTERNA(3).docx, ENDOCRINOLOGÍA, DIABETES Y NUTRICIÓN, prueba 7, pregunta 3
+Pregunta 93
+Un paciente de 50 años, presenta un cuadro de fiebre, tos expectoración mucopurulenta y dolor tipopuntada de costado. Se solicita una radiografía de tórax, que muestra una zona de condensación en ellóbulo medio, asociado a un derrame pleural derecho, el que se punciona, dando salida a un líquido pleuralcon 1.000 células por mm3, con un 96% de polimorfonucleares, LDH: 320 UI/L, pH: 7,0 y ADA: 80 UI/L. Laconducta más adecuada es:
+A. Iniciar antibióticos endovenosos e instalar un tubo pleural
+B. Iniciar antibióticos endovenosos y realizar drenaje del derrame por toracocentesis
+C. Iniciar antituberculosos orales
+D. Realizar videotoracoscopía y tomar biopsias
+E. Solicitar biopsias pleurales percutáneas
+Respuesta del banco: A. Iniciar antibióticos endovenosos e instalar un tubo pleural
+Explicación original: Tiene un derrame paraneumónico complicado (probable empiema), dado que es un exudadopolimorfonuclear, con pH menor a 7,2. El empiema también eleva la ADA, pero es de predominiomononuclear.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final 1, página PDF 19
+Pregunta 94
+Un paciente de 17 años, cursando una neumonía del lóbulo inferior izquierdo ATS1, en tratamiento conamoxicilina, consulta 72 horas después del inicio del tratamiento, por persistir con fiebre y compromiso delestado general. Se solicita una nueva radiografía que muestra un derrame pleural moderado. Se realizapunción, dando salida un exudado de predominio polimorfonuclear, con lactato de 10 mmol/L y pH: 7,15. Latinción de Gram no visualiza bacterias. La conducta más adecuada es:
+A. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa e instalar un tubo pleural
+B. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa y drenar el derrame, mediante toracocentesis
+C. Agregar ácido clavulánico al tratamiento
+D. Realizar biopsias pleurales
+E. Administrar antibióticos y trombolíticos intrapleurales
+Respuesta del banco: A. Hospitalizar, remplazar la amoxicilina por ceftriaxona endovenosa e instalar un tubo pleural
+Explicación original: Se trata de un derrame paraneumónico complicado (DPNC) o infectado (equivale al empiema, solo que elempiema es un diagnóstico clínico: pus en la pleura, mientras el que el DPNC es un diagnóstico delaboratorio). Se caracteriza por ser un exudado polimorfonuclear con pH menor a 7,2 y/o lactato mayor a 5mmol/L. Si el cultivo o el Gram están positivos, también corresponde a un DPNC. Al igual que el empiema,se trata con drenaje, más instalación de un tubo pleural, más antibióticos. Solo si no drena, por estarloculado, se administran trombolíticos intrapleurales y si no responden, se procede a la decorticacióni úiidtí
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 350–351
+Pregunta 95
+Un paciente de 70 años consulta por malestar general, fiebre, tos con expectoración mucopurulenta ydolor tipo puntada de costado. Se solicita una radiografía de tórax, que muestra derrame pulmonarizquierdo de un 60% del hemitórax. Se realiza pleurocentesis, obteniéndose un líquido con 1.200 célulaspor mm3, con un 95% de polimorfonucleares, LDH: 210 UI/L, ADA: 110 UI/L y pH: 7,0. El diagnóstico másprobable es:
+A. Cáncer
+B. Derrame paraneumónico simple
+C. Tuberculosis pulmonar
+D. Transudado pleural
+E. Empiema
+Respuesta del banco: E. Empiema
+Explicación original: El cuadro clínico inicial sugiere una neumonía. Luego, se confirma que tiene asociado un derrame pleural,de tipo exudado (LDH mayor a 180), de predominio polimorfonuclear (95%), con pH bajo (menor a 7,2), porlo que se trata de un empiema o al menos un derrame paraneumónico complicado (equivalente alempiema, pero de diagnóstico de laboratorio), el que se trata con instalación de un tubo pleural, más losantibióticos de la neumonía (ceftriaxona). El empiema puede tener ADA (adenosin deaminasa) muy alta.El cáncer y la TBC son derrames mononucleares (TBC con ADA alta y cáncer con ADA baja).El DPN simple tiene pH mayor a 7,2 (sí es exudado PMN).El transudado pleural tiene LDH baja (menor a 180).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.2, página PDF 420
+Pregunta 96
+Un paciente cursando un síndrome neumónico, se realiza una radiografía, que visualiza una zona decondensación en el lóbulo inferior izquierdo, asociado a un derrame pleural que abarca el 25% inferior delcampo pulmonar izquierdo. La conducta más adecuada es:
+A. Instalar un tubo pleural y administrar antibióticos por vía endovenosa e intrapleural
+B. Iniciar antibióticos y realizar pleurocentesis, con análisis del líquido pleural y decidir conducta según hallazgos
+C. Iniciar ceftriaxona, asociada a fármacos antituberculosos
+D. Iniciar antibióticos y solicitar biopsias pleurales
+E. Indicar ceftriaxona + clindamicina y controlar evolución
+Respuesta del banco: B. Iniciar antibióticos y realizar pleurocentesis, con análisis del líquido pleural y decidir conducta según hallazgos
+Explicación original: Todo derrame debe ser puncionado, en particular si está asociado a una neumonía, ya que se debediferenciar entre un empiema y un derrame paraneumónico simple (DPNS), ya que tienen tratamientosdistintos. El empiema se trata con antibióticos más un tubo pleural y el DPNS con antibióticos, más eldrenaje del derrame, mediante una punción pleural (sin necesidad de instalar y dejar un tubo).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.3, página PDF 430–431
+Pregunta 97
+Un paciente presenta un cuadro de tos con expectoración y dolor tipo puntada de costado. Se solicita unaradiografía que muestra una zona de relleno alveolar, asociada a un derrame pleural moderado. Sepunciona el derrame, dando salida a un líquido pleural turbio, con 2.000 células por mm3, 96%polimorfonucleares, con pH: 7,0, lactato: 12 mmol/L, LDH: 230 UI/L, proteínas: 7 g/dl y ADA: 100 UI/L. Laconducta más adecuada es:
+A. Iniciar tratamiento antituberculoso
+B. Solicitar biopsias pleurales
+C. Iniciar tratamiento antibiótico endovenoso e instalar un tubo pleural con trampa de agua
+D. Iniciar tratamiento antibiótico endovenoso y drenar el drenaje mediante la toracocentesis
+E. Iniciar tratamiento antibiótico endovenoso, biasociado, con cobertura para anaerobios
+Respuesta del banco: C. Iniciar tratamiento antibiótico endovenoso e instalar un tubo pleural con trampa de agua
+Explicación original: Es un empiema, por lo que se debe tratar con antibióticos endovenosos más drebaje con tubo pleural. Esun empiema tanto por el aspecto turbio del derrame, como por el análisis del líquido pleural: es un exudado(LDH mayor a 180), de tipo polimorfonuclear, con pH menor a 7,2 y lactato mayor a 5 mmol/L. Que la ADAesté alta no hace que sea tuberculoso, ya que el empiema también tiene ADA alta y la TBC suele sermononuclear (sí puede ser PMN en un 10% de los casos, pero no tiene pH bajo).
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Cuestionario Respiratorio 4.1, página PDF 449
+Pregunta 98
+Un paciente de 58 años, con antecedente de tuberculosis tratada hace dos años, consulta por fiebre, tos con expectoraciónmucopurulenta y dolor tipo puntada de costado. Se realiza radiografía de tórax, que muestra zonas de relleno en el lóbulo superiorderecho, asociado a derrame pleural ipsilateral. Se realiza punción pleural, que da salida a líquido amarillo, de aspecto algo turbio, con800 células por mm3, con 90% de polimorfonucleares, ADA: 89 UI/L, LDH: 280 UI/L, proteínas: 4,0 g/dl, pH: 7,1 y lactato: 8 mmol/L. Latinción de Gram y las baciloscopías de líquido pleural resultan negativas. El diagnóstico más probable es:
+A. Transudado pleural
+B. Derrame tuberculoso
+C. Derrame pleural maligno
+D. Derrame paraneumónico complicado
+E. Derrame paraneumónico simple
+Respuesta del banco: D. Derrame paraneumónico complicado
+Explicación original: Aunque tenga ADA alta (clásico de TBC), es de predominio PMN, por lo que es un derrame paraneumónico. El pH menor a 7,2 y ellactato mayor a 5 muestran que está complicado (infectado), al igual que la turbiedad, por lo que es un empiema en formación. El Gramsin bacterias no descarta.
+Procedencia: GUEVARA 100% REAL FULL NO FAKE(2).pdf, Prueba Final USS Capítulo 1 con nota, página PDF 1052
+Tuberculosis
+Pregunta 99
+El efecto adverso más frecuente del tratamiento antituberculoso es:
+A. Alergia
+B. Alteraciones hepáticas
+C. Anemia
+D. Daño renal
+E. Alteraciones visuales
+Respuesta del banco. B. Alteraciones hepáticas
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 2, pregunta 8
+Pregunta 100
+Un paciente de 45 años, sin antecedentes de importancia, presenta un cuadro de tos, con expectoración mucupurulenta de 4 semanas de evolución, asociado a fiebre intermitente, baja de peso y sudoración nocturna. En sus exámenes se aprecia anemia normocítica, con elevación de la VHS y leucocitosis de 11.000 células/mm3. La radiografía de tórax muestra bandas de fibrosis y retracción, asociadas a paquipleuritis en ambos ápices pulmonares. La conducta más adecuada es:
+A. Solicitar espirometría basal y postbroncodilatador
+B. Solicitar fibrobroncoscopía y realizar biopsias bronquiales
+C. Solicitar TAC de tórax
+D. Solicitar baciloscopías de expectoracíon y cultivo para bacilo de Koch
+E. Iniciar antibióticos endovenosos de amplio espectro
+Respuesta del banco. D. Solicitar baciloscopías de expectoracíon y cultivo para bacilo de Koch
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 3, pregunta 3
+Pregunta 101
+Un paciente consulta por un cuadrode dolor torácico, tipo puntada, con tope ispiratorio, de una semana de evolución, que se ha intensificado en el último tiempo. El examen físico es compatible con un derrame pleural derecho, que se confirma con una radiografía de tórax. Se realiza toracentesis que da salida a líquido amarillo transparente, con proteínas: 6,1 g/dl, LDH: 180 UI/l, 650 células por mm3, con 86% de mononucleares y ADA: 77 UI/l. La tinción de Gram no visualiza bacterias. El análisis sanguíneo muestra proteínas plasmáticas: 7,5 g/dl y LDH plasmática: 210 UI/l. El diagnóstico más probable es:
+A. Empiema
+B. Derrame paraneumónico simple
+C. Derrame pleural canceroso
+D. Tuberculosis pleural
+E. Insuficiencia cardíaca congestiva
+Respuesta del banco. D. Tuberculosis pleural
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 3, pregunta 11
+Pregunta 102
+Un paciente tuberculoso inicia tratamiento antibiótico, controlándose con baciloscopías mensuales con los siguientes resultados: 1(+), 2(-), 3(-), 4(+), 5(+). La conducta más adecuada es:
+A. Continuar el tratamiento antituberculoso hasta completar 6 meses
+B. Solicitar cultivo de esputo para mycobacterias
+C. Solicitar nueva baciloscopía y decidir manejo según resultado
+D. Retomar el tratamiento antituberculoso de la fase mensual
+E. Derivar a especialista, por falla del tratamiento
+Respuesta del banco. E. Derivar a especialista, por falla del tratamiento
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 3, pregunta 19
+Pregunta 103
+Un paciente de 60 años, alcohólico y fumador consulta por un cuadro de baja de peso, fiebre y tos con expectoración purulenta y en ocasiones hemoptoica. Al examen físico presenta murmullo pulmonar simétrico, con abundantes crépitos y estertores bilaterales. El diagnóstico más probable es:
+A. Bronquiectasias
+B. Tuberculosis
+C. Tromboembolismo pulmonar
+D. Neumoconiosis
+E. Cáncer pulmonar
+Respuesta del banco. B. Tuberculosis
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 4, pregunta 14
+Pregunta 104
+Un paciente 4 años, con sus vacunas al día, estuvo en contacto con un paciente diagnosticado recientemente de tuberculosis bacilífera. Se solicita radiografía de tórax que resulta normal y PPD que resulta negativo
+A. Observar evolución, sin necesidad de nuevos exámenes ni tratamientos
+B. Iniciar quimioprofilaxis primaria con isoniazida
+C. Indicar nueva vacunación con BCG y observar evolución
+D. Solicitar baciloscopías de expectoración mensuales, por 6 meses y decidir conducta según resultados
+E. Solicitar nuevas radiografías de tórax y PPD mesualmente, por 6 meses y decidir conducta según resultados
+Respuesta del banco. B. Iniciar quimioprofilaxis primaria con isoniazida
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 5, pregunta 14
+Pregunta 105
+Un paciente es diagnosticado de tuberculosis pulmonar, por lo que inicia tratamiento antituberculoso con rifampicina, isoniacida, pirazinamida y etambutol durante 2 meses y luego sólo con rifampicina e isoniacida. Se controlan baciloscopías mensuales, obteniéndose los siguientes resultados: Mes 1: positiva, Mes 2: negativa, Mes 3: positiva. La conducta más adecuada es:
+A. Solicitar cultivo de Koch y ajustar el tratamiento antibiótico según el antibiograma
+B. Mantener el tratamiento con Isoniacida y rifampicina e iniciar pirazinamida
+C. Retomar el tratamiento inicial con Isoniacida, rifampicina, pirazinamida y etambutol
+D. Derivar a especialista para tratamiento con 5 fármacos antituberculosos
+E. Mantener el tratamiento con isoniacida y rifampicina, controlando con resultado del cultivo y nueva baciloscopía en un mes
+Respuesta del banco. E. Mantener el tratamiento con isoniacida y rifampicina, controlando con resultado del cultivo y nueva baciloscopía en un mes
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 6, pregunta 8
+Pregunta 106
+Un paciente de 67 años en tratamiento antituberculoso, secundaria a una tuberculosis pulmonar bacilífera, presenta las siguientes baciloscopías mensuales: Mes 1 (+), Mes 2 (-), Mes 3 (-), Mes 4 (+), Mes 5 (+). Actualmente recibe rifampicina e isoniazida dos veces a la semana. La conducta más adecuada es:
+A. Mantener el tratamiento y controlar con nueva baciloscopía en un mes
+B. Retomar el tratamiento con Rifampicina, isoniazida, pirazinamida y etambutol
+C. Solicitar radiografía de tórax y PPD
+D. Solicitar cultivo de Koch con antibiograma
+E. Derivar a especialista por fracaso del tratamiento
+Respuesta del banco. E. Derivar a especialista por fracaso del tratamiento
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 7, pregunta 6
+Pregunta 107
+Usted recibe a una paciente de 35 años, sin antecedentes mórbidos, cuyo marido fue recientemente diagnosticado de tuberculosis pulmonar bacilífera. Ella está asintomática y su examen físico es normal, evidenciándose las cicatrices de 2 vacunas BCG en el brazo izquierdo. Se solicita una radiografía de tórax que resulta normal y un PPD que resulta 20mm a las 48 horas. La conducta más adecuada es:
+A. Tranquilizar a la paciente y explicarle que no requiere de exámenes ni medicamentos adicionales
+B. Solicitar baciloscopías de expectoración y cultivo de Koch
+C. Solicitar nuevo PPD en 3-4 semanas
+D. Iniciar profilaxis con isoniazida
+E. Iniciar tratamiento antituberculoso con 4fármacos
+Respuesta del banco. D. Iniciar profilaxis con isoniazida
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 8, pregunta 7
+Pregunta 108
+Un paciente de 45 años, fumador de 6 cigarrillos al día, consulta por fiebre y tos con expectoración hemoptoica, de 3 semanas de evolución. Se solicita radiografía de tórax que muestra bandas de retracción en los ápices pulmonares y signos de paquipleuritis. El diagnóstico más probable es:
+A. Cáncer
+B. Bronquiectasias
+C. Tuberculosis
+D. Fibrosis pulmonar
+E. Aspergilosis
+Respuesta del banco. C. Tuberculosis
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 8, pregunta 16
+Pregunta 109
+Un paciente presenta un derrame pleural izquierdo, el que es puncionado, dando salida a un líquido amarillo, transparente, con proteínas: 5, 1 g/dl, LDH: 380 UI/l, células: 800 por mm3, mononucleares: 90%. Las proteínas plasmáticas resultan 7 g/dl y la LDH plasmática, 455 UI/L. El diagnóstico más probable es:
+A. Tuberculosis pleural
+B. Síndrome nefrótico
+C. Empiema
+D. Derrame pleural para neumónico simple
+E. Insuficiencia cardíaca
+Respuesta del banco. A. Tuberculosis pleural
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 9, pregunta 1
+Pregunta 110
+Un paciente es diagnosticado de tuberculosis pulmonar, mediante una baciloscopía, por lo que inicia el el tratamiento antituberculoso con rifampicina, isoniazida, pirazinamida y etambutol por 2 meses y luego sólo con rifampicina e isoniazida. Se controla con baciloscopías mensuales resultando así: Primer mes: (+); Segundo mes (-); Tercer mes: (+); cuarto mes (+). La conducta más adecuada es:
+A. Mantener el tratamiento antituberculoso, controlando con nueva baciloscopía en un mes
+B. Solicitar PPD y radiografía de tórax
+C. Derivar al especialista, por fracaso del tratamiento
+D. Solicitar PCR para bacilo de Koch en secreción
+E. Reiniciar el tratamiento con rifampicina, isoniazida, etambutol y pirazinamida
+Respuesta del banco. C. Derivar al especialista, por fracaso del tratamiento
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, RESPIRATORIO, prueba 9, pregunta 9
+Pregunta 111
+Un niño de 2 años, consulta por cuadro de cefalea y fiebre hasta 38,7°C, asociado a estrabismo divergente. Al examen físico se constata parálisis del tercer nervio craneal derecho y signos meníngeos esbozados, por lo que se decide realizar punción lumbar que demuestra un líquido cefaloraquídeo con proteínas aumentadas, glucosa disminuida y pleocitosis, con 86% de mononucleares. El diagnóstico más probable es:
+A. Meningitis viral
+B. Meningitis tuberculosa
+C. Meningitis bacteriana aguda
+D. Encefalitis herpética
+E. Absceso cerebral
+Respuesta del banco. B. Meningitis tuberculosa
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, NEUROLOGÍA, prueba 6, pregunta 5
+Pregunta 112
+Un hombre de 80 años presenta cefalea, fiebre y desorientación. Al examen físico destaca rigidez de nuca marcada. Se solicita TAC de cerebro, que descarta hipertensión endocraneana y se realiza punción lumbar que da salida a un líquido turbio, con proteínas 1.050 mg/dl, glucosa de 20 mg/dl y 900 células por mm3, con 90% de linfocitos. EL diagnóstico más probable es:
+A. Meningitis bacteriana aguda
+B. Meningitis viral por enterovirus
+C. Meningitis herpética
+D. Meningitis tuberculosa
+E. Encefalitis por priones
+Respuesta del banco. D. Meningitis tuberculosa
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, NEUROLOGÍA, prueba 7, pregunta 16
+Pregunta 113
+Un paciente presenta desde hace 6 semanas tos persistente, con expectoración mucopurulenta, asociados a fiebre intermitente y baja de peso de 4 kilogramos. Al examen físico presenta crepitaciones y estertores en ambos ápices pulmonares. La radiografía de tórax muestra áreas de fibrosis y retracción en los ápices pulmonares. La conducta más adecuada es:
+A. Iniciar ceftriaxona endovenosa
+B. Solicitar tinción de Gram y cultivo de lavado bronquioloalveolar
+C. Iniciar cloxacilina endovenosa
+D. Solicitar baciloscopías y cultivo para mycobacterias
+E. Iniciar clindamicina endovenosa
+Respuesta del banco. D. Solicitar baciloscopías y cultivo para mycobacterias
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 9
+Pregunta 114
+Una niña de 5 años es traída por su madre, ya que presenta cefalea, fiebre hasta 38,5°C y vómitos. Al examen físico destaca rigidez de nuca esbozada, sin otros hallazgos de importancia. Se solicita punción lumbar que da salida a líquido claro, con 756 células, con 85% mononuclear y 15% polimorfonuclear, la glucosa del LCR es normal y las proteínas están levemente aumentadas. El diagnóstico más probable es:
+A. Meningitis tuberculosa
+B. Meningitis bacteriana aguda
+C. Meningoencefalitis herpética
+D. Meningoencefalitis viral por enterovirus
+E. Absceso cerebral
+Respuesta del banco. A. Meningitis tuberculosa
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 3
+Pregunta 115
+Una niña de 5 años consulta por cefalea y fiebre, asociado a presencia de rigidez nucal y signo de Brudzinsky, por lo que se realiza punción lumbar, que muestra salida de líquido cefalorraquídeo, con 890 células por mm3, 89% de mononucleares, glucosa: 30 mg/dl, proteínas: 160 mg/dl. El agente etiológico más probable es:
+A. Enterovirus
+B. Virus herpes simple
+C. Neisseria gonorreae
+D. Streptococcus pyogenes
+E. Mycobacterium tuberculosis
+Respuesta del banco. E. Mycobacterium tuberculosis
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, INFECTOLOGÍA, prueba 9, pregunta 11
+Pregunta 116
+Un paciente presenta fiebre alta y compromiso de consciencia cualitativo. Al examen físico se apreciarigidez de nuca, signo de Brudzinsky y de Kerning. Se realiza punción lumbar, que da salida a un líquidocefalorraquídeo con 240 células, 85% de mononucleares y 15% de polimorfonucleares, glucosa 20 mg/dl yproteínas 112 mg/dl. El diagnóstico más probable es:
+A. Meningitis bacteriana aguda
+B. Encefalitis herpética
+C. Meningitis tuberculosa
+D. Meningitis por enterovirus
+E. Hemorragia subaracnoidea
+Respuesta del banco. C. Meningitis tuberculosa
+Explicación original. Es una meningitis tuberculosa, porque tiene pleocitosis (elevación de las células) de predominiomononuclear (MN), con glucosa baja (<40 mhg/dl).Las bacterianas son polimorfonucleares (PMN), con glucosa baja.La viral (enterovirus) es MN, con glucosa normal. La herpética es igual a la viral, pero con líquidohemorrágico.La HSA muestra líquido hemorrágico, con xantocromía o glóbulos rojos crenados.
+Procedencia. Guevara 100% real, Cuestionario Neurología 9.5 (Prueba con puntaje), página PDF 5
+Pregunta 117
+Un paciente de 68 años, inmigrante ilegal, en situación de pobreza, consulta por tos de 4 semanas deevolución, asociada a expectoración mucopurulenta, que con frecuencia es hemoptoica. Se solicita unaradiografía de tórax que muestra lo siguiente: ¿Qué examen es más adecuado para continuar el estudio es este paciente?
+A. Baciloscopías de expectoración y cultivo para mycobacterias
+B. Fibrobroncoscopía
+C. TAC de tórax
+D. PPD
+E. Hemocultivos y cultivos de expectoración
+Respuesta del banco. A. Baciloscopías de expectoración y cultivo para mycobacterias
+Explicación original. Tanto la clínica, como la radiografía sugieren una tuberculosis, la que se diagnostica con baciloscopías ycultivo de Koch.
+Procedencia. Guevara 100% real, Prueba Final 1, página PDF 21
+Pregunta 118
+Un paciente de 33 años presenta un exudado pleural de predominio mononuclear. De los siguientesexámenes, ¿Cuál tiene mayor utilidad para determinar la etiología del derrame en este paciente?
+A. Niveles plasmáticos de albúmina
+B. Recuento celular
+C. Adenosindeaminasa (ADA)
+D. pH y lactato
+E. Cultivo de líquido pleural
+Respuesta del banco. C. Adenosindeaminasa (ADA)
+Explicación original. El examen de elección es la biopsia pleural, sin embargo, también sirve la ADA, en el sentido que si esmayor a 50 UI/L, sugiere TBC y si es menor a 30 UI/L, sugiere cáncer.
+Procedencia. Guevara 100% real, Prueba Final 1, página PDF 26
+Pregunta 119
+Un paciente es diagnosticado de tuberculosis bacilífera, iniciando tratamiento con 4 fármacosantituberculosos, los que alcanza a recibir por un mes, abandonando el tratamiento. Usted lo recibe 2meses después, en buenas condiciones y asintomático. La conducta más adecuada es:
+A. Iniciar tratamiento con 4 fármacos, desde el comienzo
+B. Solicitar PPD y radiografía de tórax
+C. Retomar el tratamiento donde lo dejó
+D. Solicitar PCR para tuberculosis
+E. Observar evolución
+Respuesta del banco. A. Iniciar tratamiento con 4 fármacos, desde el comienzo
+Explicación original. Tiene un abandono de tratamiento (más de 4 semanas sin recibir los antibióticos), por lo que debe reiniciarel tratamiento, desde el comienzo. Además, se debe pedir un cultivo con antibiograma, para determinar sihubo desarrollo de resistencia.
+Procedencia. Guevara 100% real, Prueba Final 1, página PDF 27
+Pregunta 120
+Una paciente es diagnosticada de tuberculosis bacilífera, por lo que inicia tratamientoantituberculoso, con 4 drogas por 2 meses y luego con 2 drogas por 4 meses más. Lasbaciloscopías negativizaron al segundo mes de tratamiento y presentó mejora sintomática.Acude 4 meses después de haber terminado el tratamiento, con tos y expectoración, por lo quese solicita una nueva baciloscopía, que resulta positiva. El diagnóstico es:
+A. Fracaso
+B. Abandono
+C. Recaída
+D. Infección por Nocardia sp.
+E. Infección por Mycobacterium avium
+Respuesta del banco. C. Recaída
+Explicación original. La recaída se define como el diagnóstico de tuberculosis, después de haber sido exitosamentetratado. Se considera un nuevo caso y habitualmente se produce por reinfección, al estar encontacto con otros pacientes bacilíferos.
+Explicación original. Es una recaída: se curó con el tratamiento, pero luego se volvió a enfermar. La causa es que se volvió acontagiar, porque en su medio convive con pacientes bacilíferos. Se debe volver a notificar como un casonuevo y generalmente responde bien al tratamiento primario, ya que no hay resistencia, sino unareinfección.El fracaso, en cambio, sí se debe a resistencia y se diagnostica cuando los cultivos se mantienen positivosal 4° mes de tratamiento.
+Procedencia. Guevara 100% real, Prueba Final 2, página PDF 39, pregunta 22 / Guevara 100% real, Cuestionario Respiratorio 4.3, página PDF 430
+Pregunta 121
+Un paciente consulta por dolor torácico, tipo puntada de costado, por lo que se realiza unaradiografía de tórax, que muestra un derrame pleural moderado. Se procede a latoracocentesis, obteniéndose un líquido pleural amarillo, transparente, con pH: 7,30, lactato: 2,5mmol/L, LDH: 190 UI/L, proteínas: 4,0 g/L, células: 560 por mm3, con 90% de mononucleares.La LDH plasmática es 250 U/L y las proteínas plasmáticas son 7,0 g/dL. El diagnóstico másprobable es:
+A. Empiema
+B. Derrame paraneumónico simple
+C. Tuberculosis pleural
+D. Tromboembolismo pulmonar crónico
+E. Insuficiencia cardíaca
+Respuesta del banco. C. Tuberculosis pleural
+Explicación original. Tiene un exudado mononuclear (exudado por los criterios de Light, que los cumple todos). Portanto, probablemente tiene una tuberculosis, o, en segundo lugar, un cáncer.
+Explicación original. Es un exudado pleural, ya que tiene elevadas la LDH y las proteínas (no dan los valores plasmáticos, comopara hacer la relación, pero en general una LDH sobre 180 UI/L es un exudado).Además es de predominio mononuclear, por lo que puede ser TBC o cáncer (no está en las alternativas).La A (empiema) y B (DPNS) son exudados de tipo polimorfonuclear. La D (TEP crónico) es raro y suelepresentarse más como una causa de hipertensión pulmonar secundaria y cuando el TEP hace derrame,suele ser un exudado hemorrágico. La E (ICC) es un transudado (con LDH baja).
+Procedencia. Guevara 100% real, Prueba Final 2, página PDF 52 / Guevara 100% real, Cuestionario Respiratorio 4.3, página PDF 427, pregunta 6
+Pregunta 122
+Un paciente de 67 años, presenta un cuadro de tos, con expectoración, por lo que se realizauna baciloscopía, que resulta positiva. Cuenta, que hace un año fue diagnosticado detuberculosis pulmonar y que recibió tratamiento por 6 meses con antibióticos antituberculosos,recuperándose y siendo diagnosticado libre de la enfermedad en ese entonces. ¿Cuál es laconducta más adecuada en este momento?
+A. Iniciar tratamiento antituberculoso con 4 fármacos
+B. Iniciar tratamiento antituberculoso con 1 fármaco
+C. Solicitar PPD y radiografía de tórax
+D. Controlar con nueva baciloscopía y con cultivo en un mes
+E. Observar evolución
+Respuesta del banco. A. Iniciar tratamiento antituberculoso con 4 fármacos
+Explicación original. Tiene una recaída tuberculosa (se había mejorado y volvió a enfermar, con BK+). Las recaídasse tratan con un caso nuevo, con esquema primario, ya que, por regla general, sonmicroorganismos sensibles. Sin embargo, sí se pide un cultivo, con antibiograma, paraasegurarse de que no exista resistencia.
+Procedencia. Guevara 100% real, Prueba Final 3, página PDF 63
+Pregunta 123
+Un paciente de 6 años presenta un cuadro de cefalea de 3 días de evolución, asociado adiplopía. Se agrega compromiso de conciencia. Al examen físico está en sopor superficial, conmidriasis derecha y estrabismo divergente. Se realiza un TAC, que descarta signos dehipertensión endocraneana, por lo que se procede a realizar punción lumbar, que da salida a unlíquido cefalorraquídeo, con 580 células, de predominio mononuclear, proteínas de 90 mg/dl yglucosa de 20 mg/dl. ¿Cuál es el agente más probable?
+A. Virus herpes simplex
+B. Streptococcus pneumoniae
+C. Listeria monocytogenes
+D. Neisseria meningitidis
+E. Mycobacterium tuberculosis
+Respuesta del banco. E. Mycobacterium tuberculosis
+Explicación original. Tiene células de predominio mononuclear y glucosa baja, por lo que es una tuberculosismeníngea.
+Procedencia. Guevara 100% real, Prueba Final 3, página PDF 68, pregunta 27
+Pregunta 124
+Un niño de 3 años, hijo de inmigrantes, en situación económica precaria, presenta un cuadro decompromiso de conciencia, asociada a convulsiones. La madre refiere que nunca se havacunado.Al examen físico presenta signos meníngeos, por lo que se procede a realizar una punciónlumbar, luego de haber descartado la presencia de hipertensión endocraneana, mediante unTAC de cerebro. El análisis de líquido cefalorraquídeo demuestra proteínas de 1,3 g/L, presenciade 1.000 leucocitos por mm3, con 85% de mononucleares y glucorraquia de 30 mEq/L. Laglicemia es de 100 mEq/l. El agente etiológico más probable es:
+A. Virus sarampión
+B. Virus de la poliomielitis
+C. Meningococo
+D. Neumococo
+E. Mycobacterium tuberculosis
+Respuesta del banco. E. Mycobacterium tuberculosis
+Explicación original. Tiene una meningitis tuberculosa clásica: Predominio mononuclear, con glucosa baja (menor a40 mg/dl). Se previene con la vacuna BCG (solo evita TBC miliar y la meningitis TBC).
+Procedencia. Guevara 100% real, Prueba Final 2, página PDF 287
+Pregunta 125
+Un paciente de 60 años presenta disnea y dolor torácico tipo puntada, razón por la cual se realiza unaradiografía de tórax, que muestra un derrame pleural de tamaño moderado, el que se punciona,obteniéndose un líquido amarillo, citrino, con proteínas de 6,2 g/dl, LDH: 300 por mm3, células 150 pormm3, con 95% mononucleares. El diagnóstico más probable es:
+A. Empiema
+B. Derrame pleural tuberculoso
+C. Insuficiencia cardíaca
+D. Derrame paraneumónico simple
+E. Síndrome nefrótico
+Respuesta del banco. B. Derrame pleural tuberculoso
+Explicación original. Es un exudado (proteínas elevadas y LDH mayor a 180), de tipo mononuclear, por lo que es una TBC o uncáncer (no está en las opciones).El empiema y el derrame paraneumónico son exudados polimorfonucleares.La ICC y el síndrome nefrótico son transudados (LDH y proteínas bajas).
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 349, pregunta 3
+Pregunta 126
+Un paciente es diagnosticado de tuberculosis pulmonar, por lo que inicia terapia asociada, con 4 fármacospor 2 meses y luego con 2 fármacos por 4 meses más. Las baciloscopías de control resultaron todasnegativas, por lo que es dado de alta. Sin embargo, acude a control 3 meses después por recurrencia delos síntomas respiratorios, con tos y expectoración mucopurulenta. La conducta más adecuada es:
+A. Reiniciar el tratamiento antituberculoso
+B. Solicitar PPD y radiografía de tórax
+C. Solicitar radiografía de tórax y baciloscopías de expectoración
+D. Iniciar antibióticos por vía endovenosa
+E. Solicitar fibrobroncoscopía
+Respuesta del banco. C. Solicitar radiografía de tórax y baciloscopías de expectoración
+Explicación original. Tiene una sospecha de recaída: recurrencia de los síntomas, luego de haber terminado exitosamente eltratamiento, lo que se confirma mediante baciloscopías. Si están positivas, se diagnostica la recaídatuberculosa y se debe volver a tratar con esquema primario, además de buscar la fuente de contagio, entresus contactos. Si estuvieran negativas, se debe pedir un TAC de tórax, para descartar bronquiectasias, yaque la TBC puede secuelarse con bronquiectasias, las que, a su vez, pueden tener la misma clínica.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.6 (Prueba con puntaje), página PDF 351
+Pregunta 127
+Un paciente de 50 años, en situación de calle, presenta un cuadro clínico compatible con una tuberculosispulmonar, por lo que se solicitan baciloscopías de expectoración, que resultan positivas. Se iniciatratamiento antituberculoso, el que recibe por un mes (rifampicina, isoniazida, pirazinamida y etambutol),sin embargo no acude a los controles posteriores y no termina su tratamiento. Usted lo recibe 4 mesesdespués, con síntomas respiratorios, por lo que solicita nuevas baciloscopías, que resultan positivas. Laconducta más adecuada es:
+A. Retomar el tratamiento donde lo dejó
+B. Diagnosticar fracaso a tratamiento e iniciar tratamiento secundario
+C. Iniciar tratamiento con 2 fármacos: isoniazida y rifampicina
+D. Solicitar PPD y decidir conducta según resultado
+E. Reiniciar el tratamiento, desde el comienzo
+Respuesta del banco. E. Reiniciar el tratamiento, desde el comienzo
+Explicación original. Tiene un abandono del tratamiento (más de 4 semanas sin recibirlo). Por tanto, se debe reiniciar eltratamiento primario (con RIPE), desde el comienzo y reforzar la adherencia a tratamiento. Además, sedebe pedir un cultivo de Koch, con antibiograma, para evaluar el eventual desarrollo de resistencia, lo queobligaría a cambiar el tratamiento a un esquema secundario.Si llevase menos de 4 semanas, la respuesta correcta sería la A (retomarlo).El fracaso, en cambio, se diagnostica cuando el cultivo se mantiene positivo al 4to mes, a pesar de recibirun tratamiento adecuado (no es el caso). El fracaso se debe a resistencia, por lo que se debe derivar atratamiento en esquema secundario (con otros antibióticos).
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.2, página PDF 420
+Pregunta 128
+Un paciente de 68 años, indigente, en situación de calle, es diagnosticado de tuberculosis. Iniciatratamiento con 4 fármacos, por 2 meses y luego con dos fármacos. Sin embargo, solo alcanza a recibir unmes de tratamiento, cuando lo abandona. Usted lo recibe dos años después, sin síntomas. Se solicitanbaciloscopías, que resultan negativas. La conducta más adecuada es:
+A. Observar evolución
+B. Retomar el tratamiento, donde lo dejó
+C. Solicitar PCR para Mycobacterium tuberculosis
+D. Reiniciar el tratamiento desde el principio, con 4 fármacos
+E. Derivar para tratamiento secundario, con 5 fármacos
+Respuesta del banco. A. Observar evolución
+Explicación original. Técnicamente tiene un abandono o discontinuación del tratamiento. Cuando ha pasado menos de un mes,simplemente se reanuda el tratamiento donde lo dejó (el abandono se define como 4 semanas sin tomarlos medicamentos). Si lleva más de 4 semanas, se registra el abandono y se reinicia el tratamiento desdedonde lo dejó. Sin embargo, si lleva más de 12 meses y la BK está negativa (como en este caso), no esnecesario tratar, porque alcanzó a curarse con el tiempo que recibió los antibióticos.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.4, página PDF 433, pregunta 3
+Pregunta 129
+Un paciente de 67 años en tratamiento antituberculoso, secundaria a una tuberculosis pulmonar bacilífera,presenta las siguientes baciloscopías mensuales: Mes 1 (+), Mes 2 (-), Mes 3 (-), Mes 4 (+), Mes 5 (+).Actualmente recibe rifampicina e isoniazida dos veces a la semana. La conducta más adecuada es:
+A. Mantener el tratamiento y controlar con nueva baciloscopía en un mes
+B. Retomar el tratamiento con rifampicina, isoniazida, pirazinamida y etambutol
+C. Solicitar radiografía de tórax y PPD
+D. Diagnosticar una recaída y estudiar a los contactos del paciente
+E. Solicitar cultivo de Koch con antibiograma y derivar a tratamiento secundario
+Respuesta del banco. E. Solicitar cultivo de Koch con antibiograma y derivar a tratamiento secundario
+Explicación original. Tiene dos baciloscopías (BK) positivas depués del cuarto mes, por lo que se sospecha un fracaso atratamiento. Para confirmar el fracaso, se requiere de un cultivo positivo para TBC, desde el 4to mes detratamiento, en adelante, sin embargo para sospecharlo bastan las 2 BK positivas seguidas. Dado que elfracaso se debe a resistencia a los antibióticos, se trata con esquema secundario. Por tanto, se debe pedirel cultivo y mientras tanto, derivar.No se debe confundir con la recaída, en que el paciente termina exitosamente su tratamiento y luego dealgún tiempo, vuelve a contagiarse porque en su medio hay personas bacilíferas (en ese caso seríacorrecta la opción D).
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.4, página PDF 437
+Pregunta 130
+Un paciente de 68 años, es diagnosticado de tuberculosis pulmonar, mediante baciloscopías deexpectoración, por lo que inicia tratamiento con 4 fármacos (rifampicina, isoniazida, pirazinamida yetambutol). Acude a control, un mes después, una baciloscopía de control, que resulta positiva. Laconducta más adecuada es:
+A. Mantener las indicaciones y controlar ambulatoriamente
+B. Solicitar PPD y radiografía de tórax
+C. Solicitar PCR para Mycobacterium tuberculosis
+D. Suspender la pirazinamida y el etambutol
+E. Derivar para tratamiento secundario, con 5 fármacos
+Respuesta del banco. A. Mantener las indicaciones y controlar ambulatoriamente
+Explicación original. Está en tratamiento antituberculoso y apenas lleva un mes, por lo que es frecuente que permanezca conbaciloscopías (BK) positivas. Por tanto, se deben mantener las indicaciones. En este caso, por llevar unmes de tratamiento, es probable que ya haya terminado la fase diara y que solo continúe con rifampicina eisoniazida, en la fase trisemanal.Se llama fracaso cuando el cultivo permanece positivo al 4to mes, por lo que solo se sospecha un fracaso,cuando las BK se mantienen positivas al 4° mes, en especial si hay dos positivas y aún así, se debe esperara confirmar el fracaso con el cultivo.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.5, página PDF 440, pregunta 3
+Pregunta 131
+Un paciente consulta por un cuadro de dolor torácico, tipo puntada, con tope inspiratorio, de una semanade evolución, que se ha intensificado en el último tiempo. El examen físico es compatible con un derramepleural derecho, que se confirma con una radiografía de tórax. Se realiza toracentesis que da salida alíquido amarillo transparente, con proteínas: 6,1 g/dl, LDH: 180 UI/l, 650 células por mm3, con 86% demononucleares y ADA: 77 UI/l. La tinción de Gram no visualiza bacterias. El análisis sanguíneo muestraproteínas plasmáticas: 7,5 g/dl y LDH plasmática: 210 UI/l. El diagnóstico más probable es:
+A. Empiema
+B. Derrame paraneumónico simple
+C. Derrame pleural canceroso
+D. Tuberculosis pleural
+E. Insuficiencia cardíaca congestiva
+Respuesta del banco. D. Tuberculosis pleural
+Explicación original. Tiene un exudado mononuclear, con ADA alta, por lo que es una tuberculosis.Es exudado porque cumple con los criterios de Light (basta que cumpla uno, pero en este caso cumple los3): LDH mayor a 0,6 respecto al plama (180 / 210); LDH mayor a 2/3 el máximo aceptable para el plasma(en general mayor a 180 ya es exudado); proteínas mayor a 0,5 respecto al plasma (6,1 / 7,5).ADA bajo 30 sugiere cáncer; sobre 50 sugiere TBC y entre 30 y 50, probablemente es TBC. De todosmodos, siempre los exudados mononucleares se deben biopsiar con biopsias percutáneas y en caso desalir negativas, se biopsian por videotoracoscopía.
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.5, página PDF 443
+Pregunta 132
+Un paciente de 45 años es diagnosticado de TBC pulmonar bacilífera. Recibe 1 mes de tratamiento conrifampicina, isoniazida, pirazinamida y etambutol. Se controla con una baciloscopía, la que resulta positiva.La conducta más adecuada es:
+A. Solicitar PPD y radiografía de tórax
+B. Solicitar PPD
+C. Mantener el tratamiento con los 4 fármacos y controlar en un mes con nueva baciloscopía
+D. Derivar para inicio de tratamiento en esquema secundario
+E. Solicitar TAC de tórax, de cortes finos
+Respuesta del banco. C. Mantener el tratamiento con los 4 fármacos y controlar en un mes con nueva baciloscopía
+Explicación original. Tiene solo una BK positiva postratamiento, lo que no tiene importancia. Debemos recordar que eldiagnóstico de fracaso a tratamiento se hace con el cultivo positivo, al cuarto mes de tratamiento (en esecaso sí se hubiese derivado a tratamiento secundario: opción D). Eso sí, si es que las BK se mantienenpositivas hasta el cuarto mes (o hay 2 positivas seguidas desde el 4to mes en adelante, igualmente sesospecha un fracaso, a la espera de confirmación con el cultivo).
+Procedencia. Guevara 100% real, Cuestionario Respiratorio 4.1, página PDF 449, pregunta 9
+Pregunta 133
+Un paciente inicia tratamiento antituberculoso, por una tuberculosis pulmonar bacilífera. Usted lo controlacuatro meses después con una baciloscopía, la que resulta positiva. Al revisar las baciloscopías de losmeses previos, usted nota que todas han estado positivas. Él refiere buena adherencia al tratamiento ymejoría sintomática. La conducta más adecuada es:
+A. Solicitar nueva radiografía de tórax
+B. Solicitar PPD
+C. Mantener el tratamiento y controlar en un mes con nueva baciloscopía
+D. Realizar biopsias pleurales
+E. Solicitar cultivo para mycobacterias y derivar a especialista por fracaso del tratamiento
+Respuesta del banco. E. Solicitar cultivo para mycobacterias y derivar a especialista por fracaso del tratamiento
+Explicación original. La sospecha diagnóstica es un fracaso a tratamiento, dado que las baciloscopías no han negativizado alcuarto mes. Sin embargo, en estricto rigor, el diagnóstico de fracaso requiere un cultivo positivo a partir delcuarto mes, pero como el cultivo para mycobacterias demora en dar un resultado, por ahora lo másprudente es derivarlo al especialista, para que evalúe el inicio de tratamiento secundario, hasta contar conel resultado del cultivo y del antibiograma.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.3, página PDF 595
+Pregunta 134
+Un paciente de 60 años, indigente, es diagnosticado de tuberculosis pulmonar bacilífera. Inicia tratamientocon isoniazida, rifampicina, pirazinamida y etambutol, el que recibe por 2 meses. Posteriormente no acudea los siguientes controles, ni continúa el tratamiento. Usted lo recibe 2 meses más tarde, asintomático, sinalteraciones evidentes. Se solicita baciloscopía, que resulta positiva. La conducta más adecuada es:
+A. Dar de alta
+B. Reiniciar el tratamiento desde el inicio
+C. Derivar para inicio de tratamiento secundario, con al menos 5 fármacos
+D. Continuar el tratamiento con isoniazida y rifampicina por 4 meses más
+E. Solicitar cultivo para Mycobacterias y decidir conducta según resultado
+Respuesta del banco. B. Reiniciar el tratamiento desde el inicio
+Explicación original. Tiene un abandono de tratamiento (discontinuación del tratamiento). Dado que la baciloscopías estápositiva, lo más adecuado es reiniciar el tratamiento desde cero. Si hubiese discontinuado por menos de 4semanas, lo correcto sería simplemente continuar el tratamiento.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.3, página PDF 598, pregunta 20
+Pregunta 135
+Un paciente VIH presenta un cuadro de cefalea, seguido de compromiso de consciencia y parálisis deltercer nervio craneal izquierdo. Presenta además signos meníngeos, por lo que se realiza un TAC decerebro, que descarta signos de hipertrofia endocraneana. Se procede a realizar una punción lumbar, quemuestra elevación de las proteínas a 180 mg/dl, células de 740 por mm3, con 85% de mononucleares yglucorraquia de 20 mg/dl. El diagnóstico más probable es:
+A. Meningitis bacteriana aguda
+B. Meningitis herpética
+C. Toxoplasmosis cerebral
+D. Leucomalacia multifocal progresiva
+E. Tuberculosis meníngea
+Respuesta del banco. E. Tuberculosis meníngea
+Explicación original. Por tener predominio mononuclear, con glucosa baja, es una TBC meníngea. Sin embargo, en un pacienteVIH también puede ser un criptococosis meníngea, aunque suele tener menos de 100 células (en este casono está en las alternativas).
+Explicación original. Por tener predominio mononuclear, con glucosa baja, es una TBC meníngea. Sin embargo, en un paciente VIH también puede ser unacriptococosis meníngea, aunque suele tener menos de 100 células (en este caso no está en las alternativas).
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.5, página PDF 606 / Guevara 100% real, Prueba Final USS Capítulo 1 con nota, página PDF 1031
+Pregunta 136
+Un paciente de 60 años, indigente, es diagnosticado de tuberculosis pulmonar, por lo que inicia eltratamiento habitual, controlándose con baciloscopías mensuales, las que resultan: Mes 1: positiva, mes 2:negativa, mes 3: negativa, mes 4: positiva. Usted lo atiende al finalizar el cuarto mes, en la fase bisemanal(rifampicina + isoniazida), con el resultado de la baciloscopía. ¿Cuál es la conducta más adecuada?
+A. Mantener el tratamiento y controlar con nuevas baciloscopías y el resultado del cultivo de Koch en un mes
+B. Reiniciar el tratamiento en fase diaria con 4 fármacos
+C. Solicitar PCR para tuberculosis
+D. Derivar a especialista, para inicio de tratamiento secundario, con 4 fármacos
+E. Solicitar PPD y radiografía de tórax y decidir conducta según resultados
+Respuesta del banco. A. Mantener el tratamiento y controlar con nuevas baciloscopías y el resultado del cultivo de Koch en un mes
+Explicación original. El fracaso del tratamiento de la tuberculosis se diagnostica con el cultivo para Mycobacterias, no solo conla baciloscopía, sin embargo, si se mantienen positivas las BK hasta el cuarto mes, o si aparecen 2baciloscopías positivas seguidas, se debe sospechar fracaso y mientras el cultivo está pendiente, se iniciatratamiento secundario. En este caso solo tiene una BK positiva, por lo que lo más indicado es mantener eltratamiento y esperar el resultado del cultivo, ya que es probable que solo sea una eliminación esporádicade bacilo muerto.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.5, página PDF 608
+Pregunta 137
+Un paciente de 50 años es diagnosticado de tuberculosis, mediante baciloscopías, las que resultanpositivas (Se solicitaron 4 y todas resultan positivas). Debido a que padece de comorbilidades y a suestado de desnutrición, se decide hospitalizar, para iniciar tratamiento. ¿Qué tipo de precauciones debenindicarse?
+A. Precauciones estándar
+B. Precauciones de contacto (aislamiento de contacto)
+C. Precauciones de gotitas (aislamiento de gotitas)
+D. Precauciones respiratorias (aislamiento respiratorio)
+E. Ningún tipo de precaución, ya que la tuberculosis no es contagiosa entre personas
+Respuesta del banco. D. Precauciones respiratorias (aislamiento respiratorio)
+Explicación original. Tuberculosis, varicela y sarampión son las 3 enfermedades que requieren aislamiento respiratorio, ya quese transmiten por microgotas. Por tanto, son patologías muy contagiosas.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.6, página PDF 613
+Pregunta 138
+Un paciente de 60 años, indigente, es diagnosticado de tuberculosis pulmonar, por lo que inicia eltratamiento habitual, sin embargo, deja de ir a los controles y por tanto, deja de recibir el tratamiento, luegode 2 meses (al haber completado la fase diaria). Usted lo recibe 2 años después, asintomático. ¿Cuál es laconducta más adecuada?
+A. Solicitar baciloscopías y decidir conducta según resultados
+B. Solicitar PPD y radiografía de tórax y decidir conducta según hallazgos
+C. Continuar el tratamiento, con la fase bisemanal
+D. Reiniciar el tratamiento, desde la fase diaria
+E. Observar evolución, sin necesidad de exámenes, ni fármacos
+Respuesta del banco. A. Solicitar baciloscopías y decidir conducta según resultados
+Explicación original. Lo más importante frente a un abandono (Se define como 4 semanas sin tratamiento) es solicitar unabaciloscopía, ya que es la que define la conducta y el tratamiento. Si está negativa, por haber pasado másun año, se puede observar. Si está positiva, se debe reiniciar el tratamiento desde cero.Si hubiese suspendido, por menos de 4 semanas, se debería retomar el tratamiento donde lo dejó.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.6, página PDF 614
+Pregunta 139
+Un paciente de 80 años es diagnosticado de tuberculosis pulmonar bacilífera, por lo que inicia tratamientocon 4 fármacos. ¿Qué examen es más adecuado para el seguimiento de este paciente?
+A. PPD
+B. Baciloscopías
+C. Radiografía de tórax
+D. PCR para TBC
+E. Cultivos de Koch
+Respuesta del banco. B. Baciloscopías
+Explicación original. El tratamiento de la TBC se sigue con baciloscopías y además se pide un cultivo al 4° mes (si está positivose considera un fracaso). Si las baciloscopías no negativizan al 4° mes o si negativizan y luego vuelven apositivizar, se sospecha un fracaso al tratamiento, aunque su confirmación requiere del cultivo paramycobacterias.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.1, página PDF 622
+Pregunta 140
+Un paciente de 40 años, diagnosticado de tuberculosis pulmonar bacilífera, abandona el tratamientoantibiótico, habiendo completado sólo 4 meses de tratamiento. Usted lo recibe 3 semanas después y estáasintomático, sin alteraciones en su examen físico y con baciloscopía negativa. La conducta más adecuadaes:
+A. Solicitar PPD y radiografía de tórax
+B. Solicitar cultivo de Koch y derivar a especialista para iniciar tratamiento secundario
+C. Observar evolución
+D. Solicitar broncoscopía
+E. Retomar el tratamiento donde lo dejó, sin necesidad de exámenes
+Respuesta del banco. E. Retomar el tratamiento donde lo dejó, sin necesidad de exámenes
+Explicación original. Dado que tiene menos de 4 semanas de haber suspendido el tratamiento, aún no cumple el diagnóstico deabandono. Por tanto, se debe retomar el tratamiento donde lo dejó.Si hubiese llevado más de 4 semanas y la baciloscopía hubiese estado positiva, lo correcto sería reiniciar eltratamiento desde el comienzo.
+Procedencia. Guevara 100% real, Cuestionario Infectología 11.1, página PDF 623
+Pregunta 141
+Un paciente de 55 años, fumador, consulta por tos con expectoración verdosa, de 4 semanas de evolución. Al examen físico de auscultan algunos crépitos gruesos difusos. Se solicita radiografía de tórax que demuestra bandas de retracción en ambos ápices pulmonares. El diagnóstico de sospecha es:
+A. Cáncer pulmonar
+B. Neumonía atípica
+C. Tuberculosis pulmonar
+D. Bronquiectasias
+E. Fibrosis pulmonar
+Respuesta del banco. C. Tuberculosis pulmonar
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, MIX DE PREGUNTAS DE MEDICINA INTERNA, prueba 1, pregunta 69
+Pregunta 142
+Un paciente de 13 años, previamente sano, con su vacunación completa, consulta porque su abuelo, con quien comparte habitación, fue diagnosticado de tuberculosis pulmonar bacilífera, recientemente. No ha presentado síntomas y el examen físico resulta normal. La conducta más adecuada es:
+A. Solicitar PPD
+B. Solicitar radiografía de tórax y PPD
+C. Solicitar baciloscopías de expectoración y decidir manejo según resultado
+D. Solicitar baciloscopías de esputo y cultivo para Mycobacterias
+E. No es necesario realizar ningún examen
+Respuesta del banco. B. Solicitar radiografía de tórax y PPD
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, MIX DE PREGUNTAS DE MEDICINA INTERNA, prueba 3, pregunta 7
+Pregunta 143
+Paciente de 48 años, diagnosticada de tuberculosis pulmonar bacilífera, por lo que inició tratamiento con varias drogas antituberculosas. Se controla con baciloscopías mensuales que muestran los siguientes resultados: 1° mes(+), 2° mes(-), 3° mes(-), 4°mes(+), 5° mes(+). La conducta más adecuada es:
+A. Mantener tratamiento antituberculoso por un mes más y controlar nueva baciloscopía
+B. Solicitar cultivo para mycobacterias y decidir manejo según resultado
+C. Diagnosticar fracaso a tratamiento y derivar a especialista
+D. Solicitar radiografía de tórax, cultivo para mycobacterias y nueva baciloscopía y decidir manejo según hallazgos
+E. extender tratamiento antituberculoso hasta lograr 3 baciloscopías negativas seguidas
+Respuesta del banco. C. Diagnosticar fracaso a tratamiento y derivar a especialista
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, MIX DE PREGUNTAS DE MEDICINA INTERNA, prueba 3, pregunta 31
+Pregunta 144
+Un paciente es diagnosticado de tuberculosis pulmonar, mediante baciloscopías. Se inicia tratamiento antituberculoso con cuatro fármacos y se controla al mes con una nueva baciloscopía que resulta positiva para bacilos ácido alcohol resistentes. La conducta más adecuada es:
+A. Mantener el tratamiento actual
+B. Agregar estreptomicina
+C. Agregar claritromicina
+D. Solicitar PCR para tuberculosis en esputo
+E. Solicitar PPD
+Respuesta del banco. A. Mantener el tratamiento actual
+Sin explicación en la fuente.
+Procedencia. Medicina Interna, MIX DE PREGUNTAS DE MEDICINA INTERNA, prueba 4, pregunta 27
+Recuento
+144 preguntas. 79 incluyen una explicación original. 0 requieren revisar la clave o las alternativas.

@@ -1,0 +1,2821 @@
+{
+  "catalog_version": "2026.10.04-pagana-lactate-acid-base.1",
+  "catalog_status": "personal_use",
+  "source_manifest": {
+    "id": "pagana-2015-es-5th-en",
+    "title": "Laboratorio clínico: indicaciones e interpretación de resultados",
+    "authors": "Pagana KD; Pagana TJ",
+    "publisher": "El Manual Moderno",
+    "edition": "1.ª edición en español de la 5.ª edición en inglés (2015)",
+    "source_path": "C:/Proyectos/Laboratorio Clinico Pagana.pdf",
+    "sha256": "09F36C58E81C297D49C94ACE1CA18DAFCCA501006540CDF652881B048AEF857E",
+    "pagination_note": "source_pdf_page es la página PDF; source_page conserva la paginación editorial visible cuando fue posible"
+  },
+  "analytes": [
+    {
+      "id": "lipid_total_cholesterol",
+      "category": "lipids",
+      "analyte": "total_cholesterol",
+      "display_name": "Colesterol total",
+      "aliases": [
+        "Colesterol sérico"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "lipid_total_cholesterol_adult",
+          "analyte_id": "lipid_total_cholesterol",
+          "display_name": "Colesterol total",
+          "normal_high": 200,
+          "normal_high_operator": "<",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "age_group": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "257",
+          "source_pdf_page": 257,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Adultos y ancianos: menor de 200 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "lipid_hdl",
+      "category": "lipids",
+      "analyte": "hdl",
+      "display_name": "HDL-C",
+      "aliases": [
+        "HDL",
+        "colesterol HDL"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "lipid_hdl_adult_male",
+          "analyte_id": "lipid_hdl",
+          "display_name": "HDL-C",
+          "normal_low": 45,
+          "normal_low_operator": ">",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "male",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "258-259",
+          "source_pdf_page": 258,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Varón: mayor de 45 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "lipid_hdl_adult_female",
+          "analyte_id": "lipid_hdl",
+          "display_name": "HDL-C",
+          "normal_low": 55,
+          "normal_low_operator": ">",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "female",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "258-259",
+          "source_pdf_page": 258,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Mujer: mayor de 55 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "lipid_ldl",
+      "category": "lipids",
+      "analyte": "ldl",
+      "display_name": "LDL-C",
+      "aliases": [
+        "LDL",
+        "colesterol LDL"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "lipid_ldl_adult",
+          "analyte_id": "lipid_ldl",
+          "display_name": "LDL-C",
+          "normal_high": 130,
+          "normal_high_operator": "<",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "260",
+          "source_pdf_page": 260,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Adultos: menor de 130 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "lipid_vldl",
+      "category": "lipids",
+      "analyte": "vldl",
+      "display_name": "VLDL",
+      "aliases": [
+        "lipoproteína de muy baja densidad"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "lipid_vldl_adult",
+          "analyte_id": "lipid_vldl",
+          "display_name": "VLDL",
+          "normal_low": 7,
+          "normal_high": 32,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "260",
+          "source_pdf_page": 260,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "VLDL: 7-32 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "lipid_triglycerides",
+      "category": "lipids",
+      "analyte": "triglycerides",
+      "display_name": "Triglicéridos",
+      "aliases": [
+        "TG"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "lipid_triglycerides_adult_male",
+          "analyte_id": "lipid_triglycerides",
+          "display_name": "Triglicéridos",
+          "normal_low": 40,
+          "normal_high": 160,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "male",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "265",
+          "source_pdf_page": 265,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Hombres adultos/ancianos: 40 a 160 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "condition": "ayuno según indicación del ensayo",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "lipid_triglycerides_adult_female",
+          "analyte_id": "lipid_triglycerides",
+          "display_name": "Triglicéridos",
+          "normal_low": 35,
+          "normal_high": 135,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "female",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "265",
+          "source_pdf_page": 265,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "Mujeres adultas/ancianas: 35 a 135 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "condition": "ayuno según indicación del ensayo",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "lipid_non_hdl",
+      "category": "lipids",
+      "analyte": "non_hdl",
+      "display_name": "Colesterol no-HDL",
+      "aliases": [
+        "no-HDL-C"
+      ],
+      "panels": [
+        "perfil_lipidico"
+      ],
+      "enabled": false,
+      "references": [
+        {
+          "id": "lipid_non_hdl_pending",
+          "analyte_id": "lipid_non_hdl",
+          "display_name": "Colesterol no-HDL",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "259-261",
+          "source_pdf_page": 259,
+          "source_section": "Metabolismo de lípidos",
+          "source_text": "No se habilita sin localizar un punto de corte explícito en la fuente",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source"
+        }
+      ]
+    },
+    {
+      "id": "coagulation_pt",
+      "category": "coagulation",
+      "analyte": "pt",
+      "display_name": "Tiempo de protrombina",
+      "aliases": [
+        "TP",
+        "PT"
+      ],
+      "panels": [
+        "coagulacion"
+      ],
+      "enabled": false,
+      "references": [
+        {
+          "id": "coagulation_pt_adult",
+          "analyte_id": "coagulation_pt",
+          "display_name": "Tiempo de protrombina",
+          "unit": "s",
+          "population": "adulto",
+          "specimen": "plasma citratado",
+          "source": "Pagana 2015",
+          "source_page": "116",
+          "source_pdf_page": 116,
+          "source_section": "Pruebas de coagulación",
+          "source_text": "Resultado dependiente de reactivo y laboratorio; completar tabla editorial",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source"
+        }
+      ]
+    },
+    {
+      "id": "coagulation_inr",
+      "category": "coagulation",
+      "analyte": "inr",
+      "display_name": "INR",
+      "aliases": [
+        "razón normalizada internacional"
+      ],
+      "panels": [
+        "coagulacion"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "coagulation_inr_critical",
+          "analyte_id": "coagulation_inr",
+          "display_name": "INR",
+          "critical_high": 5,
+          "critical_high_operator": ">=",
+          "unit": null,
+          "population": "adulto",
+          "specimen": "plasma citratado",
+          "source": "Pagana 2015",
+          "source_page": "44-45",
+          "source_pdf_page": 45,
+          "source_section": "Recuadro 1-3",
+          "source_text": "TP/INR: INR ≥ 5",
+          "criterion_kind": "critical",
+          "verification_status": "verified_source",
+          "editorial_status": "duplicate_of_critical_pt_inr"
+        }
+      ]
+    },
+    {
+      "id": "coagulation_aptt",
+      "category": "coagulation",
+      "analyte": "aptt",
+      "display_name": "Tiempo de tromboplastina parcial activada",
+      "aliases": [
+        "TTPa",
+        "aPTT"
+      ],
+      "panels": [
+        "coagulacion"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "coagulation_aptt_adult",
+          "analyte_id": "coagulation_aptt",
+          "display_name": "TTPa",
+          "normal_low": 30,
+          "normal_high": 40,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "s",
+          "population": "adulto",
+          "specimen": "plasma citratado",
+          "source": "Pagana 2015",
+          "source_page": "116",
+          "source_pdf_page": 116,
+          "source_section": "Pruebas de coagulación",
+          "source_text": "TTPa: 30-40 s",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "coagulation_ptt",
+      "category": "coagulation",
+      "analyte": "ptt",
+      "display_name": "Tiempo parcial de tromboplastina",
+      "aliases": [
+        "TTP"
+      ],
+      "panels": [
+        "coagulacion"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "coagulation_ptt_adult",
+          "analyte_id": "coagulation_ptt",
+          "display_name": "TTP",
+          "normal_low": 60,
+          "normal_high": 70,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "s",
+          "population": "adulto",
+          "specimen": "plasma citratado",
+          "source": "Pagana 2015",
+          "source_page": "116",
+          "source_pdf_page": 116,
+          "source_section": "Pruebas de coagulación",
+          "source_text": "TTP: 60-70 s",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "coagulation_fibrinogen",
+      "category": "coagulation",
+      "analyte": "fibrinogen",
+      "display_name": "Fibrinógeno",
+      "aliases": [],
+      "panels": [
+        "coagulacion"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "coagulation_fibrinogen_adult",
+          "analyte_id": "coagulation_fibrinogen",
+          "display_name": "Fibrinógeno",
+          "normal_low": 200,
+          "normal_high": 400,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "plasma citratado",
+          "source": "Pagana 2015",
+          "source_page": "120",
+          "source_pdf_page": 120,
+          "source_section": "Pruebas de coagulación",
+          "source_text": "Adultos: 200-400 mg/dL (2-4 g/L)",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_ph",
+      "category": "blood_gas",
+      "analyte": "ph",
+      "display_name": "pH",
+      "aliases": [],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_ph_arterial_adult",
+          "analyte_id": "gas_ph",
+          "display_name": "pH arterial",
+          "normal_low": 7.35,
+          "normal_high": 7.45,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": null,
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "pH arterial: 7.35-7.45",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "gas_ph_venous_adult",
+          "analyte_id": "gas_ph",
+          "display_name": "pH venoso",
+          "normal_low": 7.31,
+          "normal_high": 7.41,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": null,
+          "population": "adulto",
+          "specimen": "sangre venosa",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "pH venoso: 7.31-7.41",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_pco2",
+      "category": "blood_gas",
+      "analyte": "pco2",
+      "display_name": "PCO₂",
+      "aliases": [
+        "PaCO₂",
+        "PvCO₂"
+      ],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_pco2_arterial_adult",
+          "analyte_id": "gas_pco2",
+          "display_name": "PCO₂ arterial",
+          "normal_low": 35,
+          "normal_high": 45,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mmHg",
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "PCO₂ arterial: 35-45 mmHg",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "gas_pco2_venous_adult",
+          "analyte_id": "gas_pco2",
+          "display_name": "PCO₂ venosa",
+          "normal_low": 40,
+          "normal_high": 50,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mmHg",
+          "population": "adulto",
+          "specimen": "sangre venosa",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "PCO₂ venosa: 40-50 mmHg",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_pao2",
+      "category": "blood_gas",
+      "analyte": "po2",
+      "display_name": "PO₂",
+      "aliases": [
+        "PaO₂",
+        "PvO₂"
+      ],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_po2_arterial_adult",
+          "analyte_id": "gas_pao2",
+          "display_name": "PO₂ arterial",
+          "normal_low": 80,
+          "normal_high": 100,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mmHg",
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "PO₂ arterial: 80-100 mmHg",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "gas_po2_venous_adult",
+          "analyte_id": "gas_pao2",
+          "display_name": "PO₂ venosa",
+          "normal_low": 40,
+          "normal_high": 50,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mmHg",
+          "population": "adulto",
+          "specimen": "sangre venosa",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "PO₂ venosa: 40-50 mmHg",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_hco3",
+      "category": "blood_gas",
+      "analyte": "hco3",
+      "display_name": "Bicarbonato (HCO₃⁻)",
+      "aliases": [
+        "HCO3",
+        "bicarbonato"
+      ],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_hco3_adult",
+          "analyte_id": "gas_hco3",
+          "display_name": "Bicarbonato (HCO₃⁻)",
+          "normal_low": 21,
+          "normal_high": 28,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mEq/L",
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "HCO₃⁻: 21-28 mEq/L",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_oxygen_saturation",
+      "category": "blood_gas",
+      "analyte": "oxygen_saturation",
+      "display_name": "Saturación de oxígeno",
+      "aliases": [
+        "SaO₂"
+      ],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_oxygen_saturation_adult",
+          "analyte_id": "gas_oxygen_saturation",
+          "display_name": "Saturación de oxígeno",
+          "normal_low": 95,
+          "normal_high": 100,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "Saturación de oxígeno en adulto: 95-100%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_base_excess",
+      "category": "blood_gas",
+      "analyte": "base_excess",
+      "display_name": "Exceso de base",
+      "aliases": [
+        "BE"
+      ],
+      "panels": [
+        "gasometria"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_base_excess_adult",
+          "analyte_id": "gas_base_excess",
+          "display_name": "Exceso de base",
+          "normal_low": -2,
+          "normal_high": 2,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mEq/L",
+          "population": "adulto",
+          "specimen": "sangre arterial",
+          "source": "Pagana 2015",
+          "source_page": "576-577",
+          "source_pdf_page": 576,
+          "source_section": "Gases sanguíneos arteriales",
+          "source_text": "Exceso de base: 0 ± 2 mEq/L",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "gas_anion_gap",
+      "category": "blood_gas",
+      "analyte": "anion_gap",
+      "display_name": "Brecha aniónica",
+      "aliases": [
+        "anion gap"
+      ],
+      "panels": [
+        "gasometria",
+        "electrolitos"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "gas_anion_gap_with_k",
+          "analyte_id": "gas_anion_gap",
+          "display_name": "Brecha aniónica con potasio",
+          "normal_low": 12,
+          "normal_high": 20,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mEq/L",
+          "population": "adulto",
+          "specimen": "química sanguínea",
+          "source": "Pagana 2015",
+          "source_page": "572",
+          "source_pdf_page": 572,
+          "source_section": "Diferencia aniónica",
+          "source_text": "Normal con K: 16 ± 4 mEq/L",
+          "criterion_kind": "derived_relationship",
+          "verification_status": "verified_source",
+          "condition": "cálculo incluyendo potasio",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "renal_bun",
+      "category": "renal",
+      "analyte": "bun",
+      "display_name": "Nitrógeno ureico (BUN)",
+      "aliases": [
+        "Nitrógeno ureico sanguíneo",
+        "BUN"
+      ],
+      "panels": [
+        "funcion_renal"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "renal_bun_adult",
+          "analyte_id": "renal_bun",
+          "display_name": "Nitrógeno ureico (BUN)",
+          "normal_low": 10,
+          "normal_high": 20,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "162",
+          "source_pdf_page": 162,
+          "source_section": "Función renal",
+          "source_text": "Adulto: 10 a 20 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_bun_critical_high",
+          "analyte_id": "renal_bun",
+          "display_name": "Nitrógeno ureico (BUN)",
+          "critical_high": 100,
+          "critical_high_operator": ">",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "162",
+          "source_pdf_page": 162,
+          "source_section": "Función renal",
+          "source_text": "Valor crítico: >100 mg/dL",
+          "criterion_kind": "critical",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "renal_uric_acid",
+      "category": "renal",
+      "analyte": "uric_acid",
+      "display_name": "Ácido úrico",
+      "aliases": [],
+      "panels": [
+        "funcion_renal"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "renal_uric_acid_adult_male",
+          "analyte_id": "renal_uric_acid",
+          "display_name": "Ácido úrico",
+          "normal_low": 4.0,
+          "normal_high": 8.5,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "male",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "167",
+          "source_pdf_page": 167,
+          "source_section": "Función renal",
+          "source_text": "Hombre: 4.0 a 8.5 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_uric_acid_adult_female",
+          "analyte_id": "renal_uric_acid",
+          "display_name": "Ácido úrico",
+          "normal_low": 2.7,
+          "normal_high": 7.3,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "sex": "female",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "167",
+          "source_pdf_page": 167,
+          "source_section": "Función renal",
+          "source_text": "Mujer: 2.7 a 7.3 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_uric_acid_critical_high",
+          "analyte_id": "renal_uric_acid",
+          "display_name": "Ácido úrico",
+          "critical_high": 12,
+          "critical_high_operator": ">",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "167",
+          "source_pdf_page": 167,
+          "source_section": "Función renal",
+          "source_text": "Valor crítico: >12 mg/dL",
+          "criterion_kind": "critical",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "renal_creatinine",
+      "category": "renal",
+      "analyte": "creatinine",
+      "display_name": "Creatinina sérica",
+      "aliases": [
+        "Creatinina",
+        "Crea"
+      ],
+      "panels": [
+        "funcion_renal"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "renal_creatinine_adult_female_18_40",
+          "analyte_id": "renal_creatinine",
+          "display_name": "Creatinina sérica",
+          "normal_low": 0.5,
+          "normal_high": 1.0,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "age_group": "18 a <41 años",
+          "sex": "female",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "170-171",
+          "source_pdf_page": 170,
+          "source_section": "Función renal",
+          "source_text": "18 años a <41 años, mujeres: 0.5 a 1.0 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_creatinine_adult_male_18_40",
+          "analyte_id": "renal_creatinine",
+          "display_name": "Creatinina sérica",
+          "normal_low": 0.6,
+          "normal_high": 1.2,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "age_group": "18 a <41 años",
+          "sex": "male",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "170-171",
+          "source_pdf_page": 171,
+          "source_section": "Función renal",
+          "source_text": "18 años a <41 años, hombres: 0.6 a 1.2 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_creatinine_adult_female_41_60",
+          "analyte_id": "renal_creatinine",
+          "display_name": "Creatinina sérica",
+          "normal_low": 0.5,
+          "normal_high": 1.1,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "age_group": "41 a <61 años",
+          "sex": "female",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "171",
+          "source_pdf_page": 171,
+          "source_section": "Función renal",
+          "source_text": "41 años a <61 años, mujeres: 0.5 a 1.1 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_creatinine_adult_male_41_60",
+          "analyte_id": "renal_creatinine",
+          "display_name": "Creatinina sérica",
+          "normal_low": 0.6,
+          "normal_high": 1.3,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "age_group": "41 a <61 años",
+          "sex": "male",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "171",
+          "source_pdf_page": 171,
+          "source_section": "Función renal",
+          "source_text": "41 años a <61 años, hombres: 0.6 a 1.3 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_creatinine_critical_high",
+          "analyte_id": "renal_creatinine",
+          "display_name": "Creatinina sérica",
+          "critical_high": 4,
+          "critical_high_operator": ">",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "171",
+          "source_pdf_page": 171,
+          "source_section": "Función renal",
+          "source_text": "Valor crítico: >4 mg/dL",
+          "criterion_kind": "critical",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "renal_creatinine_clearance",
+      "category": "renal",
+      "analyte": "creatinine_clearance",
+      "display_name": "Depuración de creatinina",
+      "aliases": [
+        "CrCl"
+      ],
+      "panels": [
+        "funcion_renal"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "renal_creatinine_clearance_adult_male",
+          "analyte_id": "renal_creatinine_clearance",
+          "display_name": "Depuración de creatinina",
+          "normal_low": 107,
+          "normal_high": 139,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mL/min",
+          "population": "adulto",
+          "age_group": "adulto menor de 40 años",
+          "sex": "male",
+          "specimen": "orina de 24 horas y suero",
+          "source": "Pagana 2015",
+          "source_page": "174",
+          "source_pdf_page": 174,
+          "source_section": "Función renal",
+          "source_text": "Adultos menores de 40 años, hombres: 107 a 139 mL/min",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "condition": "recolección de orina de 24 horas",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_creatinine_clearance_adult_female",
+          "analyte_id": "renal_creatinine_clearance",
+          "display_name": "Depuración de creatinina",
+          "normal_low": 87,
+          "normal_high": 107,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mL/min",
+          "population": "adulto",
+          "age_group": "adulto menor de 40 años",
+          "sex": "female",
+          "specimen": "orina de 24 horas y suero",
+          "source": "Pagana 2015",
+          "source_page": "174",
+          "source_pdf_page": 174,
+          "source_section": "Función renal",
+          "source_text": "Adultos menores de 40 años, mujeres: 87 a 107 mL/min",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "condition": "recolección de 24 horas",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "renal_phosphate",
+      "category": "electrolytes",
+      "analyte": "phosphate",
+      "display_name": "Fosfato / fósforo",
+      "aliases": [
+        "Fósforo",
+        "PO4"
+      ],
+      "panels": [
+        "electrolitos",
+        "funcion_renal"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "renal_phosphate_adult",
+          "analyte_id": "renal_phosphate",
+          "display_name": "Fosfato / fósforo",
+          "normal_low": 3.0,
+          "normal_high": 4.5,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "194",
+          "source_pdf_page": 194,
+          "source_section": "Función renal",
+          "source_text": "Adulto: 3.0 a 4.5 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "renal_phosphate_critical_low",
+          "analyte_id": "renal_phosphate",
+          "display_name": "Fosfato / fósforo",
+          "critical_low": 1,
+          "critical_low_operator": "<",
+          "unit": "mg/dL",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "194",
+          "source_pdf_page": 194,
+          "source_section": "Función renal",
+          "source_text": "Valor crítico: <1 mg/dL",
+          "criterion_kind": "critical",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_bilirubin_direct",
+      "category": "hepatic",
+      "analyte": "direct_bilirubin",
+      "display_name": "Bilirrubina directa",
+      "aliases": [
+        "bilirrubina conjugada"
+      ],
+      "panels": [
+        "perfil_hepatico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "hepatic_bilirubin_direct_adult",
+          "analyte_id": "hepatic_bilirubin_direct",
+          "display_name": "Bilirrubina directa",
+          "normal_low": 0.1,
+          "normal_high": 0.3,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto/anciano/niño",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "198",
+          "source_pdf_page": 198,
+          "source_section": "Función hepática",
+          "source_text": "Bilirrubina directa: 0.1 a 0.3 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_bilirubin_total",
+      "category": "hepatic",
+      "analyte": "total_bilirubin",
+      "display_name": "Bilirrubina total",
+      "aliases": [],
+      "panels": [
+        "perfil_hepatico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "hepatic_bilirubin_total_adult",
+          "analyte_id": "hepatic_bilirubin_total",
+          "display_name": "Bilirrubina total",
+          "normal_low": 0.3,
+          "normal_high": 1.0,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto/anciano/niño",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "198",
+          "source_pdf_page": 198,
+          "source_section": "Función hepática",
+          "source_text": "Bilirrubina total: 0.3 a 1.0 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_bilirubin_indirect",
+      "category": "hepatic",
+      "analyte": "indirect_bilirubin",
+      "display_name": "Bilirrubina indirecta",
+      "aliases": [
+        "bilirrubina no conjugada"
+      ],
+      "panels": [
+        "perfil_hepatico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "hepatic_bilirubin_indirect_adult",
+          "analyte_id": "hepatic_bilirubin_indirect",
+          "display_name": "Bilirrubina indirecta",
+          "normal_low": 0.2,
+          "normal_high": 0.8,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "adulto/anciano/niño",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "198",
+          "source_pdf_page": 198,
+          "source_section": "Función hepática",
+          "source_text": "Bilirrubina indirecta: 0.2 a 0.8 mg/dL",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_ggt",
+      "category": "hepatic",
+      "analyte": "ggt",
+      "display_name": "GGT",
+      "aliases": [
+        "GGTP",
+        "gamma-glutamiltransferasa"
+      ],
+      "panels": [
+        "perfil_hepatico"
+      ],
+      "enabled": false,
+      "references": [
+        {
+          "id": "hepatic_ggt_pending",
+          "analyte_id": "hepatic_ggt",
+          "display_name": "GGT",
+          "unit": "U/L",
+          "population": "adulto",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_section": "Función hepática",
+          "source_text": "Pendiente de extraer límites diferenciados por sexo",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source"
+        }
+      ]
+    },
+    {
+      "id": "hepatic_ldh",
+      "category": "hepatic",
+      "analyte": "ldh",
+      "display_name": "LDH",
+      "aliases": [
+        "lactato deshidrogenasa"
+      ],
+      "panels": [
+        "perfil_hepatico"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "hepatic_ldh_adult",
+          "analyte_id": "hepatic_ldh",
+          "display_name": "LDH",
+          "normal_low": 100,
+          "normal_high": 190,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "U/L",
+          "population": "adulto/anciano",
+          "specimen": "suero",
+          "source": "Pagana 2015",
+          "source_page": "233",
+          "source_pdf_page": 233,
+          "source_section": "Función hepática",
+          "source_text": "Adultos/ancianos: 100 a 190 unidades/L a 37 °C",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "method": "lactato → piruvato, 37 °C",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "differential_neutrophils",
+      "category": "differential",
+      "analyte": "neutrophils",
+      "display_name": "Neutrófilos",
+      "aliases": [
+        "neutrófilos segmentados"
+      ],
+      "panels": [
+        "hemograma"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "differential_neutrophils_percent_adult",
+          "analyte_id": "differential_neutrophils",
+          "display_name": "Neutrófilos (%)",
+          "normal_low": 55,
+          "normal_high": 70,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Neutrófilos: 55-70%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "differential_neutrophils_absolute_adult",
+          "analyte_id": "differential_neutrophils",
+          "display_name": "Neutrófilos (absoluto)",
+          "normal_low": 2500,
+          "normal_high": 8000,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/mm³",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Neutrófilos absolutos: 2.500-8.000/mm³",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "differential_lymphocytes",
+      "category": "differential",
+      "analyte": "lymphocytes",
+      "display_name": "Linfocitos",
+      "aliases": [],
+      "panels": [
+        "hemograma"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "differential_lymphocytes_percent_adult",
+          "analyte_id": "differential_lymphocytes",
+          "display_name": "Linfocitos (%)",
+          "normal_low": 20,
+          "normal_high": 40,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Linfocitos: 20-40%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "differential_lymphocytes_absolute_adult",
+          "analyte_id": "differential_lymphocytes",
+          "display_name": "Linfocitos (absoluto)",
+          "normal_low": 1000,
+          "normal_high": 4000,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/mm³",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Linfocitos absolutos: 1.000-4.000/mm³",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "differential_monocytes",
+      "category": "differential",
+      "analyte": "monocytes",
+      "display_name": "Monocitos",
+      "aliases": [],
+      "panels": [
+        "hemograma"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "differential_monocytes_percent_adult",
+          "analyte_id": "differential_monocytes",
+          "display_name": "Monocitos (%)",
+          "normal_low": 2,
+          "normal_high": 8,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Monocitos: 2-8%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "differential_monocytes_absolute_adult",
+          "analyte_id": "differential_monocytes",
+          "display_name": "Monocitos (absoluto)",
+          "normal_low": 100,
+          "normal_high": 700,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/mm³",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Monocitos absolutos: 100-700/mm³",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "differential_eosinophils",
+      "category": "differential",
+      "analyte": "eosinophils",
+      "display_name": "Eosinófilos",
+      "aliases": [],
+      "panels": [
+        "hemograma"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "differential_eosinophils_percent_adult",
+          "analyte_id": "differential_eosinophils",
+          "display_name": "Eosinófilos (%)",
+          "normal_low": 1,
+          "normal_high": 4,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Eosinófilos: 1-4%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "differential_eosinophils_absolute_adult",
+          "analyte_id": "differential_eosinophils",
+          "display_name": "Eosinófilos (absoluto)",
+          "normal_low": 50,
+          "normal_high": 500,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/mm³",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Eosinófilos absolutos: 50-500/mm³",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "differential_basophils",
+      "category": "differential",
+      "analyte": "basophils",
+      "display_name": "Basófilos",
+      "aliases": [],
+      "panels": [
+        "hemograma"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "differential_basophils_percent_adult",
+          "analyte_id": "differential_basophils",
+          "display_name": "Basófilos (%)",
+          "normal_low": 0.5,
+          "normal_high": 1,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "%",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Basófilos: 0,5-1,0%",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "differential_basophils_absolute_adult",
+          "analyte_id": "differential_basophils",
+          "display_name": "Basófilos (absoluto)",
+          "normal_low": 25,
+          "normal_high": 100,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/mm³",
+          "population": "adulto y niño mayor de 2 años",
+          "specimen": "sangre",
+          "source": "Pagana 2015",
+          "source_page": "80",
+          "source_pdf_page": 80,
+          "source_section": "Recuento diferencial",
+          "source_text": "Basófilos absolutos: 25-100/mm³",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_glucose",
+      "category": "urinalysis",
+      "analyte": "urine_glucose",
+      "display_name": "Glucosa urinaria",
+      "aliases": [],
+      "panels": [
+        "orina"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_glucose_fresh",
+          "analyte_id": "urine_glucose",
+          "display_name": "Glucosa urinaria en muestra fresca",
+          "qualitative_normal": "Ninguna",
+          "unit": null,
+          "population": "adulto",
+          "specimen": "orina fresca",
+          "source": "Pagana 2015",
+          "source_page": "401-402",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis",
+          "source_text": "Glucosa: ninguna en muestra fresca",
+          "criterion_kind": "reference",
+          "result_type": "qualitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "urine_glucose_24h_mg",
+          "analyte_id": "urine_glucose",
+          "display_name": "Glucosa urinaria en 24 horas",
+          "normal_low": 50,
+          "normal_high": 300,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/24 h",
+          "population": "EGO",
+          "specimen": "orina de 24 h",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Glucosa en muestra de 24 h: 50 a 300 mg/24 h.",
+          "criterion_kind": "reference",
+          "result_type": "quantitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "urine_glucose_24h_si",
+          "analyte_id": "urine_glucose",
+          "display_name": "Glucosa urinaria en 24 horas",
+          "normal_low": 0.3,
+          "normal_high": 1.7,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mmol/día",
+          "population": "EGO",
+          "specimen": "orina de 24 h",
+          "condition": "unidades SI",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Glucosa en muestra de 24 h: 0,3 a 1,7 mmol/día (unidades SI).",
+          "criterion_kind": "reference",
+          "result_type": "quantitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_wbc",
+      "category": "urinalysis",
+      "analyte": "urine_wbc",
+      "display_name": "Leucocitos urinarios",
+      "aliases": [
+        "WBC urinarios"
+      ],
+      "panels": [
+        "orina",
+        "sedimento"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_wbc_adult",
+          "analyte_id": "urine_wbc",
+          "display_name": "Leucocitos urinarios",
+          "normal_low": 0,
+          "normal_high": 4,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "/campo de bajo aumento",
+          "population": "adulto",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis",
+          "source_text": "Leucocitos: 0-4 por campo de bajo aumento",
+          "criterion_kind": "reference",
+          "result_type": "quantitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_rbc",
+      "category": "urinalysis",
+      "analyte": "urine_rbc",
+      "display_name": "Eritrocitos urinarios",
+      "aliases": [
+        "RBC urinarios"
+      ],
+      "panels": [
+        "orina",
+        "sedimento"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_rbc_adult",
+          "analyte_id": "urine_rbc",
+          "display_name": "Eritrocitos urinarios",
+          "normal_low": 0,
+          "normal_high": 2,
+          "normal_high_operator": "<=",
+          "unit": "/campo de bajo aumento",
+          "population": "adulto",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis",
+          "source_text": "Eritrocitos: hasta 2 por campo de bajo aumento",
+          "criterion_kind": "reference",
+          "result_type": "quantitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_wbc_casts",
+      "category": "urinalysis",
+      "analyte": "urine_wbc_casts",
+      "display_name": "Cilindros leucocitarios",
+      "aliases": [],
+      "panels": [
+        "orina",
+        "sedimento"
+      ],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_wbc_casts_adult",
+          "analyte_id": "urine_wbc_casts",
+          "display_name": "Cilindros leucocitarios",
+          "qualitative_normal": "Ninguno",
+          "unit": null,
+          "population": "adulto",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis",
+          "source_text": "Cilindros leucocitarios: ninguno",
+          "criterion_kind": "reference",
+          "result_type": "qualitative",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_appearance",
+      "category": "urinalysis",
+      "analyte": "urine_appearance",
+      "display_name": "Apariencia de la orina",
+      "aliases": ["Claridad urinaria"],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_appearance_adult",
+          "analyte_id": "urine_appearance",
+          "display_name": "Apariencia",
+          "result_type": "qualitative",
+          "qualitative_normal": "Clara",
+          "qualitative_abnormal_example": "Turbia",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400, 402",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis físico",
+          "source_text": "Apariencia normal clara. La turbidez puede tener causas patológicas o no patológicas.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_color",
+      "category": "urinalysis",
+      "analyte": "urine_color",
+      "display_name": "Color de la orina",
+      "aliases": [],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_color_adult",
+          "analyte_id": "urine_color",
+          "display_name": "Color",
+          "result_type": "qualitative",
+          "qualitative_normal": "Amarillo ámbar",
+          "qualitative_abnormal_example": "Rojo oscuro",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400, 402-403",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis físico",
+          "source_text": "Color normal amarillo ámbar; el texto describe variación por concentración y otras causas.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_odor",
+      "category": "urinalysis",
+      "analyte": "urine_odor",
+      "display_name": "Olor de la orina",
+      "aliases": [],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_odor_adult",
+          "analyte_id": "urine_odor",
+          "display_name": "Olor",
+          "result_type": "qualitative",
+          "qualitative_normal": "Aromático",
+          "qualitative_abnormal_example": "Mal olor",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina fresca",
+          "source": "Pagana 2015",
+          "source_page": "400, 403",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis físico",
+          "source_text": "El olor de la orina fresca y normal es aromático; se describen olores distintos en algunos contextos.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_ph",
+      "category": "urinalysis",
+      "analyte": "urine_ph",
+      "display_name": "pH urinario",
+      "aliases": ["pH de orina"],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_ph_adult",
+          "analyte_id": "urine_ph",
+          "display_name": "pH urinario",
+          "normal_low": 4.6,
+          "normal_high": 8.0,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "pH",
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "pH urinario: 4,6 a 8,0; promedio 6,0.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_protein",
+      "category": "urinalysis",
+      "analyte": "urine_protein",
+      "display_name": "Proteína urinaria",
+      "aliases": ["Proteinuria"],
+      "panels": ["orina", "funcion_renal"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_protein_spot",
+          "analyte_id": "urine_protein",
+          "display_name": "Proteína urinaria",
+          "normal_low": 0,
+          "normal_high": 8,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/dL",
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Proteína: 0 a 8 mg/dL.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "urine_protein_24h_rest",
+          "analyte_id": "urine_protein",
+          "display_name": "Proteína urinaria en 24 horas",
+          "normal_low": 50,
+          "normal_high": 80,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "mg/24 h",
+          "population": "EGO",
+          "specimen": "orina de 24 h",
+          "condition": "en reposo",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Proteína: 50 a 80 mg/24 h en reposo.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "urine_protein_24h_exercise",
+          "analyte_id": "urine_protein",
+          "display_name": "Proteína urinaria en 24 horas",
+          "normal_high": 250,
+          "normal_high_operator": "<",
+          "unit": "mg/24 h",
+          "population": "EGO",
+          "specimen": "orina de 24 h",
+          "condition": "durante el ejercicio",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Proteína: menor de 250 mg/24 h durante el ejercicio.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        },
+        {
+          "id": "urine_protein_absence",
+          "analyte_id": "urine_protein",
+          "display_name": "Presencia de proteína urinaria",
+          "result_type": "qualitative",
+          "qualitative_normal": "No presente",
+          "qualitative_abnormal_example": "Presente",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "404",
+          "source_pdf_page": 404,
+          "source_section": "Uroanálisis · explicación de proteínas",
+          "source_text": "En condiciones normales, las proteínas no están presentes en la orina.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_specific_gravity",
+      "category": "urinalysis",
+      "analyte": "urine_specific_gravity",
+      "display_name": "Densidad específica urinaria",
+      "aliases": ["Densidad urinaria", "Gravedad específica urinaria"],
+      "panels": ["orina", "funcion_renal"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_specific_gravity_adult",
+          "analyte_id": "urine_specific_gravity",
+          "display_name": "Densidad específica urinaria",
+          "normal_low": 1.005,
+          "normal_high": 1.030,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "adimensional",
+          "population": "adulto",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Adulto: 1,005 a 1,030; usualmente 1,010 a 1,025.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_leukocyte_esterase",
+      "category": "urinalysis",
+      "analyte": "urine_leukocyte_esterase",
+      "display_name": "Esterasa leucocitaria urinaria",
+      "aliases": ["Esterasa de glóbulos blancos"],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_leukocyte_esterase_normal",
+          "analyte_id": "urine_leukocyte_esterase",
+          "display_name": "Esterasa leucocitaria",
+          "result_type": "qualitative",
+          "qualitative_normal": "Negativa",
+          "qualitative_abnormal_example": "Positiva",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400, 405",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis químico",
+          "source_text": "Valor normal negativo; la explicación describe la tira reactiva.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_nitrites",
+      "category": "urinalysis",
+      "analyte": "urine_nitrites",
+      "display_name": "Nitritos urinarios",
+      "aliases": [],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_nitrites_normal",
+          "analyte_id": "urine_nitrites",
+          "display_name": "Nitritos",
+          "result_type": "qualitative",
+          "qualitative_normal": "Negativos",
+          "qualitative_abnormal_example": "Positivos",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400, 405",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis químico",
+          "source_text": "Valor normal negativo; el texto indica que no todas las bacterias producen nitritos.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_ketones",
+      "category": "urinalysis",
+      "analyte": "urine_ketones",
+      "display_name": "Cetonas urinarias",
+      "aliases": ["Cuerpos cetónicos urinarios"],
+      "panels": ["orina"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_ketones_normal",
+          "analyte_id": "urine_ketones",
+          "display_name": "Cetonas",
+          "result_type": "qualitative",
+          "qualitative_normal": "Negativas",
+          "qualitative_abnormal_example": "Positivas",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Cetonas: negativas.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_bilirubin",
+      "category": "urinalysis",
+      "analyte": "urine_bilirubin",
+      "display_name": "Bilirrubina urinaria",
+      "aliases": [],
+      "panels": ["orina", "perfil_hepatico"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_bilirubin_normal",
+          "analyte_id": "urine_bilirubin",
+          "display_name": "Bilirrubina",
+          "result_type": "qualitative",
+          "qualitative_normal": "Negativa",
+          "qualitative_abnormal_example": "Positiva",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Bilirrubina: negativa.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_urobilinogen",
+      "category": "urinalysis",
+      "analyte": "urine_urobilinogen",
+      "display_name": "Urobilinógeno urinario",
+      "aliases": [],
+      "panels": ["orina", "perfil_hepatico"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_urobilinogen_normal",
+          "analyte_id": "urine_urobilinogen",
+          "display_name": "Urobilinógeno",
+          "normal_low": 0.01,
+          "normal_high": 1,
+          "normal_low_operator": ">=",
+          "normal_high_operator": "<=",
+          "unit": "unidades Ehrlich/mL",
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_page": "400",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Urobilinógeno: 0,01 a 1 unidades Ehrlich/mL.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_crystals",
+      "category": "urinalysis",
+      "analyte": "urine_crystals",
+      "display_name": "Cristales urinarios",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_crystals_normal",
+          "analyte_id": "urine_crystals",
+          "display_name": "Cristales",
+          "result_type": "qualitative",
+          "qualitative_normal": "Ninguno",
+          "qualitative_abnormal_example": "Presentes",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "400, 401-402",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales y análisis microscópico",
+          "source_text": "Cristales: ninguno.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_casts",
+      "category": "urinalysis",
+      "analyte": "urine_casts",
+      "display_name": "Cilindros urinarios",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_casts_normal",
+          "analyte_id": "urine_casts",
+          "display_name": "Cilindros",
+          "result_type": "qualitative",
+          "qualitative_normal": "Ninguno",
+          "qualitative_abnormal_example": "Presentes",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "400-401",
+          "source_pdf_page": 400,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Cilindros: ninguno.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_rbc_casts",
+      "category": "urinalysis",
+      "analyte": "urine_rbc_casts",
+      "display_name": "Cilindros de eritrocitos",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_rbc_casts_normal",
+          "analyte_id": "urine_rbc_casts",
+          "display_name": "Cilindros de glóbulos rojos",
+          "result_type": "qualitative",
+          "qualitative_normal": "Ninguno",
+          "qualitative_abnormal_example": "Presentes",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "401",
+          "source_pdf_page": 401,
+          "source_section": "Uroanálisis · valores normales",
+          "source_text": "Cilindros de glóbulos rojos: ninguno.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_blood",
+      "category": "urinalysis",
+      "analyte": "urine_blood",
+      "display_name": "Sangre / hemoglobina urinaria",
+      "aliases": ["Sangre en tira urinaria", "Hemoglobina urinaria"],
+      "panels": ["orina"],
+      "enabled": false,
+      "references": [
+        {
+          "id": "urine_blood_pending",
+          "analyte_id": "urine_blood",
+          "display_name": "Sangre / hemoglobina urinaria",
+          "result_type": "qualitative",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "orina",
+          "source": "Pagana 2015",
+          "source_section": "Uroanálisis",
+          "source_text": "Pagana describe la búsqueda de sangre en el EGO; falta verificar el criterio normal de la tabla y su forma de reporte.",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source",
+          "editorial_status": "pending_source"
+        }
+      ]
+    },
+    {
+      "id": "urine_bacteria",
+      "category": "urinalysis",
+      "analyte": "urine_bacteria",
+      "display_name": "Bacterias urinarias",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": false,
+      "references": [
+        {
+          "id": "urine_bacteria_pending",
+          "analyte_id": "urine_bacteria",
+          "display_name": "Bacterias",
+          "result_type": "qualitative",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_section": "Uroanálisis · análisis microscópico",
+          "source_text": "La prueba incluye la observación de bacterias; falta verificar un criterio normal y el campo/unidad de reporte.",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source",
+          "editorial_status": "pending_source"
+        }
+      ]
+    },
+    {
+      "id": "urine_epithelial_cells",
+      "category": "urinalysis",
+      "analyte": "urine_epithelial_cells",
+      "display_name": "Células epiteliales urinarias",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": true,
+      "references": [
+        {
+          "id": "urine_epithelial_cells_occasional",
+          "analyte_id": "urine_epithelial_cells",
+          "display_name": "Células epiteliales",
+          "result_type": "qualitative",
+          "qualitative_normal": "Ocasionales",
+          "qualitative_abnormal_example": "En grandes cantidades",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_page": "408",
+          "source_pdf_page": 408,
+          "source_section": "Uroanálisis · análisis microscópico",
+          "source_text": "Las células epiteliales ocasionales no son inusuales; las cantidades grandes son anormales.",
+          "criterion_kind": "reference",
+          "verification_status": "verified_source",
+          "editorial_status": "personal_use"
+        }
+      ]
+    },
+    {
+      "id": "urine_yeast",
+      "category": "urinalysis",
+      "analyte": "urine_yeast",
+      "display_name": "Levaduras urinarias",
+      "aliases": [],
+      "panels": ["orina", "sedimento"],
+      "enabled": false,
+      "references": [
+        {
+          "id": "urine_yeast_pending",
+          "analyte_id": "urine_yeast",
+          "display_name": "Levaduras",
+          "result_type": "qualitative",
+          "unit": null,
+          "population": "EGO",
+          "specimen": "sedimento urinario",
+          "source": "Pagana 2015",
+          "source_section": "Uroanálisis · análisis microscópico",
+          "source_text": "Pendiente de verificar en Pagana si aparece el elemento y cuál es su criterio normal.",
+          "criterion_kind": "reference",
+          "verification_status": "pending_source",
+          "editorial_status": "pending_source"
+        }
+      ]
+    }
+    ,{
+      "id": "tumor_psa_total", "category": "tumor_markers", "analyte": "psa_total", "display_name": "PSA total",
+      "aliases": ["Antígeno prostático específico"], "panels": ["marcadores_tumorales"], "enabled": true,
+      "references": [{"id":"psa_total_male_40_49","analyte_id":"tumor_psa_total","display_name":"PSA total","normal_high":2.5,"normal_high_operator":"<=","unit":"ng/mL","population":"adulto","sex":"masculino","age_min":40,"age_max":49,"age_group":"40–49 años","specimen":"suero","method":"Inmunoensayo; límite de referencia dependiente del método","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/overview/9284","source_text":"Referencia para varones de 40–49 años: ≤2.5 ng/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "pancreatic_amylase", "category": "pancreatic", "analyte": "amylase", "display_name": "Amilasa",
+      "aliases": ["Amilasa sérica"], "panels": ["enzimas_pancreaticas"], "enabled": true,
+      "references": [{"id":"amylase_adult_serum","analyte_id":"pancreatic_amylase","display_name":"Amilasa","normal_low":28,"normal_high":100,"normal_low_operator":">=","normal_high_operator":"<=","unit":"U/L","population":"adulto","age_group":"adulto","specimen":"suero","method":"Ensayo enzimático colorimétrico (Roche)","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/800003","source_text":"Adultos ≥18 años: 28–100 U/L","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "pancreatic_lipase", "category": "pancreatic", "analyte": "lipase", "display_name": "Lipasa",
+      "aliases": ["Lipasa sérica"], "panels": ["enzimas_pancreaticas"], "enabled": true,
+      "references": [{"id":"lipase_adult_serum","analyte_id":"pancreatic_lipase","display_name":"Lipasa","normal_low":13,"normal_high":60,"normal_low_operator":">=","normal_high_operator":"<=","unit":"U/L","population":"adulto","age_group":"adulto","specimen":"suero","method":"Ensayo colorimétrico","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/8328","source_text":"Intervalo de referencia adulto: 13–60 U/L","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "hematology_vitamin_b12", "category": "hematology", "analyte": "vitamin_b12", "display_name": "Vitamina B12",
+      "aliases": ["Cobalamina"], "panels": ["hematologia"], "enabled": true,
+      "references": [{"id":"vitamin_b12_adult_serum","analyte_id":"hematology_vitamin_b12","display_name":"Vitamina B12","normal_low":180,"normal_high":914,"normal_low_operator":">=","normal_high_operator":"<=","unit":"ng/L","population":"adulto","age_group":"adulto","specimen":"suero","method":"Ensayo inmunoenzimático","source":"Mayo Clinic Laboratories · https://origin.mayocliniclabs.com/test-catalog/overview/9154","source_text":"Intervalo de referencia: 180–914 ng/L","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "hematology_retic_percent", "category": "hematology", "analyte": "reticulocytes_percent", "display_name": "Reticulocitos (%)",
+      "aliases": ["Recuento reticulocitario porcentual"], "panels": ["hematologia"], "enabled": true,
+      "references": [{"id":"reticulocytes_percent_adult","analyte_id":"hematology_retic_percent","display_name":"Reticulocitos (%)","normal_low":0.60,"normal_high":2.71,"normal_low_operator":">=","normal_high_operator":"<=","unit":"%","population":"adulto","age_group":"adulto","specimen":"sangre EDTA","method":"Citometría de flujo","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/9108","source_text":"Adultos: 0.60–2.71%","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "hematology_retic_absolute", "category": "hematology", "analyte": "reticulocytes_absolute", "display_name": "Reticulocitos absolutos",
+      "aliases": ["Recuento absoluto de reticulocitos"], "panels": ["hematologia"], "enabled": true,
+      "references": [{"id":"reticulocytes_absolute_adult","analyte_id":"hematology_retic_absolute","display_name":"Reticulocitos absolutos","normal_low":30.4,"normal_high":110.9,"normal_low_operator":">=","normal_high_operator":"<=","unit":"×10⁹/L","population":"adulto","age_group":"adulto","specimen":"sangre EDTA","method":"Citometría de flujo","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/9108","source_text":"Adultos: 30.4–110.9 ×10⁹/L","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "hematology_haptoglobin", "category": "hematology", "analyte": "haptoglobin", "display_name": "Haptoglobina",
+      "aliases": [], "panels": ["hematologia"], "enabled": true,
+      "references": [{"id":"haptoglobin_adult_serum","analyte_id":"hematology_haptoglobin","display_name":"Haptoglobina","normal_low":30,"normal_high":200,"normal_low_operator":">=","normal_high_operator":"<=","unit":"mg/dL","population":"adulto","age_group":"adulto","specimen":"suero","method":"Nefelometría Siemens","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/800043","source_text":"Intervalo de referencia adulto: 30–200 mg/dL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "cardiac_bnp", "category": "cardiac", "analyte": "bnp", "display_name": "BNP",
+      "aliases": ["Péptido natriurético tipo B"], "panels": ["marcadores_cardiacos"], "enabled": true,
+      "references": [
+        {"id":"bnp_male_u45","analyte_id":"cardiac_bnp","display_name":"BNP","normal_high":35,"normal_high_operator":"<=","unit":"pg/mL","population":"adulto","sex":"masculino","age_min":18,"age_max":45,"age_group":"18–45 años","specimen":"plasma EDTA","method":"Inmunoensayo; intervalo específico del ensayo","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/overview/83873","source_text":"Varones hasta 45 años: ≤35 pg/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"},
+        {"id":"bnp_female_u45","analyte_id":"cardiac_bnp","display_name":"BNP","normal_high":64,"normal_high_operator":"<=","unit":"pg/mL","population":"adulto","sex":"femenino","age_min":18,"age_max":45,"age_group":"18–45 años","specimen":"plasma EDTA","method":"Inmunoensayo; intervalo específico del ensayo","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/overview/83873","source_text":"Mujeres hasta 45 años: ≤64 pg/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}
+      ]
+    },
+    {
+      "id": "cardiac_nt_probnp", "category": "cardiac", "analyte": "nt_probnp", "display_name": "NT-proBNP",
+      "aliases": ["N-terminal pro-BNP"], "panels": ["marcadores_cardiacos"], "enabled": true,
+      "references": [
+        {"id":"ntprobnp_male_19_39","analyte_id":"cardiac_nt_probnp","display_name":"NT-proBNP","normal_high":79,"normal_high_operator":"<","unit":"pg/mL","population":"adulto","sex":"masculino","age_min":19,"age_max":39,"age_group":"19–39 años","specimen":"plasma EDTA","method":"Inmunoensayo; intervalo específico del ensayo","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/Overview/615901","source_text":"Varones de 19–39 años: <79 pg/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"},
+        {"id":"ntprobnp_female_19_39","analyte_id":"cardiac_nt_probnp","display_name":"NT-proBNP","normal_high":160,"normal_high_operator":"<","unit":"pg/mL","population":"adulto","sex":"femenino","age_min":19,"age_max":39,"age_group":"19–39 años","specimen":"plasma EDTA","method":"Inmunoensayo; intervalo específico del ensayo","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/Overview/615901","source_text":"Mujeres de 19–39 años: <160 pg/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}
+      ]
+    },
+    {
+      "id": "reproductive_beta_hcg", "category": "reproductive", "analyte": "beta_hcg", "display_name": "β-hCG cuantitativa",
+      "aliases": ["Gonadotropina coriónica humana", "hCG sérica"], "panels": ["embarazo"], "enabled": true,
+      "references": [{"id":"beta_hcg_nonpregnant_serum","analyte_id":"reproductive_beta_hcg","display_name":"β-hCG cuantitativa","normal_high":5,"normal_high_operator":"<","unit":"IU/L","population":"no embarazada","specimen":"suero","method":"Inmunoensayo cuantitativo que detecta hCG intacta y subunidad β","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/80678","source_text":"No embarazada: <5 IU/L; interpretar con momento de concepción y contexto clínico","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "metabolic_homocysteine", "category": "metabolic", "analyte": "homocysteine_total", "display_name": "Homocisteína total",
+      "aliases": ["Homocisteína"], "panels": ["metabolismo"], "enabled": false,
+      "references": [{"id":"homocysteine_pending_age_sex","analyte_id":"metabolic_homocysteine","display_name":"Homocisteína total","unit":"nmol/mL","population":"adulto","specimen":"suero o plasma (según ensayo)","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/80379","source_text":"La referencia es dependiente de edad, sexo y ensayo; extracción completa pendiente antes de habilitar preguntas.","criterion_kind":"reference","verification_status":"pending_source","editorial_status":"pending_source"}]
+    },
+    {
+      "id": "metabolic_mma", "category": "metabolic", "analyte": "methylmalonic_acid", "display_name": "Ácido metilmalónico",
+      "aliases": ["MMA"], "panels": ["metabolismo"], "enabled": true,
+      "references": [{"id":"mma_adult_serum","analyte_id":"metabolic_mma","display_name":"Ácido metilmalónico","normal_high":0.40,"normal_high_operator":"<=","unit":"nmol/mL","population":"adulto","age_group":"adulto","specimen":"suero","method":"LC-MS/MS","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/overview/80289","source_text":"≤0.40 nmol/mL; considerar edad, dieta y estado nutricional","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "endocrine_prolactin", "category": "endocrine", "analyte": "prolactin", "display_name": "Prolactina",
+      "aliases": [], "panels": ["hormonas"], "enabled": true,
+      "references": [
+        {"id":"prolactin_male_adult","analyte_id":"endocrine_prolactin","display_name":"Prolactina","normal_low":4.0,"normal_high":15.2,"normal_low_operator":">=","normal_high_operator":"<=","unit":"ng/mL","population":"adulto","sex":"masculino","age_group":"adulto","specimen":"suero","method":"Inmunoensayo","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/Overview/800091","source_text":"Varones adultos: 4.0–15.2 ng/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"},
+        {"id":"prolactin_female_adult","analyte_id":"endocrine_prolactin","display_name":"Prolactina","normal_low":4.8,"normal_high":23.3,"normal_low_operator":">=","normal_high_operator":"<=","unit":"ng/mL","population":"adulto","sex":"femenino","age_group":"adulto","specimen":"suero","method":"Inmunoensayo","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/Overview/800091","source_text":"Mujeres adultas: 4.8–23.3 ng/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}
+      ]
+    },
+    {
+      "id": "tumor_afp", "category": "tumor_markers", "analyte": "alpha_fetoprotein", "display_name": "Alfafetoproteína (AFP)",
+      "aliases": ["AFP"], "panels": ["marcadores_tumorales"], "enabled": true,
+      "references": [{"id":"afp_nonpregnant_adult","analyte_id":"tumor_afp","display_name":"Alfafetoproteína (AFP)","normal_high":8.4,"normal_high_operator":"<","unit":"ng/mL","population":"adulto no embarazada","age_group":"adulto","specimen":"suero","method":"Inmunoensayo; valores dependientes del método","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/overview/8162","source_text":"<8.4 ng/mL en personas no embarazadas; embarazo y recién nacido requieren referencias propias","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "tumor_ca_19_9", "category": "tumor_markers", "analyte": "ca_19_9", "display_name": "CA 19-9",
+      "aliases": ["Antígeno carbohidrato 19-9"], "panels": ["marcadores_tumorales"], "enabled": true,
+      "references": [{"id":"ca199_adult_serum","analyte_id":"tumor_ca_19_9","display_name":"CA 19-9","normal_high":35,"normal_high_operator":"<","unit":"U/mL","population":"adulto","age_group":"adulto","specimen":"suero","method":"Inmunoensayo; depende del método","source":"Mayo Clinic Laboratories · https://prd1.mayocliniclabs.com/test-catalog/overview/9288","source_text":"<35 U/mL","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "cardiac_troponin_i_hs", "category": "cardiac", "analyte": "high_sensitivity_troponin_i", "display_name": "Troponina I de alta sensibilidad",
+      "aliases": ["hs-cTnI"], "panels": ["marcadores_cardiacos"], "enabled": true,
+      "references": [
+        {"id":"hs_tn_i_male","analyte_id":"cardiac_troponin_i_hs","display_name":"Troponina I de alta sensibilidad","normal_high":20,"normal_high_operator":"<=","unit":"ng/L","population":"adulto","sex":"masculino","age_group":"adulto","specimen":"plasma heparinizado","method":"Ensayo hs-cTnI específico; percentil 99 del método","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/614422","source_text":"Límite de referencia del ensayo: varones ≤20 ng/L; no equivale por sí solo a diagnóstico de infarto","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"},
+        {"id":"hs_tn_i_female","analyte_id":"cardiac_troponin_i_hs","display_name":"Troponina I de alta sensibilidad","normal_high":15,"normal_high_operator":"<=","unit":"ng/L","population":"adulto","sex":"femenino","age_group":"adulto","specimen":"plasma heparinizado","method":"Ensayo hs-cTnI específico; percentil 99 del método","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/614422","source_text":"Límite de referencia del ensayo: mujeres ≤15 ng/L; no equivale por sí solo a diagnóstico de infarto","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}
+      ]
+    },
+    {
+      "id": "metabolic_lactate", "category": "metabolic", "analyte": "lactate", "display_name": "Lactato",
+      "aliases": ["Ácido láctico"], "panels": ["metabolismo"], "enabled": true,
+      "references": [{"id":"lactate_adult_plasma","analyte_id":"metabolic_lactate","display_name":"Lactato","normal_high":2.0,"normal_high_operator":"<","unit":"mmol/L","population":"adulto","age_group":"adulto","specimen":"plasma","method":"Enzimático","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/overview/601685","source_text":"Mayo informa intervalo adulto 0.5–2.0 mmol/L y señala >2.0 mmol/L como límite clínico de acción. Para esta app se usa el corte educativo solicitado: normal <2.0 mmol/L; el laboratorio local y su método prevalecen.","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "inflammation_crp", "category": "inflammation", "analyte": "c_reactive_protein", "display_name": "Proteína C reactiva",
+      "aliases": ["PCR", "CRP"], "panels": ["inflamacion"], "enabled": true,
+      "references": [{"id":"crp_standard_serum","analyte_id":"inflammation_crp","display_name":"Proteína C reactiva","normal_high":5,"normal_high_operator":"<","unit":"mg/L","population":"todas las edades","specimen":"suero","method":"Inmunoensayo; PCR convencional, no hs-CRP","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/Overview/9731","source_text":"<5.0 mg/L; referencia para todas las edades","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "metabolic_bhb", "category": "metabolic", "analyte": "beta_hydroxybutyrate", "display_name": "β-hidroxibutirato sanguíneo",
+      "aliases": ["β-hidroxibutirato", "BHB"], "panels": ["metabolismo"], "enabled": true,
+      "references": [{"id":"bhb_adult_serum","analyte_id":"metabolic_bhb","display_name":"β-hidroxibutirato sanguíneo","normal_high":0.4,"normal_high_operator":"<","unit":"mmol/L","population":"adulto","age_group":"adulto","specimen":"suero","method":"Enzimático","source":"Mayo Clinic Laboratories · https://www.mayocliniclabs.com/test-catalog/overview/9251","source_text":"<0.4 mmol/L; resultado cuantitativo, distinto de cetonas urinarias por tira","criterion_kind":"reference","verification_status":"verified_source","editorial_status":"personal_use"}]
+    },
+    {
+      "id": "metabolic_serum_ketones", "category": "metabolic", "analyte": "serum_ketones_qualitative", "display_name": "Cetonas séricas cualitativas",
+      "aliases": ["Cetonas en sangre, prueba cualitativa"], "panels": ["metabolismo"], "enabled": false,
+      "references": [{"id":"serum_ketones_qualitative_pending","analyte_id":"metabolic_serum_ketones","display_name":"Cetonas séricas cualitativas","result_type":"qualitative","qualitative_normal":"Negativo","qualitative_abnormal_example":"Positivo","specimen":"suero","method":"Método y escala de informe pendientes de identificar","source":"Fuente específica del ensayo pendiente","source_text":"No se asume equivalencia con β-hidroxibutirato cuantitativo ni con tira urinaria.","criterion_kind":"reference","verification_status":"pending_source","editorial_status":"pending_source"}]
+    }
+  ],
+  "critical_records": [
+    {
+      "id": "critical_bicarbonate",
+      "analyte_id": "critical_bicarbonate",
+      "display_name": "Bicarbonato / CO₂ total",
+      "critical_low": 10,
+      "critical_high": 40,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "mmol/L",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Bicarbonato (CO₂ total): <10 o >40 mmol/L",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_total_bilirubin",
+      "analyte_id": "critical_total_bilirubin",
+      "display_name": "Bilirrubina total",
+      "critical_high": 15,
+      "critical_high_operator": ">",
+      "unit": "mg/dL",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Bilirrubina total: >15 mg/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_calcium",
+      "analyte_id": "critical_calcium",
+      "display_name": "Calcio",
+      "critical_low": 6,
+      "critical_high": 13,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "mg/dL",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Calcio: <6 o >13 mg/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_direct_coombs",
+      "analyte_id": "critical_direct_coombs",
+      "display_name": "Coombs directa",
+      "qualitative_critical": "Positivo",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Coombs directa: positivo",
+      "criterion_kind": "critical",
+      "result_type": "qualitative",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_blood_culture",
+      "analyte_id": "critical_blood_culture",
+      "display_name": "Cultivo de sangre",
+      "qualitative_critical": "Positivo",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Cultivo de sangre: positivo",
+      "criterion_kind": "critical",
+      "result_type": "qualitative",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_digoxin",
+      "analyte_id": "critical_digoxin",
+      "display_name": "Digoxina",
+      "critical_high": 2.4,
+      "critical_high_operator": ">",
+      "unit": "ng/mL",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Digoxina: >2,4 ng/mL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_glucose",
+      "analyte_id": "critical_glucose",
+      "display_name": "Glucosa de laboratorio",
+      "critical_low": 40,
+      "critical_high": 450,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "mg/dL",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Glucosa: <40 o >450 mg/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_poc_glucose",
+      "analyte_id": "critical_poc_glucose",
+      "display_name": "Glucosa point-of-care / tira reactiva",
+      "critical_low": 60,
+      "critical_high": 450,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "mg/dL",
+      "population": "adulto",
+      "specimen": "sangre capilar",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Glucosa punto de atención/tira reactiva: ≤60 o ≥450 mg/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_hematocrit",
+      "analyte_id": "critical_hematocrit",
+      "display_name": "Hematócrito",
+      "critical_low": 21,
+      "critical_high": 65,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "%",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Hematócrito: ≤21 o ≥65%",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_hemoglobin",
+      "analyte_id": "critical_hemoglobin",
+      "display_name": "Hemoglobina",
+      "critical_low": 7,
+      "critical_high": 21,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "g/dL",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Hemoglobina: ≤7 o ≥21 g/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_magnesium",
+      "analyte_id": "critical_magnesium",
+      "display_name": "Magnesio",
+      "critical_low": 1,
+      "critical_high": 9,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "mg/dL",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Magnesio: ≤1 o ≥9 mg/dL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_pco2",
+      "analyte_id": "critical_pco2",
+      "display_name": "PCO₂",
+      "critical_low": 20,
+      "critical_high": 60,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "mmHg",
+      "population": "adulto",
+      "specimen": "sangre arterial",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "PCO₂: ≤20 o ≥60 mmHg",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_ph",
+      "analyte_id": "critical_ph",
+      "display_name": "pH",
+      "critical_low": 7.25,
+      "critical_high": 7.6,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": null,
+      "population": "adulto",
+      "specimen": "sangre arterial",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "pH: ≤7,25 o ≥7,6",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_po2",
+      "analyte_id": "critical_po2",
+      "display_name": "PO₂",
+      "critical_low": 40,
+      "critical_low_operator": "<=",
+      "unit": "mmHg",
+      "population": "adulto",
+      "specimen": "sangre arterial",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "PO₂: ≤40 mmHg",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_potassium",
+      "analyte_id": "critical_potassium",
+      "display_name": "Potasio",
+      "critical_low": 3,
+      "critical_high": 6.1,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "mmol/L",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Potasio: <3 o >6,1 mmol/L",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_leukocytes",
+      "analyte_id": "critical_leukocytes",
+      "display_name": "Leucocitos",
+      "critical_low": 2000,
+      "critical_high": 40000,
+      "critical_low_operator": "<=",
+      "critical_high_operator": ">=",
+      "unit": "/µL",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Recuento leucocitario: ≤2.000 o ≥40.000/µL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_platelets",
+      "analyte_id": "critical_platelets",
+      "display_name": "Plaquetas",
+      "critical_low": 20000,
+      "critical_high": 1000000,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "/µL",
+      "population": "adulto",
+      "specimen": "sangre",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Plaquetas: <20.000 o >1.000.000/µL",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_sodium",
+      "analyte_id": "critical_sodium",
+      "display_name": "Sodio",
+      "critical_low": 120,
+      "critical_high": 160,
+      "critical_low_operator": "<",
+      "critical_high_operator": ">",
+      "unit": "mmol/L",
+      "population": "adulto",
+      "specimen": "suero",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "Sodio: <120 o >160 mmol/L",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_pt_inr",
+      "analyte_id": "critical_pt_inr",
+      "display_name": "TP / INR",
+      "critical_high": 5,
+      "critical_high_operator": ">=",
+      "unit": "INR",
+      "population": "adulto",
+      "specimen": "plasma citratado",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "TP / INR: INR ≥5",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_ptt",
+      "analyte_id": "critical_ptt",
+      "display_name": "TTP",
+      "critical_high": 85,
+      "critical_high_operator": ">=",
+      "unit": "s",
+      "population": "adulto",
+      "specimen": "plasma citratado",
+      "source": "Pagana 2015",
+      "source_page": "44-45",
+      "source_pdf_page": 45,
+      "source_section": "Recuadro 1-3",
+      "source_text": "TTP: ≥85 s",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    },
+    {
+      "id": "critical_lactate",
+      "analyte_id": "critical_lactate",
+      "display_name": "Lactato",
+      "critical_high": 4,
+      "critical_high_operator": ">",
+      "unit": "mmol/L",
+      "population": "adulto",
+      "specimen": "plasma",
+      "source": "Criterio educativo solicitado por la usuaria; contraste: Mayo Clinic Laboratories (https://www.mayocliniclabs.com/test-catalog/overview/601685) y Huntsville Hospital Health System Laboratory (https://hhlab.testcatalog.org/show/LACT-1)",
+      "source_text": "Esta app adopta >4 mmol/L como criterio crítico según lo indicado por la usuaria. No es un umbral universal: Mayo describe >2 mmol/L como límite clínico de acción y un catálogo de Huntsville informa un intervalo crítico ≥4 mmol/L; seguir el protocolo del laboratorio local.",
+      "criterion_kind": "critical",
+      "verification_status": "verified_source",
+      "editorial_status": "personal_use"
+    }
+  ]
+}

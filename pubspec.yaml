@@ -1,0 +1,57 @@
+name: medicina_elemental
+description: Práctica médica breve, adaptativa y sin conexión.
+publish_to: none
+version: 0.1.36+2050
+environment:
+  sdk: '>=3.8.0 <4.0.0'
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  flutter_riverpod: ^3.0.0
+  drift: ^2.35.0
+  drift_flutter: ^0.3.1
+  path_provider: ^2.1.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.0
+  build_runner: ^2.16.1
+dependency_overrides:
+  path_provider_android:
+    path: third_party/path_provider_android
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/content/laboratory.json
+    - assets/content/laboratory_pagana.json
+    - assets/content/pharmacology.json
+    - assets/content/clinical_index.json
+    - assets/content/clinical_chunks/
+    - assets/content/clinical_images/
+    - assets/branding/elementary_flow_icon.png
+    - assets/branding/elementary_flow_mark.png
+    - assets/home/explore-book-v1-512.png
+    - assets/home/practice-cards-v1-512.png
+    - assets/story/world1-outskirts-map.png
+    - assets/story/story-hero-pose-v1.png
+    - assets/story/story-hero-mask-cycle-v3.png
+    - assets/story/story-hero-fire-cycle-v5.png
+    - assets/story/story-hero-actions-v1.png
+    - assets/story/story-zombies-craftpix-green-v1.png
+    - assets/story/world1-combat-arena-v2.png
+    - assets/story/world1-combat-foreground-v1.png
+    - assets/fonts/roboto_license.txt
+  fonts:
+    - family: Elemental
+      fonts:
+        - asset: assets/fonts/roboto-regular.ttf
+          weight: 400
+        - asset: assets/fonts/roboto-medium.ttf
+          weight: 500
+        - asset: assets/fonts/roboto-bold.ttf
+          weight: 700
+        - asset: assets/fonts/roboto-black.ttf
+          weight: 900

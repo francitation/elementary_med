@@ -1,0 +1,1492 @@
+# Preguntas fuera de práctica · revisión de bancos
+
+Actualizado: 2026-11-26
+
+Este documento distingue fichas pendientes en la app y registros que no se incorporaron de recopilaciones. La procedencia se transcribe tal como figura en las fuentes; la página solo se indica cuando está registrada.
+
+## Fichas existentes que requieren revisión
+
+- **CL-068** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Una paciente de 30 años presenta un cuadro de tos con expectoración, asociada a fiebre y disnea, de 3 días de evolución y cuyos síntomas han ido empeorando. Al examen físico se apr…”
+  - Banco de origen: Libro de banco de preguntas MEDICINA INTERNA(3).docx · INFECTOLOGÍA · Prueba 4 · pregunta 7 / Libro de banco de preguntas MEDICINA INTERNA(3).docx, INFECTOLOGÍA, prueba 4, pregunta 7 / Banco de Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 7
+  - Otras pautas: Pruebas de Infectología, Prueba 6, pregunta 7, página 2: Ceftriaxona
+- **CL-215** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “¿Cuál de las siguientes alteraciones es más específica para una sinusitis aguda?”
+  - Banco de origen: Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 12 / Banco de Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 12
+  - Otras pautas: Pruebas de Infectología, Prueba 3, pregunta 12, página 3: Visualización de salida de pus desde el meato medio
+- **CL-472** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Cuando un paciente en quien se sospecha infección por VIH, presenta un test de ELISA positivo, éste debe confirmarse con un Western Blot. Esto se debe a que:”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 9
+  - Otras pautas: Pruebas de Infectología, Prueba 4, pregunta 9, página 3: El ELISA presenta falsos positivos, especialmente por reacción cruzada a otros virus, como el HTLV-1 y el Western Blot los descarta / Pruebas de Infectología, Prueba 5, pregunta 9, página 3: El ELISA presenta falsos positivos, especialmente por reacción cruzada a otros virus, como el HTLV-1 y el Western Blot los descarta / Pruebas de Infectología, Prueba 12, pregunta 32, página 6: El ELISA presenta falsos positivos, especialmente por reacción cruzada a otros virus, como el HTLV-1 y el Western Blot los descarta
+- **CL-473** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Un paciente de 34 años presenta algorra en la cavidad bucal y refiere haber bajado 4 Kg de peso en los últimos 3 meses. El examen físico no aporta mayor información. La conducta má…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 5, pregunta 1
+  - Otras pautas: Pruebas de Infectología, Prueba 7, pregunta 1, página 2: Solicitar ELISA para VIH
+- **CL-559** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “¿Cuál de las siguientes opciones es un tratamiento válido para una pielonefritis aguda?”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 15 / Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 15.
+  - Otras pautas: Pruebas de Infectología, Prueba 3, pregunta 15, página 3: Cefazolina
+- **CL-560** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “¿Cuál de las siguientes asociaciones entre microorganismo y patología es FALSA?”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 4
+  - Otras pautas: Pruebas de Infectología, Prueba 4, pregunta 4, página 2: Staphilococcus aureus – Celulitis orbitaria / Pruebas de Infectología, Prueba 5, pregunta 4, página 2: Staphilococcus aureus – Síndrome de piel escaldada
+- **CL-564** · Las fuentes presentan respuestas distintas; requiere cotejo.
+  - Inicio: “Respecto a la artritis séptica es FALSO que:”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 16
+  - Otras pautas: Pruebas de Infectología, Prueba 4, pregunta 16, página 3: El drenaje quirúrgico se reserva para aquellos casos que no responden al tratamiento antibiótico endovenoso / Pruebas de Infectología, Prueba 5, pregunta 16, página 3: Generalmente se manifiesta como una monoartritis aguda / Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 16.: El drenaje quirúrgico se reserva para aquellos casos que no responden al tratamiento antibiótico endovenoso
+- **CL-565** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “El tratamiento más adecuado para una infección del tracto urinario febril, cuyo urocultivo está pendiente es:”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 14 / Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 14.
+  - Otras pautas: Pruebas de Infectología, Prueba 6, pregunta 14, página 3: Cefradina
+- **CL-567** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “El tratamiento antibiótico de elección para un paciente que presenta una celulitis periorbitaria, sin compromiso de la agudeza visual, oculomotilidad ni de los reflejos oculares, e…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 20
+  - Otras pautas: Pruebas de Infectología, Prueba 6, pregunta 20, página 4: Ceftriaxona
+- **CL-568** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Una paciente está hospitalizada hace 10 horas por una neumonía del lóbulo inferior izquierdo, adquirida en la comunidad, ATS III, con fiebre hasta 41,5°C y escasos requerimientos d…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 5, pregunta 6
+  - Otras pautas: Pruebas de Infectología, Prueba 7, pregunta 6, página 2: Mantener la ceftriaxona, ya que muy probablemente se trata de contaminación de la muestra
+- **CL-675** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Ante la sospecha clínica de sífilis secundaria se debe:”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 4, pregunta 19
+  - Otras pautas: Pruebas de Infectología, Prueba 6, pregunta 19, página 4: Solicitar VDRL o RPR
+- **CL-801** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Un paciente presenta elevación persistente de las transaminasas. Se solicitan serologías virales que demuestran: IgM VHA (-), IgG VHA (+), Ags VHB (-), Acs VHB (+), IgM anticore VH…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 17
+  - Otras pautas: Pruebas de Infectología, Prueba 3, pregunta 17, página 4: Hepatitis C / Pruebas de Infectología, Prueba 12, pregunta 56, página 9: Hepatitis C
+- **CL-893** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Un paciente de 6 años inicia diarrea, asociada a fiebre, dolor abdominal tipo cólico y decaimiento. Al segundo día la diarrea se vuelve mucosanguinolenta. Al examen físico está dec…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 19 / Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 19
+  - Otras pautas: Pruebas de Infectología, Prueba 5, pregunta 19, página 4: Hospitalizar e iniciar ciprofloxacino endovenoso
+- **CL-894** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Una paciente de 34 años consulta por diarrea de 2 días de evolución, asociada a fiebre y dolor abdominal tipo cólico. Las deposiciones presentan pus y sangre. Al examen físico se o…”
+  - Banco de origen: Banco de Medicina Interna, INFECTOLOGÍA, prueba 6, pregunta 15
+  - Otras pautas: Pruebas de Infectología, Prueba 2, pregunta 15, página 3: Iniciar hidratación oral y ciprofloxacino
+- **CL-1340** · Las fuentes presentan respuestas distintas; requiere cotejo.
+  - Inicio: “Una niña de 4 años presenta desde hace 5 días erosiones amarillas, costrosas debajo de las narinas y en las mejillas, el mentón y las extremidades superiores Por lo demás la niña e…”
+  - Banco de origen: Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 888, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 919, pregunta 10
+  - Otras pautas: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 10.: Cefadroxilo oral
+- **CL-1341** · Las fuentes presentan respuestas distintas; requiere cotejo.
+  - Inicio: “El agente etiológico más frecuente de las infecciones congénitas (TORCH) es:”
+  - Banco de origen: Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 889, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 920, pregunta 19
+  - Otras pautas: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 19.: Citomegalovirus
+- **CL-2019** · Las fuentes presentan respuestas distintas; requiere cotejo antes de practicar.
+  - Inicio: “Un hombre de 42 años, trabajador de una empresa forestal, sufre herida de gran tamaño en el muslo derecho, al enterrarse una estaca de pino. Al examen físico tiene una herida de 8 …”
+  - Banco de origen: Libro de banco de preguntas CIRUGÍA, ESPECIALIDADES, SALUD PÚBLICA y PSIQUIATRÍA, Cirugía y Anestesia, prueba 7, pregunta 7
+  - Otras pautas: Resto_Cirugia_Guevara.docx, pregunta 55: No administrar vacuna ni inmunoglobulina antitetánica
+- **CL-2133** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Un paciente de 50 años, con antecedente de EPOC tabáquico, bien controlado, con uso de broncodilatadores y hábito tabáquico suspendido hace 5 años, presenta un cuadro de tos con ex…”
+  - Banco de origen: Medicina Interna, INFECTOLOGÍA, prueba 2, pregunta 7
+  - Otras pautas: Pruebas de Infectología, Prueba 3, pregunta 7, página 2: Enviar a domicilio con amoxicilina más ácido clavulánico oral / Pruebas de Infectología, Prueba 12, pregunta 10, página 3: Enviar a domicilio con amoxicilina más ácido clavulánico oral
+- **CL-2137** · Pautas de fuentes coincidentes indican respuestas diferentes; requiere revisión.
+  - Inicio: “Un niño de 8 meses presenta fiebre hasta 38,9°C, sin otros síntomas. Al examen físico se observa en buenas condiciones generales, sin hallazgos patológicos. La conducta más adecuad…”
+  - Banco de origen: Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 11
+  - Otras pautas: Pruebas de Infectología, Prueba 16, pregunta 12, página 3: Iniciar antipiréticos y controlar en 48 horas o en caso de empeoramiento, sin necesidad de mayor estudio
+- **CL-3067** · Faltan los valores de lípidos; existe una copia corregida como CL-380.
+  - Inicio: “Un paciente obeso de 45 años, asintomático, presenta los siguientes niveles de lípidos:”
+  - Banco de origen: Banco de Medicina Interna, ENDOCRINOLOGÍA, DIABETES Y NUTRICIÓN, prueba 3, pregunta 20 / Libro de banco de preguntas Medicina Interna, ENDOCRINOLOGÍA, DIABETES Y NUTRICIÓN, prueba 3, pregunta 20.
+- **CL-4481** · El enunciado comienza incompleto o contiene un fragmento de extracción que requiere cotejo con el original.
+  - Inicio: “insuficiencia renal ¿Cuál de los siguientes es una buena alternativa para el tratamiento ambulatorio de una pielonefritis aguda? 1 00”
+  - Banco de origen: Guevara 100% Real, Cuestionario Nefrología 5.4, página PDF 466.
+- **CL-4526** · El enunciado comienza incompleto o contiene un fragmento de extracción que requiere cotejo con el original.
+  - Inicio: “de las extremidades inferiores, con signo de la fóvea positiva y sus signos vitales son FC: 71xʼ, PA: 180/110 mmHg, t°: 36,5°C. Se solicitan exámenes que muestran creatininemia de …”
+  - Banco de origen: Guevara 100% Real, Cuestionario Nefrología 5.2, página PDF 484.
+- **CL-5503** · El enunciado comienza incompleto o contiene un fragmento de extracción que requiere cotejo con el original.
+  - Inicio: “paladar blando. Además, se palpan múltiples adenopatías cervicales. El agente etiológico más probable es:”
+  - Banco de origen: Guevara 100% Real, Prueba Final 1, página PDF 28.
+- **CL-5794** · El enunciado comienza incompleto o contiene un fragmento de extracción que requiere cotejo con el original.
+  - Inicio: “exaltados y fasciculaciones y el electrocardiograma demuestra alargamiento del intervalo QT. El diagnóstico más probable es:”
+  - Banco de origen: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 383.
+- **CL-5806** · El enunciado comienza incompleto o contiene un fragmento de extracción que requiere cotejo con el original.
+  - Inicio: “que ha tratado con aumento de fibra en la dieta, sin lograr mejoría. Acude al servicio de urgencia por un cuadro de inicio súbito de disnea y dolor torácico de tipo puntada en el l…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Respiratorio 4.1, página PDF 453.
+
+## Copias duplicadas retiradas de práctica
+
+Estas fichas se mantienen inactivas para conservar sus identificadores; la referencia indica la ficha que las reemplaza. No necesariamente requieren corrección.
+
+- **CL-2864** · Duplicada de CL-2852; se conserva su identificador y procedencia.
+  - Inicio: “¿Cuál de los siguientes hallazgos es muy frecuente en la enfermedad de Parkinson idiopática?:”
+  - Banco de origen: Libro de banco de preguntas Medicina Interna, NEUROLOGÍA, prueba 4, pregunta 3. / Libro de banco de preguntas Medicina Interna, NEUROLOGÍA, prueba 4, pregunta 3. / Guevara 100% Real, Cuestionario Neurología 9.1, página PDF 589, pregunta 12.
+- **CL-2865** · Duplicada de CL-2852; se conserva su identificador y procedencia.
+  - Inicio: “¿Cuál de los siguientes hallazgos es muy frecuente en la enfermedad de Parkinson idiopática?:”
+  - Banco de origen: Guevara 100% Real, Cuestionario Neurología 9.1, página PDF 589. / Libro de banco de preguntas Medicina Interna, NEUROLOGÍA, prueba 4, pregunta 3. / Guevara 100% Real, Cuestionario Neurología 9.1, página PDF 589, pregunta 12.
+- **CL-4639** · Duplicada de CL-4614 tras limpiar la extracción.
+  - Inicio: “Un paciente de 70 años consulta por astenia. Al examen físico se encuentra pálido, sin otras alteraciones, por lo que se solicita un hemograma que muestra Hematocrito: 27%, hemoglo…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1021, pregunta 5.
+- **CL-4641** · Duplicada de CL-4613 tras limpiar la extracción.
+  - Inicio: “Un paciente presenta anemia, con hematocrito: 25%, VCM: 110 fl, plaquetas: 250.000 por mm3, blancos: 6.000 por mm3, reticulocitos: 10%. Además, se constata elevación de la bilirrub…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1041, pregunta 42.
+- **CL-4797** · Duplicada de CL-913 tras limpiar la extracción.
+  - Inicio: “Un paciente de 56 años consulta por cefalea de intensidad fluctuante, de predominio occipital. Además, presenta náuseas y dolor abdominal tipo cólico, con artralgias. En el último …”
+  - Banco de origen: Guevara 100% Real, Prueba Final 2, página PDF 187. / Guevara 100% Real, Cuestionario 1.2, página PDF 678.
+- **CL-4801** · Duplicada de CL-4459 tras limpiar la extracción.
+  - Inicio: “Una paciente de 31 años presenta desde hace varios meses astenia y malestar general. Además, ha presentado dolor articular en las manos y los codos. Su examen físico no aporta mayo…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Reumatología 3.1, página PDF 404.
+- **CL-4818** · Duplicada de CL-4525 tras limpiar la extracción.
+  - Inicio: “Una paciente de 30 años presenta un cuadro de malestar y hematuria, seguida de oliguria. En su sedimento de orina presenta hematuria dismórfica y su laboratorio sanguíneo da cuenta…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Nefrología 5.1, página PDF 478.
+- **CL-4820** · Duplicada de CL-4792 tras limpiar la extracción.
+  - Inicio: “Una paciente de 40 años consulta por disfagia, asociada a signo de Raynaud intenso y recurrente. El diagnóstico más probable es:”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1024, pregunta 10.
+- **CL-4821** · Duplicada de CL-4802 tras limpiar la extracción.
+  - Inicio: “Una mujer de 18 años consulta por dolor en la extremidad superior derecha, que aparece luego de algunos minutos de realizar actividades con esa extremidad y que cede con el reposo.…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1037, pregunta 34.
+- **CL-4824** · Duplicada de CL-4811 tras limpiar la extracción.
+  - Inicio: “Un paciente de 54 años está hospitalizado por un cuadro de podagra izquierda, que fue manejado exitosamente con AINEs endovenosos. Pocos meses antes había presentado el mismo cuadr…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1049, pregunta 57.
+- **CL-4825** · Duplicada de CL-3978 tras limpiar la extracción.
+  - Inicio: “Un paciente de 67 años, es traído por sus familiares, luego de que intentara suicidarse tomando cloro. Refieren que ha andado triste y sin ánimo desde hace un año y que se siente i…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1070, pregunta 29.
+- **CL-4826** · Duplicada de CL-4313 tras limpiar la extracción.
+  - Inicio: “Un paciente de 20 años, con antecedente de espondilitis anquilosante, presenta un cuadro de disminución de la agudeza visual derecha, asociada a dolor ocular ipsilateral. Al examen…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1084, pregunta 54.
+- **CL-4892** · Duplicada de CL-2914 tras limpiar la extracción.
+  - Inicio: “Un paciente de 58 años, diabético tipo 2, en tratamiento con metformina, presenta presiones arteriales cercanas a 146/96 en tomas repetidas. Se inicia tratamiento con dieta hiposód…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 379.
+- **CL-4906** · Duplicada de CL-2916 tras limpiar la extracción.
+  - Inicio: “Un paciente de 60 años, hipertenso, en tratamiento con dieta hiposódica, sin otras patologías, acude a control, objetivándose que la mayoría de sus presiones arteriales son cercana…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Cardiología 2.4, página PDF 397.
+- **CL-4980** · Duplicada de CL-336 tras limpiar la extracción.
+  - Inicio: “¿Cuál de los siguientes casos clínicos es más sugerente de una enfermedad de Basedow-Graves?”
+  - Banco de origen: Guevara 100% Real, Cuestionario Endocrinología 7.4, página PDF 518.
+- **CL-4988** · Duplicada de CL-339 tras limpiar la extracción.
+  - Inicio: “Una paciente de 34 años es diagnosticada de hipotiroidismo mediante niveles plasmáticos de TSH y T4. Se inicia tratamiento con levotiroxina 100 ug/día. ¿Cómo y cuándo debe controla…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Endocrinología 7.5, página PDF 523.
+- **CL-5004** · Duplicada de CL-407 tras limpiar la extracción.
+  - Inicio: “Un paciente de 70 años consulta por un cuadro de astenia y malestar general. Se solicitan exámenes que muestran calcemia: 14,8 mg/dl, albúmina plasmática: 3,6 g/dl, PTH: disminuida…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Endocrinología 7.1, página PDF 533.
+- **CL-5011** · Duplicada de CL-347 tras limpiar la extracción.
+  - Inicio: “Una paciente de 34 años hipotiroidea, en tratamiento con 100 ug al día de levotiroxina, se embaraza. Usted la controla al tercer mes de embarazo y trae una TSH de 3,5 UI/L. La cond…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Endocrinología 7.2, página PDF 537.
+- **CL-5066** · Duplicada de CL-3583 tras limpiar la extracción.
+  - Inicio: “Un paciente de 68 años presenta un cuadro de dificultad para tragar, que afecta principalmente a la ingesta de líquidos. El diagnóstico de sospecha es:”
+  - Banco de origen: Guevara 100% Real, Cuestionario Gastroenterología 6.2, página PDF 490.
+- **CL-5072** · Duplicada de CL-928 tras limpiar la extracción.
+  - Inicio: “Un paciente de 68 años presenta un cuadro de dolor abdominal tipo urente, de algunos meses de evolución, asociado a sensación de plenitud precoz y vómitos frecuentes después de com…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Gastroenterología 6.3, página PDF 496.
+- **CL-5077** · Duplicada de CL-832 tras limpiar la extracción.
+  - Inicio: “Una paciente de 50 años consulta por astenia marcada, que ha ido en aumento. No presenta otros síntomas y su examen físico no tiene alteraciones. Se solicitan exámenes generales, e…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Gastroenterología 6.4, página PDF 503.
+- **CL-5082** · Duplicada de CL-836 tras limpiar la extracción.
+  - Inicio: “Un paciente cirrótico, con ascitis, presenta un cuadro de dolor abdominal y fiebre, por lo que se realiza una paracentesis diagnóstica, que da salida a un líquido citrino, con 1.30…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Gastroenterología 6.1, página PDF 510.
+- **CL-5149** · Duplicada de CL-2162 tras limpiar la extracción.
+  - Inicio: “Un niño de 8 años presenta fiebre y malestar general de dos semanas de evolución. Al examen se aprecia pálido, con algunas equimosis y petequias en las extremidades. Además, se pal…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Hematología 8.3, página PDF 544.
+- **CL-5167** · Duplicada de CL-765 tras limpiar la extracción.
+  - Inicio: “Un paciente de 63 años, diagnosticado de un púrpura trombocitopénico inmune crónico, en tratamiento con prednisona 40 mg al día, presenta hemorragia digestiva alta, asociada a epis…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Hematología 8.2, página PDF 563.
+- **CL-5186** · Duplicada de CL-4461 tras limpiar la extracción.
+  - Inicio: “¿Cuál de los siguientes es un tratamiento adecuado para una pielonefritis aguda, en un paciente ambulatorio?”
+  - Banco de origen: Guevara 100% Real, Cuestionario Infectología 11.3, página PDF 593.
+- **CL-5194** · Duplicada de CL-500 tras limpiar la extracción.
+  - Inicio: “Un paciente de 40 años, asintomático, diagnosticado de VIH hace 2 años, sin tratamiento, acude a control de rutina por su enfermedad, en el que se constata recuento de linfocitos C…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Infectología 11.4, página PDF 599.
+- **CL-5214** · Duplicada de CL-096 tras limpiar la extracción.
+  - Inicio: “Un paciente de 80 años presenta un cuadro de dificultad respiratoria, asociada a fiebre y tos con expectoración mucopurulenta. Al examen físico se ve desorientado, con taquipnea de…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Infectología 11.6, página PDF 612.
+- **CL-5480** · Duplicada de CL-1555 tras limpiar la extracción.
+  - Inicio: “Un niño de 6 años consulta por aumento de volumen escrotal de algunos días de evolución. Al examinarlo bien usted nota que presenta edema escrotal, facial y de extremidades, sin ot…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Nefrología 5.6, página PDF 472.
+- **CL-5485** · Duplicada de CL-2839 tras limpiar la extracción.
+  - Inicio: “Un paciente presenta de manera súbita una hemianopsia homónima derecha. La conducta más adecuada es:”
+  - Banco de origen: Guevara 100% Real, Cuestionario Neurología 9.2, página PDF 569.
+- **CL-5486** · Duplicada de CL-2729 tras limpiar la extracción.
+  - Inicio: “Una paciente de 28 años consulta por debilidad, que aparece en especial al realizar movimientos reiterados. Su examen físico revela ptosis derecha. El diagnóstico más probable es:”
+  - Banco de origen: Guevara 100% Real, Cuestionario Neurología 9.4, página PDF 581.
+- **CL-5551** · Duplicada de CL-457 tras limpiar la extracción.
+  - Inicio: “Un paciente de 35 años, con antecedente de hipotiroidismo es diagnosticado de diabetes mellitus, mediante dos glicemias de ayuno, de 205 y 224 mg/dl, respectivamente. Inicia tratam…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1020, pregunta 3.
+- **CL-5552** · Duplicada de CL-409 tras limpiar la extracción.
+  - Inicio: “Una paciente de 65 años consulta por astenia y dolores óseos, por lo que se solicitan exámenes generales, entre los que destaca calcemia de 12 mg/dl, albúmina plasmática de 4 g/dl …”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1022, pregunta 6.
+- **CL-5553** · Duplicada de CL-5514 tras limpiar la extracción.
+  - Inicio: “Un paciente de 84 años consulta por un cuadro de tos con expectoración pútrida, de 5 días de evolución, asociado a malestar general. Se solicita una radiografía de tórax, que ve un…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1023, pregunta 9.
+- **CL-5554** · Duplicada de CL-4888 tras limpiar la extracción.
+  - Inicio: “Paciente de 78 años inicia dolor retroesternal seguido de pérdida de conciencia. Al examen paciente no responde, no respira y tiene pulso ausente. Se realizan maniobras de resucita…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1025, pregunta 12.
+- **CL-5560** · Duplicada de CL-4475 tras limpiar la extracción.
+  - Inicio: “Una paciente de 43 años consulta por un cuadro de disuria dolorosa y fiebre, asociado a orinas turbias, de mal olor. Su examen físico presenta FC: 75x’, PA: 120/80 mmHg, Tº: 38,8ºC…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1031, pregunta 22.
+- **CL-5561** · Duplicada de CL-5187 tras limpiar la extracción.
+  - Inicio: “Un paciente consulta por fiebre y aparición de una zona roja en la pierna izquierda, caracterizada por una placa sensible, de 10 cm de diámetro mayor, de bordes claramente definido…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1032, pregunta 24.
+- **CL-5562** · Duplicada de CL-500 tras limpiar la extracción.
+  - Inicio: “Un paciente de 40 años, asintomático, diagnosticado de VIH hace 2 años, sin tratamiento, acude a control de rutina por su enfermedad, en el que se constata recuento de linfocitos C…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1033, pregunta 26.
+- **CL-5563** · Duplicada de CL-1451 tras limpiar la extracción.
+  - Inicio: “Acude a la consulta un paciente de 34 años, con antecedente de infección por VIH, en tratamiento con terapia antirretroviral. Se realizó un VDRL, el que resultó positivo en dilució…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1033, pregunta 27.
+- **CL-5565** · Duplicada de CL-1115 tras limpiar la extracción.
+  - Inicio: “Un paciente de 45 años, cursando una necrosis tubular aguda, presenta compromiso de conciencia, con desorientación y sopor, asociado a asterixis. No presenta focalidad neurológica …”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1035, pregunta 30.
+- **CL-5566** · Duplicada de CL-427 tras limpiar la extracción.
+  - Inicio: “Una paciente de 36 años, cursando embarazo de 10 semanas, se realiza una glicemia de ayuno que resulta 128 mg/dl, por lo que se repite, obteniéndose el mismo valor. Su diagnóstico …”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1036, pregunta 32.
+- **CL-5567** · Duplicada de CL-058 tras limpiar la extracción.
+  - Inicio: “Un paciente de 60 años, que fuma una cajetilla al día, presenta un cuadro de tos con expectoración, de un mes de evolución, asociado a disnea ocasional. Además, ha presentado hemop…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1036, pregunta 33.
+- **CL-5568** · Duplicada de CL-936 tras limpiar la extracción.
+  - Inicio: “Un paciente de 57 años consulta por dolor abdominal postprandial frecuente, asociado astenia. Refiere que presenta dolor epigástrico intenso, luego de comer y luego de consumir alc…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1038, pregunta 36.
+- **CL-5569** · Duplicada de CL-059 tras limpiar la extracción.
+  - Inicio: “Un paciente de 67 años, fumador de 2 cajetillas al día, hasta hace 3 meses en que dejó de fumar, consulta por disnea de medianos esfuerzos. Refiere tener una vida sedentaria y que …”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1039, pregunta 38.
+- **CL-5570** · Duplicada de CL-5536 tras limpiar la extracción.
+  - Inicio: “Un paciente de 83 años sufre una caída a nivel, mientras caminaba por la calle. Refiere que perdió el equilibrio y se resbaló. Su examen físico demuestra atrofia muscular moderada,…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1040, pregunta 39.
+- **CL-5571** · Duplicada de CL-4893 tras limpiar la extracción.
+  - Inicio: “Una paciente de 30 años consulta por dolor torácico intenso, que aumenta con la inspiración y que disminuye al adoptar una posición genupectoral. Se solicita un electrocardiograma …”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1040, pregunta 40.
+- **CL-5573** · Duplicada de CL-5012 tras limpiar la extracción.
+  - Inicio: “Una paciente de 43 años sufre un accidente de tránsito, con golpe en la cabeza. Evoluciona con poliuria y polidipsia. Se solicitan una glicemia, que resulta normal. ¿Cuál es la con…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1042, pregunta 43.
+- **CL-5574** · Duplicada de CL-5541 tras limpiar la extracción.
+  - Inicio: “Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más probab…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1043, pregunta 45.
+- **CL-5575** · Duplicada de CL-5168 tras limpiar la extracción.
+  - Inicio: “Un paciente de 70 años presenta astenia de algunas semanas de evolución, por lo que se solicita un hemograma que muestra hematocrito: 27%, plaquetas: 70.000 por mm3 y glóbulos blan…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1043, pregunta 46.
+- **CL-5576** · Duplicada de CL-4476 tras limpiar la extracción.
+  - Inicio: “Una paciente de 86 años consulta por incontinencia urinaria. Refiere que, desde hace un año ha tenido pequeños escapes de orina, en especial al toser, estornudar o hacer esfuerzos,…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1044, pregunta 48.
+- **CL-5577** · Duplicada de CL-1040 tras limpiar la extracción.
+  - Inicio: “Un paciente insuficiente renal crónico terminal está una semana sin ir a dializarse, evolucionando con debilidad generaliza y marcado compromiso del estado general. Su electrocardi…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1045, pregunta 49.
+- **CL-5578** · Duplicada de CL-845 tras limpiar la extracción.
+  - Inicio: “Un paciente de 45 años, obeso y diabético tipo 2, consulta por dolor en hipocondrio derecho, leve. Al examen físico se aprecia hepatomegalia sensible, sin otras alteraciones. Sus p…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1046, pregunta 52.
+- **CL-5579** · Duplicada de CL-421 tras limpiar la extracción.
+  - Inicio: “Una paciente de 65 años, sin antecedentes mórbidos conocidos presenta un cuadro de palpitaciones, malestar y sudoración, luego de estar 5 horas sin comer. El cuadro se repite varia…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1047, pregunta 53.
+- **CL-5582** · Duplicada de CL-353 tras limpiar la extracción.
+  - Inicio: “Una paciente de 36 años fue diagnosticada de hipertiroidismo, hace 6 meses, iniciándose tratamiento con propiltiouracilo 300 mg/día. No había tenido controles desde entonces. Se so…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1050, pregunta 59.
+- **CL-5584** · Duplicada de CL-4992 tras limpiar la extracción.
+  - Inicio: “Una mujer de 25 años inicia oligomenorrea, con ciclos menstruales cada 2 a 3 meses, a lo que se le agregan acné. Se solicitan exámenes, que muestran elevación de la LH y del estrad…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1051, pregunta 62.
+- **CL-5585** · Duplicada de CL-459 tras limpiar la extracción.
+  - Inicio: “Un paciente de 66 años es hospitalizado por una pielonefritis aguda. En su hemoglucotest de ingreso, se constata una glicemia capilar de 356 mg/dl. Además, se solicita una glicemia…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1052, pregunta 63.
+- **CL-5587** · Duplicada de CL-4902 tras limpiar la extracción.
+  - Inicio: “Un paciente de 60 años, diagnosticado de insuficiencia cardíaca por cardiopatía hipertensiva, está en tratamiento con enalapril 20 mg cada 12 horas, carvedilol 12,5 mg cada 12 hora…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1054, pregunta 68.
+- **CL-5588** · Duplicada de CL-4515 tras limpiar la extracción.
+  - Inicio: “Una paciente de 26 años consulta por hematuria de 3 días de evolución, asociada a cefalea. Al interrogatorio dirigido refiere que sus orinas han presentado algo de espuma, desde ha…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1055, pregunta 69.
+- **CL-5701** · Duplicada de CL-193 tras limpiar la extracción.
+  - Inicio: “Un paciente de 68 años, es diagnosticado de tuberculosis pulmonar, mediante baciloscopías de expectoración, por lo que inicia tratamiento con 4 fármacos (rifampicina, isoniazida, p…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Respiratorio 4.5, página PDF 440.
+- **CL-5704** · Duplicada de CL-1406 tras limpiar la extracción.
+  - Inicio: “Un paciente de 14 años consulta por disnea y malestar general, asociado a tos frecuente. Refiere que hace 15 días inició un cuadro catarral, con rinorrea y tos y que esta última fu…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Respiratorio 4.1, página PDF 447.
+- **CL-5737** · Duplicada de CL-1454 tras corregir un fragmento de extracción.
+  - Inicio: “Una niña de 5 años recibe por error una sobredosis de opioides, durante un procedimiento anestésico, evolucionando con compromiso de consciencia y apnea. La conducta más adecuada e…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1079.
+- **CL-5768** · Duplicada de CL-5761 tras corregir un fragmento de extracción.
+  - Inicio: “Una paciente sufre un accidente de tránsito, en el que se activó el airbag, pero resultó ilesa. Al ser rescatada por bomberos no se mueve, ni coopera para ser retirada y repite "es…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1059.
+- **CL-5769** · Duplicada de CL-4100 tras corregir un fragmento de extracción.
+  - Inicio: “Un paciente de 34 años es atropellado por una motocicleta, resultando con probable fractura de cadera. Refiere imposibilidad de orinar y en el examen físico se palpa la vejiga urin…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1060.
+- **CL-5770** · Duplicada de CL-5762 tras corregir un fragmento de extracción.
+  - Inicio: “Un paciente presenta un accidente de tránsito, con golpe en el tórax, contra el volante. Evoluciona con dolor y dificultad respiratoria, por lo que se solicita una radiografía de t…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1074.
+- **CL-5771** · Duplicada de CL-4083 tras corregir un fragmento de extracción.
+  - Inicio: “Un paciente sufre una torsión del tobillo izquierdo, mientras bajaba escaleras, evolucionando con intenso dolor. Presenta imposibilidad de apoyar el pie y al examen se aprecia equi…”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1082.
+- **CL-5779** · Duplicada de CL-757 tras corregir un fragmento de extracción.
+  - Inicio: “Un niño de 5 días de vida, con antecedente de asfixia, presenta vómitos, asociado a hematoquezia. Al examen físico se aprecia distensión abdominal. El diagnóstico más probable es:”
+  - Banco de origen: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1064.
+- **CL-5807** · Duplicada de CL-4888 tras corregir un fragmento de extracción.
+  - Inicio: “Paciente de 78 años inicia dolor retroesternal seguido de pérdida de conciencia. Al examen paciente no responde, no respira y tiene pulso ausente. Se realizan maniobras de resucita…”
+  - Banco de origen: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1025.
+- **CL-5815** · Duplicada de CL-4908 tras corregir un fragmento de extracción.
+  - Inicio: “Un paciente de 40 años consulta por disnea de esfuerzo, que aparece al caminar una cuadra. Refiere que los síntomas iniciaron hace un mes, pero que eran mucho más leves. Además, pr…”
+  - Banco de origen: Guevara 100% Real, Cuestionario Cardiología 2.4, página PDF 398.
+- **CL-5919** · Duplicada de CL-5899 tras corregir un fragmento de extracción.
+  - Inicio: “Una mujer embarazada se realiza un cultivo vaginal a las 35 semanas de gestación, el que resulta positivo para Streptococcus agalactiae. La conducta más adecuada es:”
+  - Banco de origen: Guevara 100% Real, Prueba Final 2, página PDF 283.
+
+## Preguntas no incorporadas en los 18 bancos recientes
+
+### [Restos_de_Renal_Guevara.docx](https://drive.google.com/file/d/1jTpE7nK2qZfECOxFPv-lm3YyH4ZV3xCW/view)
+
+- **Pregunta 62** · respuesta no identificada.
+  - Inicio: “Un paciente de 54 años, cirrótico de causa desconocida, es traído por sus familiares debido a un cuadro de compromiso de conciencia. Al examen físico está desorientado, con ascitis…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 9, pregunta 3..
+- **Pregunta 79** · respuesta no identificada.
+  - Inicio: “El diagnóstico de infección del tracto urinario se establece cuando:”
+  - Banco original: Guevara 100% Real, Cuestionario Infectología 11.1, página PDF 618..
+- **Pregunta 161** · respuesta no identificada.
+  - Inicio: “Todas estas medidas terapéuticas son aconsejables en el síndrome nefrótico, EXCEPTO:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, NEFROLOGÍA, prueba 4, pregunta 21..
+- **Pregunta 188** · enunciado o alternativas incompletos.
+  - Inicio: “Un niño de 6 años es traído por edema facial y escrotal, asociado a orinas espumosas. Al examen físico se corrobora dicho edema. Se solicitan exámenes que demuestran proteinuria de…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, NEFROLOGÍA, prueba 5, pregunta 12..
+
+### [Medicina_Interna_Anemias_Guevara.docx](https://drive.google.com/file/d/1SZjHgUbsfnuuCKamdlwZvJ5ByqDszh0Y/view)
+
+- **Pregunta 6** · respuesta no identificada.
+  - Inicio: “Un paciente se realiza una colonoscopía, como parte del estudio de una anemia ferropénica, que visualiza un pólipo de 2 cm de diámetro en el colon descendente, sin otras alteracion…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 13..
+- **Pregunta 9** · respuesta no identificada.
+  - Inicio: “Respecto a la anemia en la insuficiencia renal crónica es verdadero que:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, NEFROLOGÍA, prueba 9, pregunta 17..
+
+### [Medicina_Interna_Reumatologia_Guevara.docx](https://drive.google.com/file/d/1-KeH5siX6ieXbIm12zbcXqDLiFmHmfqA/view)
+
+- **Pregunta 94** · clave distinta en ficha existente; CL-564: copia pendiente.
+  - Inicio: “Respecto a la artritis séptica es FALSO que:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 3, pregunta 16..
+- **Pregunta 142** · requiere revisar recurso visual.
+  - Inicio: “Un paciente de 40 años sufre una fractura de húmero que es manejada ortopédicamente. Tres meses después presenta movilidad en la zona de fractura, por lo que se solicita una radiog…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 192..
+- **Pregunta 171** · respuesta no identificada.
+  - Inicio: “Un paciente de 75 años presenta una monoartritis aguda de rodilla izquierda, que es puncionada, mostrando un líquido turbio, con presencia de cristales de pirofosfato de calcio y a…”
+  - Banco original: Guevara 100% Real, Cuestionario Infectología 11.6, página PDF 615, pregunta 14..
+
+### [Medicina_Interna_Resto_Guevara.docx](https://drive.google.com/file/d/1LeXz0PcDW3kjViVCP3c3XSJHtc8Lo_W1/view)
+
+- **Pregunta 171** · requiere revisar recurso visual.
+  - Inicio: “Una paciente de 30 años consulta por dolor torácico intenso, que aumenta con la inspiración y que disminuye al adoptar una posición genupectoral. Se solicita creatininfosfoquinasa …”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 339..
+- **Pregunta 197** · requiere revisar recurso visual.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385, pregunta 20..
+- **Pregunta 202** · requiere revisar recurso visual.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388, pregunta 6..
+- **Pregunta 369** · respuesta no identificada.
+  - Inicio: “Un paciente de 23 años consulta por dolor abdominal y diarrea de 3 meses de evolución, que en ocasiones se asocia a fiebre y artralgias. Al examen físico se aprecia abdomen blando,…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 1..
+- **Pregunta 370** · respuesta no identificada.
+  - Inicio: “¿Qué hallazgo o antecedente es MENOS orientador a un trastorno digestivo funcional?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 2..
+- **Pregunta 371** · respuesta no identificada.
+  - Inicio: “Un paciente celíaco, en tratamiento con dieta, consulta por persistencia de la esteatorrea. ¿Cuál de los siguientes alimentos podría ser el causante de esto?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 3..
+- **Pregunta 372** · respuesta no identificada.
+  - Inicio: “¿Cuál es la presentación más habitual de la cirrosis biliar primaria?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 5..
+- **Pregunta 373** · respuesta no identificada.
+  - Inicio: “Un paciente cirrótico consulta por dolor abdominal y aumento del perímetro abdominal. Al examen físico se aprecia ictérico, con fiebre, presencia de ascitis moderada y desorientaci…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 6..
+- **Pregunta 374** · respuesta no identificada.
+  - Inicio: “Un paciente de 60 años consulta por disfagia alta, asociada a halitosis y regurgitación ocasional de gran cantidad de alimento, no ácido, algunas horas después de haber comido. Al …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 7..
+- **Pregunta 375** · respuesta no identificada.
+  - Inicio: “¿Cuál es el tratamiento de primera línea para la erradicación del H. pylori?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 8..
+- **Pregunta 376** · respuesta no identificada.
+  - Inicio: “Un paciente de 30 años consulta por dolor epigástrico urente, que aparece frecuentemente, especialmente en ocasiones cuando está nervioso, sin clara relación con los alimentos. El …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 9..
+- **Pregunta 377** · respuesta no identificada.
+  - Inicio: “El tratamiento de elección de la pancreatitis aguda es:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 10..
+- **Pregunta 378** · respuesta no identificada.
+  - Inicio: “¿Cuál es el diagnóstico más probable ante una paciente de 80 años con un cuadro de un día de evolución de dolor abdominal, vómitos, fiebre alta, confusión e ictericia marcada?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 11..
+- **Pregunta 379** · respuesta no identificada.
+  - Inicio: “Un paciente colecistectomizado presenta un cuadro de 5 horas de evolución de dolor abdominal intenso, tipo cólico, asociado a vómitos alimentarios. Al examen físico se constata aum…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 12..
+- **Pregunta 380** · respuesta no identificada.
+  - Inicio: “Un paciente de 60 años refiere constipación de un año de evolución, asociado a dolor abdominal intermitente, que han aumentado de intensidad en el último mes. El examen físico no p…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 14..
+- **Pregunta 381** · respuesta no identificada.
+  - Inicio: “¿Qué marcador suele estar elevado en el cáncer de páncreas?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 15..
+- **Pregunta 382** · respuesta no identificada.
+  - Inicio: “Un paciente de 69 años consulta por hematoquezia abundante. Al examen físico está en buenas condiciones, con signos vitales normales y sin otras alteraciones. La conducta más adecu…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 16..
+- **Pregunta 383** · respuesta no identificada.
+  - Inicio: “La disfagia ilógica es característica de:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 17..
+- **Pregunta 384** · respuesta no identificada.
+  - Inicio: “Un paciente con test de Sudán positivo, presenta disminución marcada de la excreción urinaria de D-xilosa en la prueba de D-xilosa oral. ¿Qué diagnóstico es el más probable?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 18..
+- **Pregunta 385** · respuesta no identificada.
+  - Inicio: “Un paciente de 20 años consulta por fiebre alta, asociada a diarrea disentérica, de un día de evolución. Al examen físico está decaído, con dolor abdominal tipo cólico, signos vita…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 19..
+- **Pregunta 386** · respuesta no identificada.
+  - Inicio: “Un paciente de 23 años consulta por pirosis y regurgitación ácida frecuente. Refiere además que despierta con disfonía y que ésta va cediendo a medida que pasa el día. La conducta …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 20..
+- **Pregunta 582** · clave distinta en ficha existente; CL-2393: copia activa con resolución previa.
+  - Inicio: “Paciente de 75 años, diabético, con buen control metabólico, consulta por cuadro de tres días de evolución, de tos, con expectoración y fiebre hasta 38,7°C. En el último día se agr…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 1, pregunta 1..
+- **Pregunta 661** · clave distinta en ficha existente; CL-1340: copia pendiente.
+  - Inicio: “Una niña de 4 años presenta desde hace 5 días erosiones amarillas, costrosas debajo de las narinas y en las mejillas, el mentón y las extremidades superiores Por lo demás la niña e…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 10..
+- **Pregunta 663** · clave distinta en ficha existente; CL-1341: copia pendiente.
+  - Inicio: “El agente etiológico más frecuente de las infecciones congénitas (TORCH) es:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, INFECTOLOGÍA, prueba 7, pregunta 19..
+- **Pregunta 679** · respuesta no identificada.
+  - Inicio: “Un paciente de 68 años, con antecedente de EPOC, en tratamiento con broncodilatadores, es traído por sus familiares por desorientación y agitación psicomotora de 2 días de evolució…”
+  - Banco original: Guevara 100% Real, Cuestionario Infectología 11.7 (Prueba con puntaje), página PDF 8..
+- **Pregunta 682** · respuesta no identificada.
+  - Inicio: “Un paciente VIH, diagnosticado hace 2 años, asintomático y con controles regulares, presenta un último control de linfocitos CD4(+), que resulta 150 por mm3. ¿Cuál es la conducta m…”
+  - Banco original: Guevara 100% Real, Cuestionario Infectología 11.7 (Prueba con puntaje), página PDF 11..
+- **Pregunta 792** · enunciado o alternativas incompletos.
+  - Inicio: “Un paciente de 60 años de edad acude a la consulta por habérsele descubierto un patrón de tipo intersticial en la radiografía de tórax. Refiere ser fumador de 40 paquetes/año y hab…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, MIX DE MEDICINA INTERNA, prueba 2, pregunta 38..
+- **Pregunta 1012** · respuesta no identificada.
+  - Inicio: “Una paciente de 30 años consulta por ansiedad, temblor de extremidades superiores, diarrea y palpitaciones. Al examen físico se aprecia exoftalmo bilateral, mayor a izquierda, con …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, MIX DE MEDICINA INTERNA, prueba 6, pregunta 13..
+- **Pregunta 1098** · enunciado o alternativas incompletos.
+  - Inicio: “Todas estas medidas terapéuticas son aconsejables en el síndrome nefrótico, EXCEPTO:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, NEFROLOGÍA, prueba 4, pregunta 21..
+- **Pregunta 1585** · enunciado o alternativas incompletos.
+  - Inicio: “Con propósitos clínicos, la hipoventilación alveolar se identifica en la gasometría arterial por uno de los siguientes trastornos:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, RESPIRATORIO, prueba 4, pregunta 9..
+- **Pregunta 1635** · respuesta no identificada.
+  - Inicio: “Un paciente presenta una fractura de pierna izquierda, la que es reducida y estabilizada mediante osteosíntesis. Al segundo día postquirúrgico presenta disnea súbita, con síncopes …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, RESPIRATORIO, prueba 9, pregunta 15..
+- **Pregunta 1710** · respuesta no identificada.
+  - Inicio: “Pregunta 17 Correcta Puntúa 1 sobre 1 Un paciente de 59 años, diagnosticado de fibrosis pulmonar, consulta por fiebre hasta 38,6°C, asociado a malestar general y tos con expectorac…”
+  - Banco original: Guevara 100% Real, Cuestionario Respiratorio 4.3, página PDF 426. / Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1028, pregunta 17..
+
+### [Preguntas_Nutricion_Guevara_1.1-1.3.docx](https://drive.google.com/file/d/1L2orWJQ4flFvY9QTbi76fXdaKrdULzto/view)
+
+- **Pregunta 1** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente diabético de 50 años, en tratamiento con dieta, se realiza una pruebade lípidos, que muestra Colesterol LDL de 120 mg/dl, TG: 600 mg/dl, HDL: 30 mg/dl.La conducta más a…”
+  - Banco original: Cuestionario 1.1, pregunta 2, páginas PDF 1.
+- **Pregunta 2** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 60 años, hipertenso, sufrió un infarto de pared anterior hace 1 año,el que fue manejado con angioplastia. Acude a control, con un perfil lipídico, con lossiguientes …”
+  - Banco original: Cuestionario 1.1, pregunta 9, páginas PDF 4.
+- **Pregunta 3** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 56 años acude a control con el siguiente perfil lipídico: colesteroltotal: 348 mg/dl, colesterol HDL: 30 mg/dl, colesterol LDL: 190 mg/dl, triglicéridos:640 mg/dl. L…”
+  - Banco original: Cuestionario 1.1, pregunta 12, páginas PDF 6.
+- **Pregunta 5** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente indigente, en situación de calle, ingresa al servicio de urgencia por uncuadro de desorientación y dificultades para caminar. Al examen físico se constataestrabismo div…”
+  - Banco original: Cuestionario 1.2, pregunta 6, páginas PDF 4.
+- **Pregunta 6** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 58 años, obeso, presenta un perfil lipídico con triglicéridos de 210mg/dl, colesterol LDL: 180 mg/dl, colesterol HDL: 35 mg/dl y colesterol total: 257.Se inicia diet…”
+  - Banco original: Cuestionario 1.2, pregunta 10, páginas PDF 6.
+- **Pregunta 7** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Paciente de 28 años, con diagnóstico de anorexia, desnutrida, que pesa 45 kilos ymide 1,75 metros, es hospitalizada para inicio de su alimentación por sondanasogástrica, recibiendo…”
+  - Banco original: Cuestionario 1.2, pregunta 15, páginas PDF 8.
+- **Pregunta 8** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 66 años, con antecedente de diabetes mellitus 2, hipertensiónarterial, pie diabético y cirugía de revascularización femoropoplíteo se realizaexámenes de control, que…”
+  - Banco original: Cuestionario 1.3, pregunta 8, páginas PDF 4.
+
+### [Preguntas_Diabetes_Guevara_1.1-1.3.docx](https://drive.google.com/file/d/1Jr6bR6E6fFgrLljLFtx2nyxOzaeazdBj/view)
+
+- **Pregunta 1** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 20 años, diabético tipo 1, en tratamiento con una dosis de Lantus(insulina glargina) en la noche y tres dosis de insulina cristalina, previas aldesayuno, almuerzo y …”
+  - Banco original: Cuestionario 1.1, pregunta 1, páginas PDF 1.
+- **Pregunta 2** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 60 años se realiza una glicemia de ayuno, que resulta 120 mg/dl. Noha presentado síntomas y su examen físico es normal. ¿Qué examen es másadecuado para proseguir el …”
+  - Banco original: Cuestionario 1.1, pregunta 3, páginas PDF 1.
+- **Pregunta 3** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Una paciente de 65 años, sin antecedentes mórbidos conocidos presenta un cuadrode palpitaciones, malestar y sudoración, luego de estar 5 horas sin comer. El cuadrose repite varias …”
+  - Banco original: Cuestionario 1.1, pregunta 4, páginas PDF 2.
+- **Pregunta 4** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “¿Qué tratamiento está indicado ante la aparición de microalbuminuria persistenteen un paciente con diabetes mellitus tipo 2?”
+  - Banco original: Cuestionario 1.1, pregunta 5, páginas PDF 2.
+- **Pregunta 5** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 55 años, diabético tipo 2 en tratamiento con metformina 500 mgc/12 horas, presenta hemoglobina glicosilada de 8,5%, creatinina plasmática de 1,8mg/dl y proteinuria d…”
+  - Banco original: Cuestionario 1.1, pregunta 6, páginas PDF 3.
+- **Pregunta 6** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 65 años, diabético tipo 2, de larga data, con tratamiento irregularcon metformina y glibenclamida consulta por dolor intenso de la extremidad inferiorizquierda, de t…”
+  - Banco original: Cuestionario 1.1, pregunta 7, páginas PDF 3.
+- **Pregunta 7** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente diabético tipo 2, acude a control ambulatorio. Actualmente está entratamiento con metformina 850 mg cada 8 horas, aspirina 100 mg al día y enalapril20 mg c/12 horas. En…”
+  - Banco original: Cuestionario 1.1, pregunta 8, páginas PDF 4.
+- **Pregunta 8** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Una paciente ha presentado 5 hipoglicemias, las que han requerido hospitalizaciónen varias oportunidades. Niega antecedentes de importancia, pero los familiaressospechan que está a…”
+  - Banco original: Cuestionario 1.1, pregunta 10, páginas PDF 5.
+- **Pregunta 9** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un niño de 8 años presenta un cuadro de astenia y baja de peso, de cerca de 2semanas de evolución. Además, presenta poliuria y polidipsia importante. Sesolicita una glicemia de ayu…”
+  - Banco original: Cuestionario 1.1, pregunta 11, páginas PDF 5.
+- **Pregunta 10** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 45 años diabético, tipo 2, en tratamiento con metformina en dosismáxima, acude a control con los siguientes registros de glicemias promedio:Predesayuno 90Postdesayun…”
+  - Banco original: Cuestionario 1.1, pregunta 13, páginas PDF 6.
+- **Pregunta 11** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente diabético tipo 2, en tratamiento con dieta, el que sigue de manerairregular, consulta por dolor en ambas extremidades inferiores, que es de tipo urentey que es especial…”
+  - Banco original: Cuestionario 1.1, pregunta 14, páginas PDF 7.
+- **Pregunta 12** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 50 años, diabético tipo 2, en tratamiento con metformina 500 mgcada 8 horas, acude a control. Trae una hemoglobina glicosilada de 10,3% y unaproteinuria de 24 horas …”
+  - Banco original: Cuestionario 1.1, pregunta 15, páginas PDF 7.
+- **Pregunta 13** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 72 años, diabético tipo 2, en tratamiento con metformina, el quecumple de manera irregular, es traído al servicio de urgencia, por compromiso deconciencia. Los famil…”
+  - Banco original: Cuestionario 1.2, pregunta 1, páginas PDF 1.
+- **Pregunta 14** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “endovenosaUn paciente diabético tipo 1, presenta un cuadro de desorientación y luegoconvulsiones, que fue precedido por palpitaciones y temblor de las extremidadessuperiores. El di…”
+  - Banco original: Cuestionario 1.2, pregunta 2, páginas PDF 1–2.
+- **Pregunta 15** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “¿Cuál de los siguientes pacientes tiene diagnóstico de diabetes mellitus?”
+  - Banco original: Cuestionario 1.2, pregunta 3, páginas PDF 2.
+- **Pregunta 16** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 18 años, diabético tipo 1, en tratamiento con insulina es esquemaintensificado con dos dosis de insulina NPH y tres refuerzos con insulina cristalina,presenta los si…”
+  - Banco original: Cuestionario 1.2, pregunta 5, páginas PDF 3.
+- **Pregunta 17** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 50 años, diabético tipo 2, en tratamiento con metformina 500 mgcada 8 horas, acude a control. Trae una hemoglobina glicosilada de 6,3% y unaproteinuria de 24 horas e…”
+  - Banco original: Cuestionario 1.2, pregunta 7, páginas PDF 4.
+- **Pregunta 18** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Una paciente de 12 años, diabética tipo 1, en tratamiento con insulina, es traída alservicio de urgencia, por compromiso de conciencia. Los familiares refieren quedesde hace 2 días…”
+  - Banco original: Cuestionario 1.2, pregunta 8, páginas PDF 5.
+- **Pregunta 19** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente diabético tipo 1, presenta un cuadro de desorientación y luego coma,que fue precedido por marcado malestar general, náuseas y dolor abdominal. Eldiagnóstico más probabl…”
+  - Banco original: Cuestionario 1.2, pregunta 9, páginas PDF 5.
+- **Pregunta 20** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 60 años, diabético tipo 2, en tratamiento con metformina 850 mg/8horas y glibenclamida 5 mg en la mañana, acude a control, constatándosecreatinina 1,0 mg/dl y hemogl…”
+  - Banco original: Cuestionario 1.2, pregunta 11, páginas PDF 6.
+- **Pregunta 21** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 58 años, diabético tipo 2 en tratamiento con glibenclamida ymetformina en dosis máximas, acude a control. Presenta hemoglobina glicosiladade 6,8% y glicemias de ayun…”
+  - Banco original: Cuestionario 1.2, pregunta 12, páginas PDF 6.
+- **Pregunta 22** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 45 años, con antecedente de lupus eritematoso sistémico, entratamiento con prednisona, presenta glicemia de ayuno 180mg/dl y glicemiaspostprandiales sobre 210 mg/dl,…”
+  - Banco original: Cuestionario 1.2, pregunta 13, páginas PDF 7.
+- **Pregunta 23** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Paciente de 40 años, con antecedente de hipotiroidismo, presenta un cuadro decetoacidosis diabética. No presenta antecedentes familiares de diabetes, sinantecedentes de importancia…”
+  - Banco original: Cuestionario 1.2, pregunta 14, páginas PDF 7.
+- **Pregunta 24** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Usted atiende a un paciente de 67 años, con antecedente de insuficiencia cardíacaCF II, como secuela de un infarto agudo al miocardio, que sufrió hace 5 meses.Actualmente es usuari…”
+  - Banco original: Cuestionario 1.3, pregunta 1, páginas PDF 1.
+- **Pregunta 25** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 66 años, diabético tipo 2, en tratamiento con metformina 850 mgc/12 horas e insulina NPH 12 UI cada noche, se realiza exámenes de control, quemuestran hemoglobina gl…”
+  - Banco original: Cuestionario 1.3, pregunta 2, páginas PDF 1.
+- **Pregunta 26** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 34 años es ingresado al servicio de urgencia, debido a un cuadro decetoacidosis diabética, el que es manejado adecuadamente. No tenía diagnósticoprevio de diabetes y…”
+  - Banco original: Cuestionario 1.3, pregunta 3, páginas PDF 2.
+- **Pregunta 27** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 10 años presenta un cuadro de dolor abdominal y vómitos, asociadoa deterioro del estado general y desorientación. Su madre refiere que desde hace 4días que ha estado…”
+  - Banco original: Cuestionario 1.3, pregunta 4, páginas PDF 2.
+- **Pregunta 28** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 56 años, diabético tipo 2, mal controlado, se realiza un fondo de ojo,que muestra exudados céreos bilaterales y periféricos, con algunasmicrohemorragias, exudados al…”
+  - Banco original: Cuestionario 1.3, pregunta 5, páginas PDF 3.
+- **Pregunta 29** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 55 años, diabético tipo 2, diagnosticado hace 6 meses, está entratamiento con metformina 850 mg XR c/12 horas. Su HbA1c resulta 6,5%, sinembargo, refiere que, desde …”
+  - Banco original: Cuestionario 1.3, pregunta 6, páginas PDF 3.
+- **Pregunta 30** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 55 años, obeso y diabético tipo 2, diagnosticado hace un año, acudea su segundo control. Está en tratamiento con metformina XR 850 mg cada 12horas y dieta. Su IMC se…”
+  - Banco original: Cuestionario 1.3, pregunta 7, páginas PDF 4.
+- **Pregunta 31** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 67 años, diabético tipo 2, con mal control, consulta por parestesias ydolor urente en las extremidades inferiores. Al examen físico tiene disminución dela sensibilid…”
+  - Banco original: Cuestionario 1.3, pregunta 9, páginas PDF 5.
+- **Pregunta 32** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 60 años ha presentado varios cuadros de palpitaciones ysudoración, que han sido catalogados como arritmias o crisis de pánico. Se harealizado holter de arritmias, TS…”
+  - Banco original: Cuestionario 1.3, pregunta 10, páginas PDF 5.
+- **Pregunta 33** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Una paciente de 36 años, cursando embarazo de 10 semanas, se realiza unaglicemia de ayuno que resulta 128 mg/dl, por lo que se repite, obteniéndose elmismo valor. Su diagnóstico má…”
+  - Banco original: Cuestionario 1.3, pregunta 11, páginas PDF 6.
+- **Pregunta 34** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 18 años, diabético tipo 1, en tratamiento, presenta compromiso deconciencia, de 20 minutos de evolución. Previo a esto presentó un cuadro demalestar general de 2 día…”
+  - Banco original: Cuestionario 1.3, pregunta 12, páginas PDF 6.
+- **Pregunta 35** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 35 años, con antecedente de hipotiroidismo es diagnosticado dediabetes mellitus, mediante dos glicemias de ayuno, de 205 y 224 mg/dl,respectivamente. Inicia tratamie…”
+  - Banco original: Cuestionario 1.3, pregunta 13, páginas PDF 6.
+- **Pregunta 36** · texto extraído con palabras adheridas; requiere cotejo.
+  - Inicio: “Un paciente de 66 años es hospitalizado por una pielonefritis aguda. En suhemoglucotest de ingreso, se constata una glicemia capilar de 356 mg/dl. Además,se solicita una glicemia e…”
+  - Banco original: Cuestionario 1.3, pregunta 14, páginas PDF 7.
+
+### [Cirugia_Trauma_quemados_anestesia_Guevara.docx](https://drive.google.com/file/d/1-7N9ItVCs0B_LFIc37m4tZknR9SGWUMn/view)
+
+- **Pregunta 189** · respuesta no identificada.
+  - Inicio: “Un paciente presenta una fractura de pierna izquierda, la que es reducida y estabilizada mediante osteosíntesis. Al segundo día postquirúrgico presenta disnea súbita, con síncopes …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, RESPIRATORIO, prueba 9, pregunta 15..
+- **Pregunta 201** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente presenta una fractura de húmero, la que es manejada ortopédicamente con yeso y posteriormente con un cabestrillo. Usted lo controla 2 meses después ya casi sin dolor, p…”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 164..
+- **Pregunta 207** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 40 años sufre una fractura de húmero que es manejada ortopédicamente. Tres meses después presenta movilidad en la zona de fractura, por lo que se solicita una radiog…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 192..
+- **Pregunta 211** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 35 años sufre un atropello, golpeándose la cabeza contra el suelo. Evoluciona con cefalea intensa y vómitos. Se solicita un TAC que se muestra a continuación: El dia…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 209..
+
+### [Cirugia_Abdomen_agudo_urgencias_digestivas_pared_Guevara.docx](https://drive.google.com/file/d/172JowP3ynvPR4XdP_L8XAEPu3q8RwnpB/view)
+
+- **Pregunta 46** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 68 años presenta dolor abdominal intenso, tipo cólico, asociado a vómitos alimentarios. Al examen se aprecia distensión abdominal y aumento de los ruidos abdominales…”
+  - Banco original: Guevara 100% Real, Cuestionario 8.4 (Prueba con puntaje), página PDF 132..
+- **Pregunta 54** · respuesta no identificada.
+  - Inicio: “Un paciente de 69 años consulta por hematoquezia abundante. Al examen físico está en buenas condiciones, con signos vitales normales y sin otras alteraciones. La conducta más adecu…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 16..
+
+### [Cardiologia_ECG_Guevara.docx](https://drive.google.com/file/d/1syKWfX9xaH2BwIvb2MMQpwSefzH52ABK/view)
+
+- **Pregunta 52** · requiere revisar recurso visual.
+  - Inicio: “Una paciente de 30 años consulta por dolor torácico intenso, que aumenta con la inspiración y que disminuye al adoptar una posición genupectoral. Se solicita creatininfosfoquinasa …”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 339..
+- **Pregunta 57** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 21 años consulta por disnea y palpitaciones de 20 minutos de evolución, que iniciaron súbitamente. Previo a esto había tenido otros episodios similares, pero que dur…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 343, pregunta 19. / Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 343..
+- **Pregunta 61** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 40 años consulta por palpitaciones intensas, de media hora de evolución. Al examen físico presenta pulso regular a 150 lpm. Se solicita un electrocardiograma, que mu…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 381, pregunta 7. / Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 381..
+- **Pregunta 64** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385, pregunta 20. / Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385..
+- **Pregunta 68** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388, pregunta 6. / Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388..
+- **Pregunta 72** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente hipertenso, se realiza un electrocardiograma de control, que muestra el siguiente trazado: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 391, pregunta 17. / Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 391..
+- **Pregunta 119** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 38 años, sin antecedentes de importancia, consulta por dolor torácico, que inició hace algunas horas y que ha ido en aumento, siendo especialmente intenso en la insp…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 17..
+- **Pregunta 122** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente hipertenso, de 65 años, consulta por palpitaciones que iniciaron hace 3 horas. Al examen físico está taquicárdico, por lo que se solicita un electrocardiograma que mues…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 30..
+- **Pregunta 123** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente hipertenso, asintomático se realiza un electrocardiograma, como parte de su chequeo habitual, constatándose el siguiente trazado: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 32. / Guevara 100% Real, Cuestionario Cardiología 2.4, página PDF 400..
+- **Pregunta 124** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente consulta por palpitaciones intensas, de inicio súbito, asociados a disnea. Al examen está hemodinámicamente estable, con una frecuencia cardíaca de 180 lpm. Se solicita…”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 34..
+- **Pregunta 127** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 60 años, con antecedente de diabetes e hipertensión, consulta por disnea de esfuerzos, de 6 meses de evolución, que ha ido en aumento. Refiere que duerme con 2 a 3 a…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 73..
+- **Pregunta 129** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más probab…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 77..
+- **Pregunta 150** · respuesta no identificada.
+  - Inicio: “Un paciente de 59 años, presenta un cuadro de constipación y baja de peso, de un año de evolución, que él atribuye a un cambio en su dieta. Acude actualmente al servicio de urgenci…”
+  - Banco original: No registrado en el documento.
+- **Pregunta 161** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente insuficiente renal crónico terminal está una semana sin ir a dializarse, evolucionando con debilidad generaliza y marcado compromiso del estado general. Su electrocardi…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 25..
+- **Pregunta 164** · requiere revisar recurso visual.
+  - Inicio: “un electrocardiograma que se muestra a continuación: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 339..
+- **Pregunta 175** · contiene imagen o tabla para revisar.
+  - Inicio: “25/37 Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más …”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1043..
+- **Pregunta 176** · contiene imagen o tabla para revisar.
+  - Inicio: “27/37 Un paciente insuficiente renal crónico terminal está una semana sin ir a dializarse, evolucionando con debilidad generaliza y marcado compromiso del estado general. Su electr…”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1045..
+- **Pregunta 177** · contiene imagen o tabla para revisar.
+  - Inicio: “35/37 Un paciente acude al servicio de urgencia, por palpitaciones, asociadas a disnea. Se realiza un electrocardiograma, que muestra lo siguiente: Fuente: www.analesdepediatría.or…”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1053..
+
+### [Cardiologia_Dolor_toracico_Guevara.docx](https://drive.google.com/file/d/1xrzhGAyDS1PtzfbSmyQNmHtasBANYp2F/view)
+
+- **Pregunta 31** · requiere revisar recurso visual.
+  - Inicio: “Una paciente de 30 años consulta por dolor torácico intenso, que aumenta con la inspiración y que disminuye al adoptar una posición genupectoral. Se solicita creatininfosfoquinasa …”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 339..
+- **Pregunta 66** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 38 años, sin antecedentes de importancia, consulta por dolor torácico, que inició hace algunas horas y que ha ido en aumento, siendo especialmente intenso en la insp…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 17..
+- **Pregunta 71** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 64 años consulta por disnea, de 5 días de evolución, asociado a tos y escaso dolor torácico. Al examen físico tiene marcada disminución del murmullo pulmonar a izqui…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 81..
+- **Pregunta 92** · respuesta no identificada.
+  - Inicio: “Un paciente de 68 años presenta un cuadro de baja de peso y constipación de 2 meses de evolución, que ha tratado con aumento de fibra en la dieta, sin lograr mejoría. Acude al serv…”
+  - Banco original: No registrado en el documento.
+- **Pregunta 93** · respuesta no identificada.
+  - Inicio: “Un paciente de 56 años es operado de un cáncer de colon, con una hemicolectomía izquierda, más anastomosis primaria. Al cuarto día postoperatorio inicia fiebre y disnea, asociada a…”
+  - Banco original: No registrado en el documento.
+- **Pregunta 94** · respuesta no identificada.
+  - Inicio: “Un paciente de 59 años, presenta un cuadro de constipación y baja de peso, de un año de evolución, que él atribuye a un cambio en su dieta. Acude actualmente al servicio de urgenci…”
+  - Banco original: No registrado en el documento.
+- **Pregunta 97** · respuesta no identificada.
+  - Inicio: “Un paciente de 46 años presenta aumento de volumen y dolor de la pierna izquierda, de 3 días de evolución. Presenta súbitamente dolor torácico, con tope inspiratorio, asociado a di…”
+  - Banco original: No registrado en el documento.
+- **Pregunta 105** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 25 años consulta por dolor torácico derecho intenso, de inicio súbito, que aumenta con la inspiración profunda. Al examen físico se constata asimetría del murmullo p…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 22..
+- **Pregunta 107** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 20 años, sin antecedentes de importancia, presenta dolor torácico de inicio súbito, asociado a disnea. Al examen físico, se ausculta abolición del murmullo pulmonar …”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 60..
+- **Pregunta 108** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 70 años, con antecedente de haber presentado un shock anafiláctico con amoxicilina, presenta un cuadro de tos, asociado a fiebre y expectoración, con dolor torácico,…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 74..
+
+### [Cardiologia_Sincope_Guevara.docx](https://drive.google.com/file/d/1GWurdrJv1fM5Vjnd7qLiVEcX0XVZLjGi/view)
+
+- **Pregunta 15** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más probab…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 77..
+- **Pregunta 22** · contiene imagen o tabla para revisar.
+  - Inicio: “25/37 Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más …”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1043..
+
+### [Cardiologia_Arritmias_Guevara.docx](https://drive.google.com/file/d/1P0euND_g-Ro6XRtbN9cnO2XbasCH0TU8/view)
+
+- **Pregunta 24** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 21 años consulta por disnea y palpitaciones de 20 minutos de evolución, que iniciaron súbitamente. Previo a esto había tenido otros episodios similares, pero que dur…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 343, pregunta 19. / Guevara 100% Real, Cuestionario Cardiología 2.5 prueba con puntaje, página PDF 343..
+- **Pregunta 25** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 40 años consulta por palpitaciones intensas, de media hora de evolución. Al examen físico presenta pulso regular a 150 lpm. Se solicita un electrocardiograma, que mu…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 381, pregunta 7. / Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 381..
+- **Pregunta 27** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385, pregunta 20. / Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385..
+- **Pregunta 30** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388, pregunta 6. / Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388..
+- **Pregunta 51** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más probab…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 77..
+- **Pregunta 66** · contiene imagen o tabla para revisar.
+  - Inicio: “25/37 Un paciente de 32 años presenta un síncope mientras trotaba. Su examen físico es normal. Se solicita un electrocardiograma, que se muestra a continuación: El diagnóstico más …”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1043..
+
+### [Cardiologia_Insuficiencia_cardiaca_Guevara.docx](https://drive.google.com/file/d/1jFcdQ5b38LpA_7ElO-pSfBp3v12XpSvx/view)
+
+- **Pregunta 53** · contiene imagen o tabla para revisar.
+  - Inicio: “Un paciente de 49 años, consulta por astenia y disnea de esfuerzos, que aparecen al caminar media cuadra. Además, refiere que despierta ahogado en la noche. Su examen pulmonar reve…”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 55..
+
+### [Trabajo_de_parto_Guevara.docx](https://drive.google.com/file/d/1hsY7sJrf7NFTh6dglC0ys24QPaI2p3bR/view)
+
+- **Pregunta 85** · contiene imagen o tabla para revisar.
+  - Inicio: “Una paciente está en trabajo de parto, con dinámica uterina espontánea y ha permanecido en decúbito lateral izquierdo. El registro fetal muestra el siguiente trazado, desde hace 30…”
+  - Banco original: Guevara 100% Real, Cuestionario 1.2 (Prueba con puntaje), página PDF 223, pregunta 15..
+
+### [Control_prenatal_Guevara.docx](https://drive.google.com/file/d/1KqYU6TXoJNYJjwwQLlWne2OA0n3InYXz/view)
+
+- **Pregunta 44** · respuesta no identificada.
+  - Inicio: “Una mujer de 22 años, cursando embarazo de 33 semanas presenta pérdida de líquido claro por genitales, que se corrobora que proviene desde la cavidad uterina a la especuloscopía. S…”
+  - Banco original: Libro de banco de preguntas Ginecología Obstetricia y Pediatría, Compilado Ginecología y Obstetricia, prueba 4, pregunta 6..
+- **Pregunta 56** · contiene imagen o tabla para revisar.
+  - Inicio: “Una mujer de 20 años, cursando un embarazo de 40 semanas de edad gestacional, se realiza un registro basal no estresante, por 20 minutos, que muestra el siguiente trazado: La condu…”
+  - Banco original: Guevara 100% Real, Cuestionario 1.2 (Prueba con puntaje), página PDF 224, pregunta 19..
+- **Pregunta 62** · contiene imagen o tabla para revisar.
+  - Inicio: “Una mujer de 30 años, cursando un embarazo de 35 semanas, consulta por disminución de la percepción de los movimientos fetales. Se realiza un registro basal no estresante que muest…”
+  - Banco original: Guevara 100% Real, Cuestionario 1.1, página PDF 837, pregunta 20..
+
+### [Hipertension_del_embarazo_Guevara.docx](https://drive.google.com/file/d/1LDZbD0Jty8rkUHpGuVn936Ay-71qsV0V/view)
+
+- **Pregunta 26** · contiene imagen o tabla para revisar.
+  - Inicio: “Una paciente con antecedente de preclamsia severa, está en trabajo de parto a la semana 35+0. Presenta 4 contracciones uterinas cada 10 minutos y su cuello tiene 10 cm de dilatació…”
+  - Banco original: Guevara 100% Real, Cuestionario 1.1, página PDF 836, pregunta 19..
+
+## Pendientes de la tanda anterior de especialidades
+
+El recurso visual puede estar dentro del documento enlazado. Se indican los registros de importación que aún necesitan cotejo; una copia corregida podría existir en otro banco.
+
+### [Dermatologia_prevalente_Guevara.docx](https://drive.google.com/file/d/1mVOP7bXuTbPiWXWSZrSNtgqeo82Cc7yF/view)
+
+- **Pregunta 83** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 30 años presenta lesiones muy pruriginosas en las muñecas y en los tobillos, consistentes en pequeñas pápulas eritemato-violáceas, recidivantes. Además, ha presentad…”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 181. / Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1075..
+
+### [Traumatologia_Guevara.docx](https://drive.google.com/file/d/1glbSQ3G1SelyYWo95v3i6CYA_meSRhA-/view)
+
+- **Pregunta 26** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 35 años sufre un atropello, golpeándose la cabeza contra el suelo. Evoluciona con cefalea intensa y vómitos. Se solicita un TAC que se muestra a continuación: El dia…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 209..
+- **Pregunta 108** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un hombre de 18 años sufre una caída de altura, cayendo con apoyo de las extremidades superiores. Presenta gran dolor en relación al codo derecho, con equimosis en la fosa cubital.…”
+  - Banco original: Guevara 100% Real, Cuestionario 7.5 (Prueba con puntaje), página PDF 122..
+- **Pregunta 111** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente sufre una caída a nivel, mientras jugaba basquetbol, resultando con un golpe en el hombro contra el suelo. Presenta dolor y dificultad en los movimientos, por lo que se…”
+  - Banco original: Guevara 100% Real, Cuestionario 7.5 (Prueba con puntaje), página PDF 127. / Guevara 100% Real, Cuestionario 7.1, página PDF 792..
+- **Pregunta 118** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente presenta una fractura de húmero, la que es manejada ortopédicamente con yeso y posteriormente con un cabestrillo. Usted lo controla 2 meses después ya casi sin dolor, p…”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 164..
+- **Pregunta 124** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente sufre una caída de una escalera, cayendo apoyado sobre la extremidad superior izquierda, en extensión, evolucionando con intenso dolor en el codo, que impide cualquier …”
+  - Banco original: Guevara 100% Real, Cuestionario 7.4, página PDF 782..
+- **Pregunta 191** · contiene imagen o tabla para recuperar.
+  - Inicio: “Una niña de 3 meses de edad, nacida por cesárea por podálica, se realiza una radiografía AP de pelvis, la que se muestra en la siguiente imagen: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario 7.2, página PDF 800. / Guevara 100% Real, Cuestionario 7.3, página PDF 807..
+- **Pregunta 249** · clave no identificada.
+  - Inicio: “Un paciente de 45 años se realiza un corte con una lata, mientras realizaba faenas agrícolas. De niño recibió sus vacunas normalmente, según el esquema del plan nacional de inmuniz…”
+  - Banco original: Guevara 100% Real, Cuestionario 7.1, página PDF 790..
+- **Pregunta 250** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente sufre un golpe en el brazo izquierdo, evolucionando con gran dolor y pérdida de los ejes. Se solicita una radiografía de brazo, que se muestra a continuación: ¿Qué estr…”
+  - Banco original: Guevara 100% Real, Cuestionario 7.1, página PDF 792..
+- **Pregunta 268** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 40 años sufre una fractura de húmero que es manejada ortopédicamente. Tres meses después presenta movilidad en la zona de fractura, por lo que se solicita una radiog…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 192..
+- **Pregunta 269** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 16 años consulta por dolor en la pierna derecha, asociado a aumento de volumen, que notó hace 4 meses. Al examen físico se aprecia aumento de volumen de consistencia…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 195..
+- **Pregunta 276** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 18 años consulta por dolor progresivo en la rodilla izquierda, de 2 meses de evolución. Se solicita una radiografía, que se muestra a continuación: Fuente: www.radip…”
+  - Banco original: Guevara 100% Real, Prueba Capítulo 2 con nota, página PDF 1069..
+
+### [Oftalmologia_prevalente_Guevara.docx](https://drive.google.com/file/d/1C-z193MTUtaMbhe5Ht-QJJ_yihDhGX6C/view)
+
+- **Pregunta 59** · contiene imagen o tabla para recuperar.
+  - Inicio: “Paciente de 70 años, con antecedente de hipertensión arterial y dislipidemia en tratamiento, es traído por presentar caídas frecuentes, resultando una de ellas con fractura de cade…”
+  - Banco original: Guevara 100% Real, Cuestionario 3.2, página PDF 709..
+
+### [ORL_prevalente_Guevara.docx](https://drive.google.com/file/d/1Hkih2TV7Xqdbn8xjaXn6QMOdXynZ0XvB/view)
+
+- **Pregunta 2** · contiene imagen o tabla para recuperar.
+  - Inicio: “Paciente de 10 años de edad, sin antecedentes, es traído por la aparición de aumento de volumen en cuello, de 2 meses de evolución, que se muestra a continuación: La causa más prob…”
+  - Banco original: Guevara 100% Real, Cuestionario 2.1, página PDF 696..
+- **Pregunta 116** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un niño de 2 años presenta retraso del lenguaje. A la otoscopía se observan ambos tímpanos opacos, por lo que se solicita una impedanciometría, que se muestra en la siguiente image…”
+  - Banco original: Guevara 100% Real, Cuestionario 2.3 (Prueba con puntaje), página PDF 96..
+- **Pregunta 121** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un niño de 5 años presenta una otitis media aguda izquierda, la que es manejada con amoxicilina oral, con buena respuesta. Acude a control 10 días después, sin síntomas y trae una …”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 168..
+- **Pregunta 123** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente de 74 años consulta por progresiva disminución de la audición, que le dificulta mantener una conversación, en especial cuando muchas personas conversan al mismo tiempo.…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 198..
+- **Pregunta 125** · contiene imagen o tabla para recuperar.
+  - Inicio: “Paciente de 45 años de edad, con antecedente de hipertensión arterial en tratamiento con enalapril, consulta por presentar hipoacusia progresiva, mayor a izquierda. La otoscopía, a…”
+  - Banco original: Guevara 100% Real, Cuestionario 2.1, página PDF 693..
+- **Pregunta 131** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un paciente consulta por sensación de oído izquierdo tapado. No ha presentado vértigo ni otros síntomas. El examen físico es normal. Se solicita audiometría, que está pendiente y u…”
+  - Banco original: Guevara 100% Real, Cuestionario 2.2, página PDF 699..
+- **Pregunta 140** · contiene imagen o tabla para recuperar.
+  - Inicio: “Un niño de 1 año se traga una pila de reloj agrande, presentando llanto y dificultad para tragar. Se solicita una radiografía que muestra lo siguiente: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario 2.1, página PDF 698..
+
+## Pendientes registrados en la importación de Pediatría
+
+Estos son registros de la importación anterior, no un conteo de preguntas únicas: una copia podría haberse incorporado desde otra fuente. Se señala cuando hay una coincidencia textual en el banco actual.
+
+### [Pediatria_Gastroenterologia_y_hepatologia_Guevara.docx](https://docs.google.com/document/d/1q774HTY2F26UlMdu_0_MYovMfrbHE9Wo/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 24** · clave no verificable.
+  - Inicio: “¿Cuál de los siguientes parásitos puede simular un síndrome de malabsorción intestinal, con mayor frecuencia?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 4.
+
+### [Pediatria_Resto_pediatria_Guevara.docx](https://docs.google.com/document/d/1t8MvvnlQgjMJf7919ybDFYYsCXjWuYd5/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 241** · incluye imagen o tabla; existe una copia activa (CL-074): cotejar si incluye el recurso.
+  - Inicio: “Un paciente de 9 años presenta un cuadro de tos de 2 semanas de evolución, asociado a rinorrea escasa. En los últimos días la tos ha aumentado y se ha agregado disnea de esfuerzo. …”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 245.
+- **Pregunta 243** · incluye imagen o tabla.
+  - Inicio: “Un paciente de 13 años consulta por dolor muy intenso de la ingle izquierda, que aparece al caminar y que en el último tiempo le impide la marcha. Se solicita radiografía de cadera…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 256.
+- **Pregunta 268** · incluye imagen o tabla.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.1, página PDF 385.
+- **Pregunta 270** · incluye imagen o tabla.
+  - Inicio: “Un paciente de 69 años, con antecedente de un infarto miocárdico hace 2 años, consulta por palpitaciones, asociado a disnea. Al examen físico presenta sudoración, PA: 90/60 y FC: 1…”
+  - Banco original: Guevara 100% Real, Cuestionario Cardiología 2.2, página PDF 388.
+- **Pregunta 303** · incluye imagen o tabla.
+  - Inicio: “Un niño de 1 año se traga una pila de reloj agrande, presentando llanto y dificultad para tragar. Se solicita una radiografía que muestra lo siguiente: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario 2.1, página PDF 698.
+- **Pregunta 334** · clave no verificable; existe una copia activa (CL-4121): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 6 años, con una talla más corta que la que debería corresponder a su edad, aqueja dolores moderados de su cadera derecha y claudicación al correr. A la exploración se ap…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 859, pregunta 27 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 945, pregunta 27.
+- **Pregunta 335** · clave no verificable; existe una copia activa (CL-5658): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 6 años sufre accidente en bicicleta, golpeándose el abdomen y resultando con rotura del bazo, por lo que es esplenectomizado. ¿Qué conducta adicional debe tomarse?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 853, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 939, pregunta 13.
+- **Pregunta 336** · clave no verificable; existe una copia activa (CL-5659): cotejar si incluye el recurso.
+  - Inicio: “¿Cuál de las siguientes patologías es causada por autoinmunidad de tipo 1?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 15.
+- **Pregunta 337** · clave no verificable.
+  - Inicio: “¿Qué antecedente representa la MENOR gravedad en contexto de un niño que se golpeó la cabeza contra el suelo?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 7.
+- **Pregunta 338** · clave no verificable.
+  - Inicio: “Escolar de 12 años, deportista, consulta por dolor en ambas rodillas desde hace dos semanas. Hay sensibilidad a la palpación de la tuberosidad anterior en ambas tibias. El diagnóst…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 859, pregunta 23 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 945, pregunta 23.
+- **Pregunta 339** · clave no verificable.
+  - Inicio: “¿Qué reflejo arcaico desaparece más tardíamente?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 2.
+- **Pregunta 340** · clave no verificable.
+  - Inicio: “¿A qué edad se cierra normalmente la fontanela POSTERIOR?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 3.
+- **Pregunta 341** · clave no verificable.
+  - Inicio: “Un niño de 10 años presenta un perfil lipídico con TG: 80 mg/dl, Colesterol total: 496 mg/dl, HDL: 60 mg/dl, LDL: 420 mg/dl. Al examen físico está en buenas condiciones, con alguna…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 4.
+- **Pregunta 342** · clave no verificable.
+  - Inicio: “Un lactante de 4 meses, alimentado con pecho materno exclusivo, presenta las siguientes mediciones antropométricas: índice peso/edad: -2,1 DS; índice talla/edad: -0,4 DS; índice pe…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 862, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 948, pregunta 11.
+- **Pregunta 343** · clave no verificable.
+  - Inicio: “¿Cuál de los siguientes nutrientes NO es suplementado en el lactante sano, según el programa nacional?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 863, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 949, pregunta 16.
+- **Pregunta 344** · clave no verificable.
+  - Inicio: “Además de alimentación sólida, ¿qué leche indicaría a un lactante de 8 meses, de entre las alternativas enumeradas?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 863, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 949, pregunta 19.
+- **Pregunta 345** · clave no verificable.
+  - Inicio: “¿Qué alimento puede comer un niño de 9 meses?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 863, pregunta 20 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 949, pregunta 20.
+- **Pregunta 346** · clave no verificable.
+  - Inicio: “Luego de cumplir un año de edad, un niño debe alimentarse preferentemente con:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 25 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 25.
+- **Pregunta 347** · clave no verificable.
+  - Inicio: “Lactante de 6 meses, que no acude a controles sanos, es traído por su madre por presentar opacidad corneal de 2 semanas de evolución. Al examen destaca úlcera corneal derecha e hip…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 27 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 27.
+- **Pregunta 348** · clave no verificable.
+  - Inicio: “¿Qué niño NO debe realizarse un perfil lipídico en busca de dislipidemia?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 865, pregunta 30 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 951, pregunta 30.
+- **Pregunta 349** · clave no verificable.
+  - Inicio: “Una niña de 6 años presenta vello púbico y desarrollo mamario. No presenta otros síntomas y su examen físico no entrega mayor información. La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 3.
+- **Pregunta 350** · clave no verificable; existe una copia activa (CL-433): cotejar si incluye el recurso.
+  - Inicio: “El porcentaje de hemoglobina glicosilada, si se determina correctamente, ofrece una estimación del control diabético, aproximadamente, durante:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 5.
+- **Pregunta 351** · clave no verificable.
+  - Inicio: “El tratamiento de la hiperplasia suprarrenal congénita suele ser”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 6.
+- **Pregunta 352** · clave no verificable; existe una copia activa (CL-1658): cotejar si incluye el recurso.
+  - Inicio: “El primer signo de desarrollo puberal en varones es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 880, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 911, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 7.
+- **Pregunta 353** · clave no verificable.
+  - Inicio: “¿Qué alteración es MENOS probable de encontrar en un paciente con síndrome de Klinefelter?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 8 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 8.
+- **Pregunta 354** · clave no verificable.
+  - Inicio: “Una lactante de 4 meses, con genitales ambiguos, presenta tendencia a la hipotensión. En sus exámenes presenta glicemia: 70mg/dl, K:5,8 mEq/l, Na: 130 mEql, hematocrito: 40%. El di…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 867, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 953, pregunta 13.
+- **Pregunta 355** · clave no verificable.
+  - Inicio: “Un muchacho de 12 años acude al hospital con disminución del apetito, aumento de la sed, micción frecuente y pérdida de peso durante las últimas tres semanas. En las últimas 24 hor…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 868, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 954, pregunta 17.
+- **Pregunta 356** · clave no verificable.
+  - Inicio: “¿Cuál de los siguientes hallazgos es MENOS probable de ser encontrado en un niño con diabetes mellitus 1?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 868, pregunta 21 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 954, pregunta 21.
+- **Pregunta 357** · clave no verificable.
+  - Inicio: “Un paciente diabético tipo 1, en tratamiento con insulina en esquema intensificado con dos dosis de insulina NPH y 3 dosis de insulina cristalina, presenta resumen de autocontroles…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 868, pregunta 23 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 954, pregunta 23.
+- **Pregunta 358** · clave no verificable.
+  - Inicio: “Un niño de 8 años, diabético en tratamiento con insulina desde hace 4 meses, presenta una hipoglicemia leve (HGT: 50), sólo con síntomas neurovegetativos, sin síntomas neuroglucopé…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 869, pregunta 24 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 955, pregunta 24.
+- **Pregunta 359** · clave no verificable.
+  - Inicio: “¿Con qué examen se evalúa la respuesta al tratamiento en un paciente con hipotiroidismo congénito?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 869, pregunta 25 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 955, pregunta 25.
+- **Pregunta 360** · clave no verificable.
+  - Inicio: “Un paciente de 10 años presenta astenia y náuseas de 3 meses de evolución. Al examen físico destacan melanoplaquias en la mucosa oral y en sus exámenes generales se aprecia hematoc…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 869, pregunta 26 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 955, pregunta 26.
+- **Pregunta 361** · clave no verificable.
+  - Inicio: “Un paciente de 6 años, diabético tipo 1, en tratamiento con insulina en esquema intensificado, con 1 dosis de insulina glargina (Lantus) y 3 refuerzos preprandiales con insulina cr…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 869, pregunta 28 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 955, pregunta 28.
+- **Pregunta 362** · clave no verificable.
+  - Inicio: “¿Qué fármacos son útiles en el tratamiento del síndrome por déficit atencional del niño?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 871, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 957, pregunta 1.
+- **Pregunta 363** · clave no verificable.
+  - Inicio: “En un lactante con un síndrome hipotónico, ¿qué alteración sería MENOS probable de encontrar en una causa de tipo neuromuscular?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 871, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 957, pregunta 5.
+- **Pregunta 364** · clave no verificable.
+  - Inicio: “Un niño de 5 años hace berrinches cada vez que lo llevan al jardín infantil. Una vez que es obligado a ir, llora por largo rato y es difícil de consolar, hasta que finalmente se ca…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 872, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 958, pregunta 10.
+- **Pregunta 365** · clave no verificable.
+  - Inicio: “Un niño de 5 años es diagnosticado de trastorno oposicionista desafiante. ¿Qué situación NO le parece acorde con este diagnóstico?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 872, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 958, pregunta 14.
+- **Pregunta 366** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes alteraciones es MÁS FRECUENTE en los pacientes con bulimia y la define?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 15.
+- **Pregunta 367** · clave no verificable.
+  - Inicio: “¿Cuál es el síntoma que más frecuentemente acompaña a los niños con microcefalia?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 17.
+- **Pregunta 368** · clave no verificable.
+  - Inicio: “Una madre trae a su hijo de 6 años, porque ha bajado considerablemente su rendimiento escolar y se encuentra irritable y en algunas ocasiones, agresivo. Comparte menos con sus amig…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 19.
+- **Pregunta 369** · clave no verificable.
+  - Inicio: “El tratamiento del trastorno oposicionista desafiante es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 26 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 26.
+- **Pregunta 370** · clave no verificable.
+  - Inicio: “Un niño de 5 años presenta ánimo muy bajo, mal rendimiento escolar y problemas de autoestima, que empezaron hace algunos meses, luego de que su padre se fue de la casa. La madre se…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 27 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 27.
+- **Pregunta 371** · clave no verificable.
+  - Inicio: “Un niño de 6 años no habla y demoró más de lo normal en empezar a caminar. La madre refiere que no contesta al hablarle ni tampoco responde al indicarle cosas. Juega con siempre co…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 875, pregunta 29 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 961, pregunta 29.
+- **Pregunta 372** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes lesiones son más características de maltrato infantil?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 875, pregunta 30 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 961, pregunta 30.
+- **Pregunta 373** · clave no verificable; existe una copia activa (CL-1988): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 3 meses presenta un soplo sistólico eyectivo III/VI, asociado a un desdoblamiento fijo del segundo ruido. Usted debe sospechar:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 876, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 907, pregunta 2.
+- **Pregunta 374** · clave no verificable; existe una copia activa (CL-1997): cotejar si incluye el recurso.
+  - Inicio: “Un lactante de 2 semanas, asintomático, presenta un soplo cardíaco holosistólico IV/VI, que se ausculta en todo el precordio izquierdo. El diagnóstico más probable es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 878, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 909, pregunta 17.
+- **Pregunta 375** · clave no verificable; existe una copia activa (CL-4586): cotejar si incluye el recurso.
+  - Inicio: “La primera causa de anemia crónica en los niños menores de 1 año es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 1.
+- **Pregunta 376** · clave no verificable; existe una copia activa (CL-5114): cotejar si incluye el recurso.
+  - Inicio: “La primera causa de muerte en niños con leucemia es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 4.
+- **Pregunta 377** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes opciones es el tipo más frecuente de inmunodeficiencia congénita, en la población pediátrica?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 7.
+- **Pregunta 378** · clave no verificable.
+  - Inicio: “Un lactante de 5 meses diagnosticado de tos convulsiva, presenta leucocitosis importante, hasta 54.000 por mm3, con un 90% de linfocitos. La causa más probable de esta alteración s…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 8 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 8.
+- **Pregunta 379** · clave no verificable; existe una copia activa (CL-5117): cotejar si incluye el recurso.
+  - Inicio: “La medida más efectiva para prevenir la hemólisis fetal por incompatibilidad Rh es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 9.
+- **Pregunta 380** · clave no verificable; existe una copia activa (CL-4587): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 3 meses de edad, asintomático, sin antecedentes de importancia, presenta hemoglobina de 10,4 mg/dl. El diagnóstico más probable es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 10.
+- **Pregunta 381** · clave no verificable; existe una copia activa (CL-5118): cotejar si incluye el recurso.
+  - Inicio: “El cáncer es la segunda causa de muerte en los niños mayores de un año, luego de los accidentes. Los dos grupos más importantes de tumores malignos, causantes de mortalidad en la e…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 11.
+- **Pregunta 382** · clave no verificable; existe una copia activa (CL-4653): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 6 años con diagnóstico de púrpura trombocitopénico idiopático, sin manifestaciones hemorrágicas graves, presenta un recuento de plaquetas de 45.000 por mm3. La conducta …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 13.
+- **Pregunta 383** · clave no verificable; existe una copia activa (CL-4654): cotejar si incluye el recurso.
+  - Inicio: “La hemofilia habitualmente corresponde a un trastorno:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 15.
+- **Pregunta 384** · clave no verificable; existe una copia activa (CL-5119): cotejar si incluye el recurso.
+  - Inicio: “¿Qué tipo de inmunodeficiencia debe sospecharse en primer lugar, ante un paciente que presenta infecciones meningocócicas a repetición?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 19.
+- **Pregunta 385** · clave no verificable; existe una copia activa (CL-4376): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 9 años de edad presenta desde los primeros años de vida, tendencia a la epistaxis y gingivorragia. También presenta petequias y equimosis recurrentes. El examen físico n…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 20 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 20.
+- **Pregunta 386** · clave no verificable.
+  - Inicio: “El tratamiento antibiótico de elección para la celulitis orbitaria es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 888, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 919, pregunta 7.
+- **Pregunta 387** · clave no verificable; existe una copia activa (CL-576): cotejar si incluye el recurso.
+  - Inicio: “¿Cuál de las siguientes cardiopatías congénitas NO requiere de profilaxis antibiótica de endocarditis bacteriana?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 889, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 920, pregunta 14.
+- **Pregunta 388** · clave no verificable; existe una copia activa (CL-2042): cotejar si incluye el recurso.
+  - Inicio: “Un paciente 4 años, cursando un cuadro disentérico, evoluciona con palidez y oligoanuria. Al examen se aprecia hidratado, con leve edema palpebral. El diagnóstico de sospecha es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 892, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 923, pregunta 14.
+- **Pregunta 389** · clave no verificable.
+  - Inicio: “Un lactante de 4 meses, alimentado exclusivamente con pecho materno presenta un peso 30% mayor del normal para su edad y talla. La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 3.
+- **Pregunta 390** · clave no verificable.
+  - Inicio: “Las medidas más importantes, para prevenir el síndrome de realimentación en un paciente crítico muy desnutrido, son:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 9.
+- **Pregunta 391** · clave no verificable.
+  - Inicio: “Se recomienda no darle miel de abeja a los lactantes menores de un año. ¿Cuál es la justificación para esta indicación?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 10.
+- **Pregunta 392** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes no constituye una ventaja de la leche materna?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 11.
+- **Pregunta 393** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes vitaminas se absorbe normalmente en un paciente con alteración de la producción de ácidos biliares?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 901, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 932, pregunta 14.
+- **Pregunta 394** · clave no verificable.
+  - Inicio: “Un lactante de 11 meses, sin suplementación vitamínica, es traído por su madre porque presenta epistaxis frecuente y llora con facilidad. Al examen físico se aprecian petequias en …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 901, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 932, pregunta 15.
+- **Pregunta 395** · clave no verificable.
+  - Inicio: “Al cumplir un año de edad un niño debe alimentarse preferentemente con:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 901, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 932, pregunta 16.
+- **Pregunta 396** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes opciones, corresponde a un alimento que NO debe ofrecerse a un niño de 6 meses de edad?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 902, pregunta 20 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 933, pregunta 20.
+- **Pregunta 397** · clave no verificable; existe una copia activa (CL-241): cotejar si incluye el recurso.
+  - Inicio: “Un lactante de 4 meses, sin antecedentes de importancia, ni cuadros respiratorios previos, inicia cuadro de tos y dificultad respiratoria. Al examen se observa con cianosis periora…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 903, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 934, pregunta 2.
+- **Pregunta 398** · clave no verificable; existe una copia activa (CL-1587): cotejar si incluye el recurso.
+  - Inicio: “¿Cuál de las siguientes situaciones puede cursar con mayor probabilidad con una insuficiencia respiratoria global?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 903, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 934, pregunta 6.
+- **Pregunta 399** · clave no verificable.
+  - Inicio: “Un paciente de 7 años, presenta tos con el ejercicio y en algunas ocasiones, también respiración sibilante. El examen físico es normal, al igual que el PEF (flujo espiratorio máxim…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 904, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 935, pregunta 9.
+- **Pregunta 400** · clave no verificable.
+  - Inicio: “Un niño de 2 años inicia cuadro de tos intensa, de inicio súbito, persistiendo luego con tos, la que se hace rápidamente productiva. Al examen físico se ve de buen aspecto y la aus…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 904, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 935, pregunta 11.
+- **Pregunta 401** · clave no verificable.
+  - Inicio: “El tratamiento farmacológico de primera línea para el asma persistente es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 905, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 936, pregunta 16.
+- **Pregunta 402** · clave no verificable.
+  - Inicio: “Un paciente asmático de 10 años, en tratamiento con broncodilatadores y corticoides inhalados, de uso irregular, consulta por tos seca, asociada a respiración sibilante y disnea de…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 906, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 937, pregunta 19.
+
+### [Pediatria_Traumatologia_y_reumatologia_Guevara.docx](https://docs.google.com/document/d/1e9LECiun5HwVHVbYsQceHM2oHP4Cu61A/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 19** · incluye imagen o tabla.
+  - Inicio: “Un paciente de 16 años consulta por dolor en la pierna derecha, asociado a aumento de volumen, que notó hace 4 meses. Al examen físico se aprecia aumento de volumen de consistencia…”
+  - Banco original: Guevara 100% Real, Prueba Final 3, página PDF 195.
+- **Pregunta 28** · incluye imagen o tabla.
+  - Inicio: “Una niña de 3 meses de edad, nacida por cesárea por podálica, se realiza una radiografía AP de pelvis, la que se muestra en la siguiente imagen: La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, Cuestionario 7.2, página PDF 800.
+- **Pregunta 31** · incluye imagen o tabla.
+  - Inicio: “Una niña de 3 meses de edad, nacida por cesárea por podálica, se realiza una radiografía AP de pelvis, la que se muestra en la siguiente imagen:”
+  - Banco original: Guevara 100% Real, Cuestionario 7.3, página PDF 807.
+- **Pregunta 32** · clave no verificable; existe una copia activa (CL-4727): cotejar si incluye el recurso.
+  - Inicio: “El agente etiológico más frecuente de la artritis séptica en escolares es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 2.
+- **Pregunta 33** · clave no verificable.
+  - Inicio: “¿Cuál de los siguientes virus suelen producir artritis frecuentemente?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 853, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 939, pregunta 11.
+- **Pregunta 34** · clave no verificable.
+  - Inicio: “La causa más frecuente de artritis en la edad pediátrica es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 16.
+- **Pregunta 35** · clave no verificable.
+  - Inicio: “Un niño de 3 años presenta cojera de 2 días de evolución. No ha presentado otros síntomas. Al examen físico se observa en buenas condiciones generales, afebril, con signos vitales …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 20 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 20.
+- **Pregunta 36** · clave no verificable.
+  - Inicio: “Un paciente de 5 años consulta en el hospital de Futaleufú (zona rural), donde usted es el médico de turno. Sufrió una caída a caballo hace 60 minutos, resultando con una fractura …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 2.
+- **Pregunta 37** · clave no verificable.
+  - Inicio: “¿Qué tratamiento está indicado en un niño que presenta una artritis séptica de la rodilla derecha?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 4.
+- **Pregunta 38** · clave no verificable.
+  - Inicio: “Niña de 3 meses, con antecedentes de madre con displasia de cadera tratada. Al examen físico destaca limitación a la abducción de cadera derecha. ¿Cual es la conducta más adecuada?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 5.
+- **Pregunta 39** · clave no verificable.
+  - Inicio: “Las articulaciones más frecuentemente afectadas por la sinovitis transitoria son:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 6.
+- **Pregunta 40** · clave no verificable.
+  - Inicio: “El pie bot se caracteriza por:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 9.
+- **Pregunta 41** · clave no verificable.
+  - Inicio: “Un niño sufre un accidente de tránsito y es traído por una ambulancia, con collar cervical y tabla espinal. Al examen físico está asustado, adolorido, consciente, respira normalmen…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 10.
+- **Pregunta 42** · clave no verificable.
+  - Inicio: “El tratamiento inicial de la enfermedad de Osgood-Schlatter es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 11.
+- **Pregunta 43** · clave no verificable.
+  - Inicio: “Un Niño de 3 meses, asintomático, es diagnosticado de displasia de cadera derecha, con subluxación moderada, en el examen de screening habitual. ¿Cual es la conducta más adecuada?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 12 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 12.
+- **Pregunta 44** · clave no verificable; existe una copia activa (CL-4012): cotejar si incluye el recurso.
+  - Inicio: “¿Qué condición le confiere un peor pronóstico a una fractura expuesta?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 14.
+- **Pregunta 45** · clave no verificable.
+  - Inicio: “La complicación más temida de la escoliosis es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 15.
+- **Pregunta 46** · clave no verificable; existe una copia activa (CL-647): cotejar si incluye el recurso.
+  - Inicio: “El agente causal y la vía de llegada más frecuentes, de las osteomielitis agudas, son respectivamente:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 858, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 944, pregunta 18.
+- **Pregunta 47** · clave no verificable.
+  - Inicio: “Un paciente de 6 años cae del tercer piso de un edificio y es traído al hospital, donde Ud. está de turno. Llega en la parte posterior de una camioneta 15 minutos después del accid…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 858, pregunta 21 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 944, pregunta 21.
+- **Pregunta 48** · clave no verificable; existe una copia activa (CL-4127): cotejar si incluye el recurso.
+  - Inicio: “La conducta más adecuada frente a un niño asintomático, con pie plano, cuyo arco plantar aparece al hiperextender el primer ortejo, es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 859, pregunta 25 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 945, pregunta 25.
+- **Pregunta 49** · clave no verificable; existe una copia activa (CL-3963): cotejar si incluye el recurso.
+  - Inicio: “Una niña de 12 años, asintomática, presenta un test de Adams que muestra cierto grado de asimetría en el troco y se visualiza una giba costal leve. Se solicitan radiografías de col…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 859, pregunta 26 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 945, pregunta 26.
+
+### [Pediatria_Nefrologia_y_urologia_Guevara.docx](https://docs.google.com/document/d/1GXceILHsU2l5AdTAwZIggJ9swn7tO7vd/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 91** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes glomerulonefritis NO cursan con hipocomplementemia?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 853, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 939, pregunta 9.
+- **Pregunta 92** · clave no verificable.
+  - Inicio: “Un adolescente de 14 años presenta artralgias de rodillas y tobillos, asociadas a un rash eritematoso palpable en glúteos y piernas. Presenta además hematuria en 3 oportunidades y …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 853, pregunta 10 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 939, pregunta 10.
+- **Pregunta 93** · clave no verificable.
+  - Inicio: “Las Infecciones del tracto urinario en los niños generalmente deben estudiarse a fin de detectar la presencia de malformaciones que aumentan el riesgo de recurrencia de la infecció…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 887, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 918, pregunta 1.
+- **Pregunta 94** · clave no verificable.
+  - Inicio: “Una niña de 2 años de edad sufre un episodio de pielonefritis aguda, por Escherichia coli multisensible. La conducta más adecuada para esta paciente es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 892, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 923, pregunta 13.
+
+### [Pediatria_Urgencias_pediatricas_Guevara.docx](https://docs.google.com/document/d/1PGq7SRLbLHJTNFSQHkbS561Gn-wYVniS/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 62** · clave no verificable.
+  - Inicio: “Un niño de 10 años ha presentado 3 meningitis meningocócicas, con buena respuesta al tratamiento antibiótico. ¿Qué examen estará alterado con mayor probabilidad?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 18.
+- **Pregunta 63** · clave no verificable.
+  - Inicio: “) Al servicio de urgencias es traído un niño de 4 años por dolor inguinal de 48 horas de evolución. Tres semanas antes ha presentado una infección de vías respiratorias altas trata…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 858, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 944, pregunta 19.
+- **Pregunta 64** · clave no verificable.
+  - Inicio: “Un paciente de 5 años, cursando una meningococcemia presenta hipotensión, que no responde a suero fisiológico y que es difícil de controlar con uso de noradrenalina en bomba de inf…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 866, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 952, pregunta 1.
+- **Pregunta 65** · clave no verificable.
+  - Inicio: “Un niño de 5 años presenta una convulsión tónico-clónica, en 2 oportunidades distintas, separadas por una semana. Ambas duraron cerca de 5 minutos, cedieron espontáneamente y se re…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 872, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 958, pregunta 9.
+- **Pregunta 66** · clave no verificable.
+  - Inicio: “Un lactante de 2 años es traído por su madre por haber presentado hace una hora una convulsión tónico-clónica generalizada de un minuto de duración. Se encuentra febril, hasta 39°C…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 21 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 21.
+- **Pregunta 67** · clave no verificable; existe una copia activa (CL-2685): cotejar si incluye el recurso.
+  - Inicio: “El primer fármaco que debe administrarse a un paciente es estatus epiléptico es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 23 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 23.
+- **Pregunta 68** · clave no verificable.
+  - Inicio: “Usted evalúa a una niña de 15 años, con antecedente de abuso sexual en la infancia, que actualmente cursa con una depresión. ¿Debe preguntársele sobre la ideación suicida?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 28 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 28.
+- **Pregunta 69** · clave no verificable.
+  - Inicio: “Un paciente 4 años, ingresa en sopor profundo, luego de una intoxicación accidental con altas dosis de aspirina. Se solicitan gases arteriales con el siguiente resultado: pH: 7.28 …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 891, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 922, pregunta 4.
+- **Pregunta 70** · clave no verificable; existe una copia activa (CL-548): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 6 años, con diagnóstico de meningitis bacteriana aguda, presenta una tinción de Gram de líquido cefalorraquídeo que identifica cocáceas Gram positivos aisladas y en dipl…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 897, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 928, pregunta 19.
+- **Pregunta 77** · clave no verificable.
+  - Inicio: “Un niño sufre una caída de altura, con un golpe en la cabeza. Al examen físico se aprecia salida continua de líquido claro por la fosa nasal derecha. La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 3.
+- **Pregunta 78** · clave no verificable.
+  - Inicio: “Usted recibe a un de 3 años por haber caído de la cama, resultando con un golpe en la cabeza y fractura de un dedo. Al examen físico está en buenas condiciones generales, en Glasgo…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 16.
+
+### [Pediatria_Desarrollo_Guevara.docx](https://docs.google.com/document/d/1Kx5afhb7loBrGumGvgCwQET1YYHPV6GM/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 18** · clave no verificable.
+  - Inicio: “Un niño es capaz de correr sin caerse, forma una torre de 6 cubos, se desviste con habilidad y puede vestirse con ropa sencilla. Dice frases sencillas de 2 a 3 palabras, dice su no…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 1.
+- **Pregunta 19** · clave no verificable.
+  - Inicio: “Un niño de 4 años, no habla y presentó retraso en alcanzar los hitos del desarrollo motor. La madre refiere que presenta poco interés en interactuar con ella o con otros niños y qu…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 863, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 949, pregunta 18.
+- **Pregunta 20** · clave no verificable.
+  - Inicio: “Un niño de 6 meses de edad presenta un síndrome hipertónico espástico que afecta las 4 extremidades. Al examen físico se aprecia que no ha alcanzado los hitos del desarrollo motor …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 24 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 24.
+- **Pregunta 24** · clave no verificable.
+  - Inicio: “Una madre trae a su hijo de 12 meses de edad, muy preocupada, porque aún no habla. Refiere que entiende su nombre y algunas órdenes, y que se comunica, apuntando cuando quiere algo…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 28 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 28.
+
+### [Pediatria_Crecimiento_Guevara.docx](https://docs.google.com/document/d/14hdES3cS9243pt_A6_6CKiKt7WkJPVDW/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 30** · clave no verificable.
+  - Inicio: “Un niño de 7 años es traído por su padre, ya que es muy bajo. Se revisa la curva de crecimiento y se aprecia que se ha mantenido creciendo en el percentil 5 para su edad, en los úl…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 6.
+- **Pregunta 31** · clave no verificable.
+  - Inicio: “Una niña de 8 años presenta IPT en p50, ITE en p5 e IPE: en p5. La curva de crecimiento muestra una velocidad de crecimiento normal. Se realiza radiografía de carpo que es compatib…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 863, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 949, pregunta 17.
+- **Pregunta 32** · clave no verificable.
+  - Inicio: “Un niño de 15 meses ha dejado de crecer. Se revisa su curva de crecimiento, observándose que ha bajado del percentil 75 al percentil 25 en el IPT, en 3 meses. El diagnóstico más pl…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 22 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 22.
+- **Pregunta 33** · clave no verificable.
+  - Inicio: “Para NO ser considerada una pubertad precoz, la pubertad normal debe iniciar después de:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 865, pregunta 29 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 951, pregunta 29.
+- **Pregunta 34** · clave no verificable.
+  - Inicio: “La principal hormona determinante del crecimiento luego del nacimiento es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 867, pregunta 12 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 953, pregunta 12.
+- **Pregunta 35** · clave no verificable.
+  - Inicio: “¿Cuál de los siguientes es un signo de alarma en un niño con talla baja?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 867, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 953, pregunta 15.
+- **Pregunta 36** · clave no verificable.
+  - Inicio: “Se considera pubertad precoz el inicio del desarrollo puberal antes de:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 868, pregunta 20 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 954, pregunta 20.
+- **Pregunta 37** · clave no verificable; existe una copia activa (CL-1998): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 3 meses presenta mal incremento ponderal e infecciones respiratorias a repetición. La madre refiere que se cansa rápidamente al mamar. Al examen físico destacan crépitos…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 878, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 909, pregunta 18.
+- **Pregunta 38** · clave no verificable.
+  - Inicio: “Una niña de 7 años es la más baja de su curso. Al revisar su curva de crecimiento se observa que se encuentra el percentil 2 y que se ha mantenido en el mismo carril desde los 2 añ…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 881, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 912, pregunta 9.
+- **Pregunta 39** · clave no verificable.
+  - Inicio: “Una madre trae a su hija de 5 años, porque es la más baja de su curso. No presenta otros síntomas y tiene un buen rendimiento escolar. Sus padres son de estatura más bien baja. Al …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 5.
+- **Pregunta 40** · clave no verificable.
+  - Inicio: “Un niño de 9 años, previamente sano y eutrófico, presenta detención del crecimiento y baja de peso, a pesar de mantener un apetito normal. Refiere además que toma mucha agua y va f…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 901, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 932, pregunta 18.
+
+### [Pediatria_Recien_nacido_Guevara.docx](https://docs.google.com/document/d/1uIjwC7MKRLgSsOKRL1XzinG_7VkAFxkv/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 181** · clave no verificable.
+  - Inicio: “Un recién nacido de 15 días de vida presenta hematemesis en una oportunidad. El examen físico no muestra alteraciones. La conducta más adecuada es:”
+  - Banco original: Medicina Interna, GASTROENTEROLOGÍA, prueba 9, pregunta 1.
+- **Pregunta 235** · clave no verificable.
+  - Inicio: “Usted atiende a un recién nacido de 20 días de vida, nacido por cesárea, que se alimenta con fórmula y que es hijo de madre VIH positivo en terapia antirretroviral, con cargas vira…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 14.
+- **Pregunta 236** · clave no verificable.
+  - Inicio: “Un recién nacido es diagnosticado de pie bot clínico y radiológico. La conducta más adecuada es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 857, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 943, pregunta 13.
+- **Pregunta 237** · clave no verificable.
+  - Inicio: “Al nacer los recién nacidos presentan:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 862, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 948, pregunta 14.
+- **Pregunta 238** · clave no verificable.
+  - Inicio: “La ictericia neonatal que aparece en las primeras 24 horas de vida, se debe con mayor frecuencia a:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 2.
+- **Pregunta 239** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes opciones NO constituye un factor de riesgo para presentar poliglobulia neonatal?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 5.
+- **Pregunta 240** · clave no verificable.
+  - Inicio: “¿Cuándo se inicia habitualmente la suplementación con hierro, en el lactante nacido prematuro, alimentado con lactancia materna exclusiva?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 17.
+- **Pregunta 241** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes opciones corresponde a una alternativa válida para la alimentación de un recién nacido, que no recibe pecho materno?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 2.
+- **Pregunta 242** · clave no verificable.
+  - Inicio: “Un recién nacido de término, nacido por cesárea, inicia dificultad respiratoria a los pocos minutos de nacer. Al examen se observa taquipneico, con aleteo nasal, sin cianosis. Logr…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 903, pregunta 4 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 934, pregunta 4.
+
+### [Pediatria_Infecciones_respiratorias_pediatricas_Guevara.docx](https://docs.google.com/document/d/1_1Q6sRMqDl5aIh8U8vhAarPmCS3RHlZS/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 50** · clave no verificable.
+  - Inicio: “Un paciente de 14 años de edad tiene una historia desde la infancia de sinusitis de repetición, giardiasis y bronquitis crónica. Debemos sospechar:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 5.
+
+### [Pediatria_Neurologia_Guevara.docx](https://docs.google.com/document/d/1J8mIAXnvJNw3Z3tIron22geX-piVZgS3/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 15** · clave no verificable.
+  - Inicio: “Respecto a la parálisis cerebral es verdadero que:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 873, pregunta 18 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 959, pregunta 18.
+- **Pregunta 16** · clave no verificable.
+  - Inicio: “Un paciente de 8 años presenta cefalea recurrente fronto-parietal, intensa, que se presenta más frecuentemente en los períodos de sobrecarga escolar y al dormir poco, que se agrava…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 25 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 25.
+
+### [Pediatria_Nutricion_Guevara.docx](https://docs.google.com/document/d/1pl0nukQqi6kIOqJVXxbM4pilq2--M7Jk/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 30** · clave no verificable.
+  - Inicio: “¿Qué parámetro es más adecuado para el diagnóstico nutricional en los niños mayores de 6 años?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 861, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 947, pregunta 5.
+- **Pregunta 31** · clave no verificable.
+  - Inicio: “La fórmula de relleno que se suele dejar en el sistema público suele ser: Leche purita fortificada al 7,5% + azúcar al 3% + aceite al 2%. ¿Cuál es la razón del aporte del aceite?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 862, pregunta 8 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 948, pregunta 8.
+- **Pregunta 32** · clave no verificable.
+  - Inicio: “El tratamiento de la obesidad en el niño está orientado a:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 862, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 948, pregunta 9.
+- **Pregunta 33** · clave no verificable.
+  - Inicio: “Un niño de 4 años de edad presenta índice peso/edad: +0,6 DS; índice peso/talla: +1,2 DS e índice talla/edad: -0,8 DS. El diagnóstico nutricional es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 23 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 23.
+- **Pregunta 34** · clave no verificable.
+  - Inicio: “Los exámenes de laboratorio más adecuados para determinar la presencia de una desnutrición proteica y para determinar la cantidad de proteínas que se deben consumir diariamente par…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 864, pregunta 26 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 901, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 932, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 950, pregunta 26.
+- **Pregunta 35** · clave no verificable.
+  - Inicio: “En el preescolar, el diagnóstico de obesidad se realiza cuando:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 899, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 930, pregunta 1.
+- **Pregunta 36** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes alternativas NO corresponde a una contraindicación para la lactancia materna exclusiva?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 12 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 12.
+
+### [Pediatria_Cardiopatias_congenitas_Guevara.docx](https://docs.google.com/document/d/1HyzXvXMb7m0KjOzKt5L7UGqAAhKX8R0E/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 26** · incluye imagen o tabla.
+  - Inicio: “Un lactante de 7 meses de edad ha presentado 8 episodios de infecciones respiratorias, que han sido manejadas con inhaladores y antibióticos. Se realiza una radiografía de tórax, q…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 262.
+- **Pregunta 27** · clave no verificable.
+  - Inicio: “Una niña de 6 años, diagnosticada de coartación de aorta consulta por talla baja. En la exploración física se observa talla en Percentil 3 para su edad y cuello alado. ¿Cuál de los…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 868, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 954, pregunta 19.
+
+### [Pediatria_Inmunizaciones_Guevara.docx](https://docs.google.com/document/d/1fYnUAfkwDPC3ttkgexM2ZxqdufP6Ob-C/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 16** · clave discrepante en duplicado; existe una copia activa (CL-553): cotejar si incluye el recurso.
+  - Inicio: “Paciente de 3 años, sin vacunaciones previas, es traída por su madre por presentar convulsiones y fiebre. Al examen se aprecia paciente en regulares condiciones generales, febril, …”
+  - Banco original: Libro de banco de preguntas GINECOLOGÍA OBSTETRICIA y PEDIATRÍA, Pruebas grandes de Pediatría, prueba 2, pregunta 19 / Medicina Interna, INFECTOLOGÍA, prueba 1, pregunta 3.
+- **Pregunta 31** · clave no verificable.
+  - Inicio: “¿Cuál de las siguientes vacunas puede administrarse a un paciente inmunodeprimido severo?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 7.
+- **Pregunta 32** · clave no verificable.
+  - Inicio: “¿Cuál es la utilidad de las vacunas conjugadas?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 19 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 19.
+- **Pregunta 33** · clave no verificable.
+  - Inicio: “¿Qué vacunas debe recibir un niño a los 18 meses, según el plan nacional de inmunizaciones?”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 889, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 920, pregunta 16.
+- **Pregunta 34** · clave no verificable.
+  - Inicio: “Un niño de 4 años presenta cuadro catarral, seguido de tos seca, la que se hace muy intensa, con accesos de tos recurrentes, seguidos de gallito inspiratorio. Se sospecha infección…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 905, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 936, pregunta 13.
+- **Pregunta 35** · clave no verificable.
+  - Inicio: “Un paciente 4 años, con sus vacunas al día, estuvo en contacto con un paciente diagnosticado recientemente de tuberculosis bacilífera. Se solicita radiografía de tórax que resulta …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 905, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 936, pregunta 14.
+
+### [Pediatria_Diarrea_Guevara.docx](https://docs.google.com/document/d/1qTGHf3Ji2EQgYEbvNdgO2Ud0leuZKXpl/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 36** · clave no verificable.
+  - Inicio: “Una paciente de 14 años presenta baja de peso, diarrea y amenorrea desde hace algunos meses. Es muy delgada, pesando 40 kilogramos, sin embargo ella se considera obesa y por eso co…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 871, pregunta 2 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 957, pregunta 2.
+- **Pregunta 37** · clave no verificable.
+  - Inicio: “Una niña de 7 años de edad, con mal incremento ponderal, presenta además diarrea crónica, esteatorreica. Se realiza test de Sudan en deposiciones, que resulta positivo y se solicit…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 13 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 13.
+
+### [Pediatria_Deshidratacion_Guevara.docx](https://docs.google.com/document/d/1cMLJ4GZx73ieJgCNuNXJ4uQDvXRuJqz_/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 9** · enunciado o alternativas incompletas.
+  - Inicio: “Un niño de 4 años presenta diarrea disentérica de 2 días de evolución, asociada a fiebre alta, marcado compromiso del estado general y sopor superficial. Al examen físico se apreci…”
+  - Banco original: Libro de banco de preguntas GINECOLOGÍA OBSTETRICIA y PEDIATRÍA, Pediatría, prueba 11, pregunta 9.
+- **Pregunta 22** · clave no verificable.
+  - Inicio: “Un paciente diabético tipo 1, de 6 años, en tratamiento con insulina en esquema intensificado, inicia un cuadro de astenia y poliuria de 2 días de evolución, seguido de malestar ma…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 867, pregunta 9 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 953, pregunta 9.
+- **Pregunta 23** · clave no verificable.
+  - Inicio: “Un lactante de 10 meses presenta deposiciones líquidas 4 a 5 veces al día, sin vómitos ni fiebre, desde hace tres días. Se alimenta bien con lactancia artificial más almuerzo y com…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 900, pregunta 8 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 931, pregunta 8.
+
+### [Pediatria_Fiebre_pediatrica_Guevara.docx](https://docs.google.com/document/d/1aCnOLhaV_R1IcbHN1ao-N5DcQRBCL0pQ/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 57** · clave no verificable.
+  - Inicio: “Un paciente de 13 años, sin hábitos tóxicos, ni uso de medicamentos y que vive en una comunidad rural, consulta por un cuadro de una semana de evolución, que inició como fiebre has…”
+  - Banco original: Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 4.
+- **Pregunta 93** · clave no verificable.
+  - Inicio: “Un lactante de 6 meses de edad presenta un cuadro de tos de dos días de evolución, asociado a fiebre, hasta 38,5°C. En el último día se agrega dificultad respiratoria importante y …”
+  - Banco original: Guevara 100% Real, Prueba Final 2, página PDF 289.
+- **Pregunta 111** · clave no verificable.
+  - Inicio: “Una niña de 5 años presenta fiebre intermitente de 3 semanas de evolución, acompañada en algunas oportunidades de un rash eritematoso macular, que compromete el tronco y la zona pr…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 1.
+- **Pregunta 112** · clave no verificable.
+  - Inicio: “Un niño consulta por fiebre de 7 días de evolución, asociado a un rash papuloeritematoso generalizado. En el examen se observa eritema e inyección conjuntival. Los labios y la leng…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 853, pregunta 8 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 939, pregunta 8.
+- **Pregunta 113** · clave no verificable.
+  - Inicio: “Un lactante de 13 meses inicia fiebre y decaimiento. La madre refiere que dejó de caminar hace 24 horas. Al examen físico se observa decaído, febril hasta 39,7°C, con presión arter…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 854, pregunta 17 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 940, pregunta 17.
+- **Pregunta 114** · clave no verificable.
+  - Inicio: “Un niño de 10 años presenta fiebre, malestar general y dolor al pisar, en relación al extremo proximal de la tibia izquierda. Al examen físico sólo se aprecia dolor a la palpación …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 856, pregunta 1 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 942, pregunta 1.
+- **Pregunta 115** · clave no verificable.
+  - Inicio: “Un niño de 3 años presenta claudicación de la marcha, asociada a fiebre hasta 39,4°C. Al examen físico se aprecia decaído e irritable, con dolor a la movilización pasiva y ausencia…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 858, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 944, pregunta 16.
+- **Pregunta 116** · clave no verificable.
+  - Inicio: “Un lactante de 4 meses consulta por fiebre de 39°C hace 1 día, sin otros síntomas de importancia. Al examen no se encuentran signos de localización. Entre los exámenes que se reali…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 871, pregunta 6 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 957, pregunta 6.
+- **Pregunta 117** · clave no verificable.
+  - Inicio: “Un niño de 3 años presenta cuadro de odinofagia, fiebre alta y tos irritativa escasa. Presenta convulsión tónico clónica en una oportunidad, de 2 minutos de duración. No ha present…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 871, pregunta 7 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 957, pregunta 7.
+- **Pregunta 118** · clave no verificable.
+  - Inicio: “Un niño de 7 años es traído por cefalea y fiebre de 1 día de evolución. Al examen físico destacan rigidez de nuca esbozada, por lo que se decide realizar punción lumbar, que da sal…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 874, pregunta 22 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 960, pregunta 22.
+- **Pregunta 119** · clave no verificable.
+  - Inicio: “Un paciente de 12 años, consulta por cuadro de fiebre alta, gran compromiso del estado general, odinofagia intensa. Al examen físico destacan faringe eritematosa, con exudado amigd…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 884, pregunta 12 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 915, pregunta 12.
+- **Pregunta 120** · clave no verificable.
+  - Inicio: “Un paciente de 16 años consulta por fiebre, baja de peso y aumento de volumen cervical progresivo de algunos meses de evolución. En algunas ocasiones presenta dolor, especialmente …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 14 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 14.
+- **Pregunta 121** · clave no verificable.
+  - Inicio: “Un niño de 7 años consulta por fiebre y compromiso del estado general, de 2 semanas de evolución, asociado a dolores óseos. Al examen destacan petequias en extremidades inferiores …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 885, pregunta 16 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 916, pregunta 16.
+- **Pregunta 122** · clave no verificable.
+  - Inicio: “Una niña de 5 años es traída por su madre, ya que presenta cefalea, fiebre hasta 38,5°C y vómitos. Al examen físico destaca rigidez de nuca esbozada, sin otros hallazgos de importa…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 887, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 918, pregunta 3.
+- **Pregunta 123** · clave no verificable.
+  - Inicio: “Un niño de 8 meses presenta fiebre hasta 38,6°C, sin otros síntomas. Al examen físico se observa en buenas condiciones generales, sin hallazgos patológicos. La conducta más adecuad…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 888, pregunta 11 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 919, pregunta 11.
+- **Pregunta 124** · clave no verificable; existe una copia activa (CL-1923): cotejar si incluye el recurso.
+  - Inicio: “Un niño de 13 años consulta por compromiso del estado general y fiebre alta, hasta 40°C, asociado a odinofagia. Al examen destaca faringe eritematosa, con exudado amigdalino blanco…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 888, pregunta 12 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 919, pregunta 12.
+- **Pregunta 125** · clave no verificable.
+  - Inicio: “Un niño de 3 años presenta cuadro de odinofagia, fiebre alta y tos irritativa escasa. Presenta convulsión tónico clónica en una oportunidad, de 2 minutos de duración. Habría presen…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 895, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 926, pregunta 3.
+- **Pregunta 126** · clave no verificable.
+  - Inicio: “Un niño de 6 años consulta por un cuadro de 7 días de evolución de decaimiento, rinorrea y tos seca, la que luego se hace productiva. En las últimas 48 horas se agrega fiebre hasta…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 903, pregunta 5 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 934, pregunta 5.
+- **Pregunta 127** · clave no verificable; existe una copia activa (CL-1920): cotejar si incluye el recurso.
+  - Inicio: “Un lactante de 11 meses, inicia cuadro de fiebre hasta 38,5°C e irritabilidad, sin otros síntomas. Al examen físico se ve de buen aspecto y sólo destaca faringe eritematosa, conges…”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 905, pregunta 15 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 936, pregunta 15.
+
+### [Pediatria_Exantemas_Guevara.docx](https://docs.google.com/document/d/1HowcpG0rANTSE63pwt0FZAEhV66fJKqO/edit?usp=drivesdk&ouid=118191845008411381713&rtpof=true&sd=true)
+
+- **Pregunta 47** · clave no verificable; existe una copia activa (CL-4728): cotejar si incluye el recurso.
+  - Inicio: “El mejor examen para evaluar el desarrollo de complicaciones y por tanto, el pronóstico de un paciente con enfermedad de Kawasaki es:”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 852, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 938, pregunta 3.
+- **Pregunta 48** · clave no verificable.
+  - Inicio: “Un paciente de 5 años, sin antecedentes de importancia presenta cuadro de 3 días de evolución de exantema petequial, asociado a sangramiento gingival al cepillarse los dientes. La …”
+  - Banco original: Guevara 100% Real, bloque impreso de Pediatría, página PDF 883, pregunta 3 / Guevara 100% Real, bloque impreso de Pediatría, página PDF 914, pregunta 3.
+
+## Otros pendientes de tandas previas
+
+- **Cardiologia_Fibrilacion_auricular_Guevara.docx, pregunta 16** · contiene imagen; necesita revisión visual.
+  - Inicio: “Un paciente hipertenso, de 65 años, consulta por palpitaciones que iniciaron hace 3 horas. Al examen físico está taquicárdico, por lo que se solicita un electrocardiograma que mues…”
+  - Banco original: Guevara 100% Real, Prueba Final 1, página PDF 30..
+  - Documento: https://drive.google.com/file/d/1nv9Zx1uy758NvCtE1aE7u0Zr3U8zw-kY/view.
+- **Cardiologia_Fibrilacion_auricular_Guevara.docx, pregunta 23** · contiene imagen; necesita revisión visual.
+  - Inicio: “35/37 Un paciente acude al servicio de urgencia, por palpitaciones, asociadas a disnea. Se realiza un electrocardiograma, que muestra lo siguiente: Fuente: www.analesdepediatría.or…”
+  - Banco original: Guevara 100% Real, Prueba Final USS Capítulo 1 con nota, página PDF 1053..
+  - Documento: https://drive.google.com/file/d/1nv9Zx1uy758NvCtE1aE7u0Zr3U8zw-kY/view.
+- **Resto_Cirugia_Guevara.docx, pregunta 81** · respuesta no identificada.
+  - Inicio: “¿Cuál de los siguientes cuadros clínicos es más sugerente de una embolia mesentérica?”
+  - Banco original: Guevara 100% Real, Cuestionario 8.3, página PDF 819..
+  - Documento: https://drive.google.com/file/d/1GTnNRB44bVa0Qm28bTUVhSP6qIMIvMWn/view.
+- **Resto_Cirugia_Guevara.docx, pregunta 84** · respuesta no identificada.
+  - Inicio: “Un paciente de 70 años ha presentado síncopes en 2 ocasiones, por lo que se solicita una ecocardiografía que demuestra una válvula aórtica con una estenosis severa por degeneración…”
+  - Banco original: Guevara 100% Real, Cuestionario 8.3, página PDF 822..
+  - Documento: https://drive.google.com/file/d/1GTnNRB44bVa0Qm28bTUVhSP6qIMIvMWn/view.
+- **Cirugia_Hepatobiliopancreatica_Guevara.docx, pregunta 3** · respuesta no identificada.
+  - Inicio: “¿Cuál es la presentación más habitual de la cirrosis biliar primaria?”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 5..
+  - Documento: https://drive.google.com/file/d/1TqBotz8HYsQ7jk1FIXy4dDAa9yi8WKlx/view.
+- **Cirugia_Hepatobiliopancreatica_Guevara.docx, pregunta 42** · respuesta no identificada.
+  - Inicio: “El tratamiento de elección de la pancreatitis aguda es:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 10..
+  - Documento: https://drive.google.com/file/d/1TqBotz8HYsQ7jk1FIXy4dDAa9yi8WKlx/view.
+- **Cirugia_Hepatobiliopancreatica_Guevara.docx, pregunta 92** · respuesta no identificada.
+  - Inicio: “Un paciente colecistectomizado presenta un cuadro de 5 horas de evolución de dolor abdominal intenso, tipo cólico, asociado a vómitos alimentarios. Al examen físico se constata aum…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 12..
+  - Documento: https://drive.google.com/file/d/1TqBotz8HYsQ7jk1FIXy4dDAa9yi8WKlx/view.
+- **Cirugia_Digestiva_alta_colorrectal_anorrectal_Guevara.docx, pregunta 89** · respuesta no identificada.
+  - Inicio: “Un paciente de 60 años consulta por disfagia alta, asociada a halitosis y regurgitación ocasional de gran cantidad de alimento, no ácido, algunas horas después de haber comido. Al …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 7..
+  - Documento: https://drive.google.com/file/d/1ZcFtKLvPdvkj9S2DxSneJi8ahL9HD4aJ/view.
+- **Cirugia_Digestiva_alta_colorrectal_anorrectal_Guevara.docx, pregunta 90** · respuesta no identificada.
+  - Inicio: “La disfagia ilógica es característica de:”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 17..
+  - Documento: https://drive.google.com/file/d/1ZcFtKLvPdvkj9S2DxSneJi8ahL9HD4aJ/view.
+- **Cirugia_Digestiva_alta_colorrectal_anorrectal_Guevara.docx, pregunta 91** · respuesta no identificada.
+  - Inicio: “Un paciente de 23 años consulta por pirosis y regurgitación ácida frecuente. Refiere además que despierta con disfonía y que ésta va cediendo a medida que pasa el día. La conducta …”
+  - Banco original: Libro de banco de preguntas Medicina Interna, GASTROENTEROLOGÍA, prueba 10, pregunta 20..
+  - Documento: https://drive.google.com/file/d/1ZcFtKLvPdvkj9S2DxSneJi8ahL9HD4aJ/view.
+- **Cirugia_Mama_cuello_torax_vascular_Guevara.docx, pregunta 125** · respuesta no identificada.
+  - Inicio: “Una paciente de 67 años presenta un accidente vascular encefálico, de tipo en embólico, razón por la cual se decide solicitar una ecografía carotidea, que demuestra una estenosis d…”
+  - Banco original: Guevara 100% Real, Cuestionario 8.1, página PDF 826..
+  - Documento: https://drive.google.com/file/d/1zZNQd6IhOy1nmDpLLEg8lI8GzZwn_Tm7/view.
+- **Anticoncepcion_Guevara.docx, pregunta 18** · alternativas incompletas o con formato irregular.
+  - Inicio: “Una paciente de 35 años presenta deseos de embarazo desde hace un año, sin embargo no lo ha conseguido, a pesar de mantener relaciones sexuales frecuentes con su marido, sin usar m…”
+  - Banco original: Libro de banco de preguntas Ginecología Obstetricia y Pediatría, Ginecología, prueba 10, pregunta 4..
+  - Documento: https://drive.google.com/file/d/15h36oC17L6dktuy2HHj2fLB6wpfIGAm9/view.
+- **Neurologia_Compromiso_de_conciencia_Guevara.docx, pregunta 18** · respuesta no identificada.
+  - Inicio: “Paciente de 75 años, sufre caída de 2 peldaños de la escalera, golpeándose la cabeza contra el suelo. No pierde la conciencia. Al examen se aprecia en Glasgow 15, sin signos neurol…”
+  - Banco original: Libro de banco de preguntas Medicina Interna, NEUROLOGÍA, prueba 1, pregunta 2..
+  - Documento: https://drive.google.com/file/d/1i67xIT69YPWreOw_Bo2HsEqnbrvyJYco/view.
+- **Neurologia_Restos_Guevara.docx, pregunta 151** · respuesta no identificada.
+  - Inicio: “Un paciente de 60 años presenta una hemiparesia braquiocrural derecha, que inició de manera súbita y que duró cerca de 20 minutos, mejorando antes de llegar al servicio de urgencia…”
+  - Banco original: Guevara 100% Real, Cuestionario Neurología 9.3, página PDF 577..
+  - Documento: https://drive.google.com/file/d/1Six7rqK3w2_4NHqnQicsWcxyPvrGajLJ/view.
+- **Neurologia_Restos_Guevara.docx, pregunta 177** · respuesta no identificada.
+  - Inicio: “La hemisección medular a nivel torácico se caracteriza por:”
+  - Banco original: Guevara 100% Real, Cuestionario Neurología 9.1, página PDF 589..
+  - Documento: https://drive.google.com/file/d/1Six7rqK3w2_4NHqnQicsWcxyPvrGajLJ/view.
+
+## Alcance
+
+No se incluyeron reportes creados localmente en una tablet: esos datos permanecen en ese dispositivo y no son accesibles desde el proyecto. Las preguntas deliberadamente omitidas por instrucción del usuario tampoco se cuentan como pendientes de importación.

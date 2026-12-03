@@ -1,0 +1,39 @@
+{
+  "source": "zombie-walk-v4-review.png",
+  "cell_size": [
+    384,
+    512
+  ],
+  "ground_y_exclusive": 491,
+  "vertical_offsets": [
+    0,
+    0,
+    0,
+    0,
+    23,
+    23,
+    23,
+    23
+  ],
+  "sole_bottoms_before": [
+    491,
+    491,
+    491,
+    491,
+    468,
+    468,
+    468,
+    468
+  ],
+  "sole_bottoms_after": [
+    491,
+    491,
+    491,
+    491,
+    491,
+    491,
+    491,
+    491
+  ],
+  "frame_duration_ms": 100
+}

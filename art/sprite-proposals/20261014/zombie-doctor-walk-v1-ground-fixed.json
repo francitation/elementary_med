@@ -1,0 +1,39 @@
+{
+  "source": "zombie-doctor-walk-v1.png",
+  "cell_size": [
+    384,
+    512
+  ],
+  "ground_y_exclusive": 492,
+  "vertical_offsets": [
+    0,
+    0,
+    0,
+    0,
+    12,
+    12,
+    12,
+    12
+  ],
+  "sole_bottoms_before": [
+    492,
+    492,
+    492,
+    492,
+    480,
+    480,
+    480,
+    480
+  ],
+  "sole_bottoms_after": [
+    492,
+    492,
+    492,
+    492,
+    492,
+    492,
+    492,
+    492
+  ],
+  "frame_duration_ms": 100
+}

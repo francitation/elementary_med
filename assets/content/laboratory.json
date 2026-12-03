@@ -1,0 +1,1991 @@
+{
+  "version": "2026.09.23-level-order.1",
+  "moduleId": "laboratory",
+  "preparedAt": "2026-09-18",
+  "sources": [
+    {
+      "id": "abim2026",
+      "title": "ABIM Laboratory Test Reference Ranges — January 2026",
+      "url": "https://www.abim.org/media/e2wdwdqu/laboratory-reference-ranges.pdf",
+      "accessedAt": "2026-09-18"
+    },
+    {
+      "id": "nice_ng126",
+      "title": "NICE NG126 — Ectopic pregnancy and miscarriage: diagnosis and initial management",
+      "url": "https://www.nice.org.uk/guidance/NG126/chapter/diagnosis-of-viable-intrauterine-pregnancy-and-of-tubal-ectopic-pregnancy",
+      "accessedAt": "2026-09-27"
+    },
+    {
+      "id": "nci_gtd",
+      "title": "National Cancer Institute — Gestational Trophoblastic Disease Treatment (PDQ)",
+      "url": "https://www.cancer.gov/types/gestational-trophoblastic/hp/gtd-treatment-pdq",
+      "accessedAt": "2026-09-27"
+    }
+  ],
+  "notes": "Intervalos educativos explícitos. Un resultado aislado no establece etiología ni indicación de tratamiento. Magnitud se expresa como múltiplos del límite superior, no gravedad clínica. Pendiente de revisión médica.",
+  "analytes": [
+    {
+      "id": "na",
+      "name": "Sodio",
+      "symbol": "Na",
+      "topic": "electrolitos",
+      "unit": "mEq/L",
+      "min": 135,
+      "max": 145,
+      "normal": [
+        140,
+        138,
+        142
+      ],
+      "low": [
+        128,
+        130,
+        132
+      ],
+      "high": [
+        150,
+        152,
+        148
+      ],
+      "lowLabel": "Hiponatremia",
+      "highLabel": "Hipernatremia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "k",
+      "name": "Potasio",
+      "symbol": "K",
+      "topic": "electrolitos",
+      "unit": "mEq/L",
+      "min": 3.5,
+      "max": 5,
+      "normal": [
+        4,
+        4.2,
+        4.8
+      ],
+      "low": [
+        2.8,
+        3,
+        3.2
+      ],
+      "high": [
+        6.5,
+        5.8,
+        6
+      ],
+      "lowLabel": "Hipokalemia",
+      "highLabel": "Hiperkalemia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "cl",
+      "name": "Cloro",
+      "symbol": "Cl",
+      "topic": "electrolitos",
+      "unit": "mEq/L",
+      "min": 98,
+      "max": 106,
+      "normal": [
+        100,
+        102,
+        104
+      ],
+      "low": [
+        90,
+        92,
+        95
+      ],
+      "high": [
+        110,
+        114,
+        118
+      ],
+      "lowLabel": "Hipocloremia",
+      "highLabel": "Hipercloremia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "ca",
+      "name": "Calcio total",
+      "symbol": "Ca",
+      "topic": "electrolitos",
+      "unit": "mg/dL",
+      "min": 8.6,
+      "max": 10.2,
+      "normal": [
+        9,
+        9.4,
+        9.8
+      ],
+      "low": [
+        7,
+        7.5,
+        8
+      ],
+      "high": [
+        11,
+        12,
+        13
+      ],
+      "lowLabel": "Hipocalcemia",
+      "highLabel": "Hipercalcemia",
+      "context": "Adulto · calcio total, albúmina normal"
+    },
+    {
+      "id": "mg",
+      "name": "Magnesio",
+      "symbol": "Mg",
+      "topic": "electrolitos",
+      "unit": "mg/dL",
+      "min": 1.6,
+      "max": 2.6,
+      "normal": [
+        1.8,
+        2,
+        2.3
+      ],
+      "low": [
+        1,
+        1.2,
+        1.4
+      ],
+      "high": [
+        3,
+        3.5,
+        4
+      ],
+      "lowLabel": "Hipomagnesemia",
+      "highLabel": "Hipermagnesemia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "p",
+      "name": "Fósforo",
+      "symbol": "P",
+      "topic": "electrolitos",
+      "unit": "mg/dL",
+      "min": 3,
+      "max": 4.5,
+      "normal": [
+        3,
+        3.5,
+        4
+      ],
+      "low": [
+        1.5,
+        1.8,
+        2
+      ],
+      "high": [
+        5,
+        5.5,
+        6
+      ],
+      "lowLabel": "Hipofosfatemia",
+      "highLabel": "Hiperfosfatemia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "hb",
+      "name": "Hemoglobina",
+      "symbol": "Hb",
+      "topic": "hemograma",
+      "unit": "g/dL",
+      "min": 14,
+      "max": 18,
+      "normal": [
+        15,
+        16,
+        17
+      ],
+      "low": [
+        7.5,
+        10,
+        11
+      ],
+      "high": [
+        19,
+        20,
+        21
+      ],
+      "lowLabel": "Anemia",
+      "highLabel": "Hemoglobina elevada",
+      "context": "Varón adulto · muestra sanguínea",
+      "female": {
+        "min": 12,
+        "max": 16
+      }
+    },
+    {
+      "id": "hct",
+      "name": "Hematocrito",
+      "symbol": "Hcto",
+      "topic": "hemograma",
+      "unit": "%",
+      "min": 42,
+      "max": 50,
+      "normal": [
+        44,
+        46,
+        48
+      ],
+      "low": [
+        25,
+        30,
+        35
+      ],
+      "high": [
+        54,
+        56,
+        60
+      ],
+      "lowLabel": "Hematocrito bajo",
+      "highLabel": "Hematocrito elevado",
+      "context": "Varón adulto · muestra sanguínea",
+      "female": {
+        "min": 37,
+        "max": 47
+      }
+    },
+    {
+      "id": "wbc",
+      "name": "Leucocitos",
+      "symbol": "Leucocitos",
+      "topic": "hemograma",
+      "unit": "/µL",
+      "min": 4000,
+      "max": 11000,
+      "normal": [
+        6000,
+        7000,
+        9000
+      ],
+      "low": [
+        2000,
+        2500,
+        3000
+      ],
+      "high": [
+        14000,
+        18000,
+        22000
+      ],
+      "lowLabel": "Leucopenia",
+      "highLabel": "Leucocitosis",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "plt",
+      "name": "Plaquetas",
+      "symbol": "Plaquetas",
+      "topic": "hemograma",
+      "unit": "/µL",
+      "min": 150000,
+      "max": 450000,
+      "normal": [
+        200000,
+        250000,
+        300000
+      ],
+      "low": [
+        50000,
+        80000,
+        100000
+      ],
+      "high": [
+        500000,
+        600000,
+        700000
+      ],
+      "lowLabel": "Trombocitopenia",
+      "highLabel": "Trombocitosis",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "mcv",
+      "name": "Volumen corpuscular medio",
+      "symbol": "VCM",
+      "topic": "hemograma",
+      "unit": "fL",
+      "min": 80,
+      "max": 98,
+      "normal": [
+        84,
+        88,
+        94
+      ],
+      "low": [
+        65,
+        70,
+        75
+      ],
+      "high": [
+        105,
+        110,
+        115
+      ],
+      "lowLabel": "Microcitosis",
+      "highLabel": "Macrocitosis",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "cr",
+      "name": "Creatinina",
+      "symbol": "Crea",
+      "topic": "renal",
+      "unit": "mg/dL",
+      "min": 0.7,
+      "max": 1.3,
+      "normal": [
+        0.8,
+        1,
+        1.2
+      ],
+      "low": [
+        0.4,
+        0.5,
+        0.6
+      ],
+      "high": [
+        2,
+        3,
+        4
+      ],
+      "lowLabel": "Creatinina baja",
+      "highLabel": "Creatinina elevada",
+      "context": "Varón adulto · muestra sanguínea"
+    },
+    {
+      "id": "bun",
+      "name": "Nitrógeno ureico",
+      "symbol": "BUN",
+      "topic": "renal",
+      "unit": "mg/dL",
+      "min": 8,
+      "max": 20,
+      "normal": [
+        10,
+        14,
+        18
+      ],
+      "low": [
+        4,
+        5,
+        6
+      ],
+      "high": [
+        30,
+        40,
+        50
+      ],
+      "lowLabel": "BUN bajo",
+      "highLabel": "BUN elevado",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "glu",
+      "name": "Glucosa en ayunas",
+      "symbol": "Glucosa",
+      "topic": "glucosa",
+      "unit": "mg/dL",
+      "min": 60,
+      "max": 99,
+      "normal": [
+        80,
+        85,
+        90
+      ],
+      "low": [
+        45,
+        55,
+        55,
+        58
+      ],
+      "high": [
+        140,
+        180,
+        220
+      ],
+      "lowLabel": "Hipoglucemia",
+      "highLabel": "Hiperglucemia",
+      "context": "Adulto · plasma en ayunas"
+    },
+    {
+      "id": "alt",
+      "name": "Alanina aminotransferasa",
+      "symbol": "ALT",
+      "topic": "hepatico",
+      "unit": "U/L",
+      "min": 10,
+      "max": 40,
+      "normal": [
+        20,
+        25,
+        30
+      ],
+      "low": [
+        5,
+        6,
+        8
+      ],
+      "high": [
+        80,
+        120,
+        200
+      ],
+      "lowLabel": "ALT bajo el intervalo",
+      "highLabel": "ALT elevada",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "ast",
+      "name": "Aspartato aminotransferasa",
+      "symbol": "AST",
+      "topic": "hepatico",
+      "unit": "U/L",
+      "min": 10,
+      "max": 40,
+      "normal": [
+        20,
+        25,
+        30
+      ],
+      "low": [
+        5,
+        6,
+        8
+      ],
+      "high": [
+        80,
+        120,
+        200
+      ],
+      "lowLabel": "AST bajo el intervalo",
+      "highLabel": "AST elevada",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "alp",
+      "name": "Fosfatasa alcalina",
+      "symbol": "FA",
+      "topic": "hepatico",
+      "unit": "U/L",
+      "min": 30,
+      "max": 120,
+      "normal": [
+        60,
+        80,
+        100
+      ],
+      "low": [
+        15,
+        20,
+        25
+      ],
+      "high": [
+        180,
+        240,
+        360
+      ],
+      "lowLabel": "FA bajo el intervalo",
+      "highLabel": "FA elevada",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "bili",
+      "name": "Bilirrubina total",
+      "symbol": "BT",
+      "topic": "hepatico",
+      "unit": "mg/dL",
+      "min": 0.3,
+      "max": 1,
+      "normal": [
+        0.5,
+        0.6,
+        0.8
+      ],
+      "low": [
+        0.1,
+        0.15,
+        0.2
+      ],
+      "high": [
+        2,
+        3,
+        4
+      ],
+      "lowLabel": "Bilirrubina bajo el intervalo",
+      "highLabel": "Hiperbilirrubinemia",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "alb",
+      "name": "Albúmina",
+      "symbol": "Albúmina",
+      "topic": "hepatico",
+      "unit": "g/dL",
+      "min": 3.5,
+      "max": 5.5,
+      "normal": [
+        4,
+        4.5,
+        5
+      ],
+      "low": [
+        2,
+        2.5,
+        3
+      ],
+      "high": [
+        6,
+        6.5,
+        7
+      ],
+      "lowLabel": "Hipoalbuminemia",
+      "highLabel": "Albúmina elevada",
+      "context": "Adulto · muestra sanguínea"
+    },
+    {
+      "id": "prot",
+      "name": "Proteínas totales",
+      "symbol": "Proteínas",
+      "topic": "hepatico",
+      "unit": "g/dL",
+      "min": 5.5,
+      "max": 9,
+      "normal": [
+        6.5,
+        7,
+        7.5
+      ],
+      "low": [
+        4,
+        4.5,
+        5
+      ],
+      "high": [
+        10,
+        11,
+        12
+      ],
+      "lowLabel": "Proteínas totales bajas",
+      "highLabel": "Proteínas totales elevadas",
+      "context": "Adulto · muestra sanguínea"
+    }
+  ],
+  "templates": [
+    {
+      "id": "na_normal",
+      "analyte": "na",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "na_abnormal",
+      "analyte": "na",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "na_low",
+      "analyte": "na",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "na_high",
+      "analyte": "na",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "k_normal",
+      "analyte": "k",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "k_abnormal",
+      "analyte": "k",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "k_low",
+      "analyte": "k",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "k_high",
+      "analyte": "k",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cl_normal",
+      "analyte": "cl",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cl_abnormal",
+      "analyte": "cl",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cl_low",
+      "analyte": "cl",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cl_high",
+      "analyte": "cl",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_normal",
+      "analyte": "ca",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_abnormal",
+      "analyte": "ca",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_low",
+      "analyte": "ca",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_high",
+      "analyte": "ca",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mg_normal",
+      "analyte": "mg",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mg_abnormal",
+      "analyte": "mg",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mg_low",
+      "analyte": "mg",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mg_high",
+      "analyte": "mg",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "p_normal",
+      "analyte": "p",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "p_abnormal",
+      "analyte": "p",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "p_low",
+      "analyte": "p",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "p_high",
+      "analyte": "p",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_normal",
+      "analyte": "hb",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_abnormal",
+      "analyte": "hb",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_low",
+      "analyte": "hb",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_high",
+      "analyte": "hb",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hct_normal",
+      "analyte": "hct",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hct_abnormal",
+      "analyte": "hct",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hct_low",
+      "analyte": "hct",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hct_high",
+      "analyte": "hct",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_normal",
+      "analyte": "wbc",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_abnormal",
+      "analyte": "wbc",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_low",
+      "analyte": "wbc",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_high",
+      "analyte": "wbc",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "plt_normal",
+      "analyte": "plt",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "plt_abnormal",
+      "analyte": "plt",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "plt_low",
+      "analyte": "plt",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "plt_high",
+      "analyte": "plt",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mcv_normal",
+      "analyte": "mcv",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mcv_abnormal",
+      "analyte": "mcv",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mcv_low",
+      "analyte": "mcv",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "mcv_high",
+      "analyte": "mcv",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_normal",
+      "analyte": "cr",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_abnormal",
+      "analyte": "cr",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_low",
+      "analyte": "cr",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_high",
+      "analyte": "cr",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bun_normal",
+      "analyte": "bun",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bun_abnormal",
+      "analyte": "bun",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bun_low",
+      "analyte": "bun",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bun_high",
+      "analyte": "bun",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "glu_normal",
+      "analyte": "glu",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "glu_abnormal",
+      "analyte": "glu",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "glu_low",
+      "analyte": "glu",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "glu_high",
+      "analyte": "glu",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_normal",
+      "analyte": "alt",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_abnormal",
+      "analyte": "alt",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_low",
+      "analyte": "alt",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_high",
+      "analyte": "alt",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_normal",
+      "analyte": "ast",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_abnormal",
+      "analyte": "ast",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_low",
+      "analyte": "ast",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_high",
+      "analyte": "ast",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_normal",
+      "analyte": "alp",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_abnormal",
+      "analyte": "alp",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_low",
+      "analyte": "alp",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_high",
+      "analyte": "alp",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_normal",
+      "analyte": "bili",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_abnormal",
+      "analyte": "bili",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_low",
+      "analyte": "bili",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_high",
+      "analyte": "bili",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alb_normal",
+      "analyte": "alb",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alb_abnormal",
+      "analyte": "alb",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alb_low",
+      "analyte": "alb",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alb_high",
+      "analyte": "alb",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "prot_normal",
+      "analyte": "prot",
+      "kind": "recognition",
+      "band": "normal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "prot_abnormal",
+      "analyte": "prot",
+      "kind": "recognition",
+      "band": "abnormal",
+      "level": 3,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "prot_low",
+      "analyte": "prot",
+      "kind": "identify",
+      "band": "low",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "prot_high",
+      "analyte": "prot",
+      "kind": "identify",
+      "band": "high",
+      "level": 1,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_multiple_2",
+      "analyte": "alt",
+      "kind": "multiple",
+      "factor": 2,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_multiple_4",
+      "analyte": "alt",
+      "kind": "multiple",
+      "factor": 4,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_multiple_2",
+      "analyte": "ast",
+      "kind": "multiple",
+      "factor": 2,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ast_multiple_4",
+      "analyte": "ast",
+      "kind": "multiple",
+      "factor": 4,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_multiple_2",
+      "analyte": "alp",
+      "kind": "multiple",
+      "factor": 2,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alp_multiple_4",
+      "analyte": "alp",
+      "kind": "multiple",
+      "factor": 4,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_multiple_2",
+      "analyte": "bili",
+      "kind": "multiple",
+      "factor": 2,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "bili_multiple_4",
+      "analyte": "bili",
+      "kind": "multiple",
+      "factor": 4,
+      "level": 2,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "na_k_low",
+      "analyte": "na",
+      "second": "k",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "na_k_high",
+      "analyte": "na",
+      "second": "k",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_mg_low",
+      "analyte": "ca",
+      "second": "mg",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "ca_mg_high",
+      "analyte": "ca",
+      "second": "mg",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_mcv_low",
+      "analyte": "hb",
+      "second": "mcv",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "hb_mcv_high",
+      "analyte": "hb",
+      "second": "mcv",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_plt_low",
+      "analyte": "wbc",
+      "second": "plt",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "wbc_plt_high",
+      "analyte": "wbc",
+      "second": "plt",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_bun_low",
+      "analyte": "cr",
+      "second": "bun",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "cr_bun_high",
+      "analyte": "cr",
+      "second": "bun",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_alp_low",
+      "analyte": "alt",
+      "second": "alp",
+      "kind": "pattern",
+      "band": "low",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    },
+    {
+      "id": "alt_alp_high",
+      "analyte": "alt",
+      "second": "alp",
+      "kind": "pattern",
+      "band": "high",
+      "level": 4,
+      "status": "approved",
+      "reviewedAt": "2026-09-21",
+      "reviewer": "Propietario del proyecto",
+      "sourceIds": [
+        "abim2026"
+      ],
+      "version": 3
+    }
+  ]
+}

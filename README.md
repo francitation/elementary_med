@@ -18,6 +18,18 @@ flutter test
 
 En otro equipo basta instalar Flutter estable y Android Studio/SDK, usar los comandos anteriores sin cargar `env.ps1` y aceptar las licencias Android. `tool/env.ps1` es una comodidad para las herramientas instaladas en este equipo, no una dependencia de la aplicación.
 
+## Ver la app mientras se trabaja
+
+```powershell
+./tool/preview.ps1
+```
+
+Abre el emulador `elementary_phone` (si no está abierto) y corre la app con el banco de vista previa. En esa terminal: `r` aplica los cambios al instante, `R` reinicia la app y `q` sale. El emulador y su imagen están en `.tools/` (crearlos de nuevo: `sdkmanager "emulator" "system-images;android-36;google_apis;x86_64"` y `avdmanager create avd -n elementary_phone -k "system-images;android-36;google_apis;x86_64" -d pixel_4`).
+
+Captura de lo que muestra el emulador: `cmd /c ".tools\android-sdk\platform-tools\adb.exe exec-out screencap -p > build\qa\emulador.png"`.
+
+Para revisar pantallas sin abrir el emulador, `flutter test test/ui_test.dart` guarda capturas de teléfono y tablet en `build/qa/`.
+
 ## Probar el APK de vista previa
 
 ```powershell

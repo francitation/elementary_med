@@ -24,6 +24,8 @@ dependency_overrides:
     path: third_party/path_provider_android
 flutter:
   uses-material-design: true
+  shaders:
+    - shaders/backdrop.frag
   assets:
     - assets/content/laboratory.json
     - assets/content/laboratory_pagana.json

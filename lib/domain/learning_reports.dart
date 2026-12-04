@@ -40,7 +40,8 @@ class ClinicalLearningReport {
 
   Map<String, String> toSharePayload() => {
     'json': const JsonEncoder.withIndent('  ').convert(toJson()),
-    'markdown': '${toMarkdown()}\n\n'
+    'markdown':
+        '${toMarkdown()}\n\n'
         '## Solicitud de análisis\n'
         'Analiza mi rendimiento de Elementary•med. Identifica fortalezas, '
         'errores recurrentes y prioridades de repaso para el EUNACOM. '

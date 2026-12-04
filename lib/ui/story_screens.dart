@@ -9,6 +9,7 @@ import '../domain/story_mode.dart';
 import 'practice.dart';
 import 'theme.dart';
 import 'story_hero_sprites.dart';
+import 'shell.dart' show settlePendingSession;
 
 class StorySprite extends StatefulWidget {
   final String asset;
@@ -298,6 +299,87 @@ String storyTimeLabel(int milliseconds) => (milliseconds / 1000)
     .toStringAsFixed(milliseconds % 1000 == 0 ? 0 : 1)
     .replaceAll('.', ',');
 
+/// Enters a battle through an iris that opens from the stage marker, with a
+/// warm rim on its edge; popping closes it back onto the map.
+Route<void> storyBattleRoute(Offset origin) => PageRouteBuilder<void>(
+  transitionDuration: const Duration(milliseconds: 640),
+  reverseTransitionDuration: const Duration(milliseconds: 420),
+  pageBuilder: (_, _, _) => const PracticeScreen(),
+  transitionsBuilder: (context, animation, _, child) {
+    final t = CurvedAnimation(
+      parent: animation,
+      curve: Curves.easeInOutCubic,
+      reverseCurve: Curves.easeInCubic,
+    );
+    return AnimatedBuilder(
+      animation: t,
+      child: child,
+      builder: (context, child) {
+        if (t.value >= 1) return child!;
+        final size = MediaQuery.sizeOf(context);
+        final reach = [
+          Offset.zero,
+          Offset(size.width, 0),
+          Offset(0, size.height),
+          Offset(size.width, size.height),
+        ].map((corner) => (corner - origin).distance).reduce(math.max);
+        // Starts at the marker's own size so the circle seems to open up.
+        final radius = ui.lerpDouble(28, reach, t.value)!;
+        return CustomPaint(
+          foregroundPainter: _IrisRimPainter(origin, radius, 1 - t.value),
+          child: ClipPath(clipper: _IrisClipper(origin, radius), child: child),
+        );
+      },
+    );
+  },
+);
+
+class _IrisClipper extends CustomClipper<Path> {
+  const _IrisClipper(this.center, this.radius);
+  final Offset center;
+  final double radius;
+
+  @override
+  Path getClip(Size size) =>
+      Path()..addOval(Rect.fromCircle(center: center, radius: radius));
+
+  @override
+  bool shouldReclip(_IrisClipper old) =>
+      old.center != center || old.radius != radius;
+}
+
+class _IrisRimPainter extends CustomPainter {
+  const _IrisRimPainter(this.center, this.radius, this.strength);
+  final Offset center;
+  final double radius, strength;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (strength <= 0) return;
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 10
+        ..color = FlowColors.amber.withValues(alpha: .45 * strength)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+    );
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2
+        ..color = Colors.white.withValues(alpha: .7 * strength),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_IrisRimPainter old) =>
+      old.radius != radius || old.strength != strength;
+}
+
 class StoryMapScreen extends ConsumerStatefulWidget {
   const StoryMapScreen({super.key});
 
@@ -310,6 +392,16 @@ class _StoryMapScreenState extends ConsumerState<StoryMapScreen> {
   final ScrollController _verticalScroll = ScrollController();
   StoryStageDefinition? _selected;
   String? _centeredScene;
+  // The selected stage's circle: the battle opens from there.
+  final GlobalKey _stageAnchor = GlobalKey();
+
+  Route<void> _battleRoute() {
+    final box = _stageAnchor.currentContext?.findRenderObject() as RenderBox?;
+    if (box == null || !box.hasSize || FlowMotion.reduced(context)) {
+      return flowRoute(context, (_) => const PracticeScreen());
+    }
+    return storyBattleRoute(box.localToGlobal(box.size.center(Offset.zero)));
+  }
 
   @override
   void dispose() {
@@ -420,21 +512,24 @@ class _StoryMapScreenState extends ConsumerState<StoryMapScreen> {
       ),
     ]);
     final active = c.session;
-    if (active != null && !active.completed) {
-      c.resume();
-      if (mounted) {
-        await Navigator.of(
-          context,
-        ).push(MaterialPageRoute(builder: (_) => const PracticeScreen()));
+    if (!mounted) return;
+    if (active != null && !active.completed && active.purpose != 'story') {
+      // Another activity is pending: continue it or close it first.
+      if (!await settlePendingSession(
+        context,
+        c,
+        moduleId: 'story',
+        mode: 'zombie',
+      )) {
+        return;
       }
+    } else if (active != null && !active.completed) {
+      c.resume();
+      if (mounted) await Navigator.of(context).push(_battleRoute());
       return;
     }
     final ok = await c.tryStartStoryStage(stage);
-    if (ok && mounted) {
-      await Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => const PracticeScreen()));
-    }
+    if (ok && mounted) await Navigator.of(context).push(_battleRoute());
   }
 
   @override
@@ -450,7 +545,6 @@ class _StoryMapScreenState extends ConsumerState<StoryMapScreen> {
         builder: (context) => Scaffold(
           appBar: AppBar(
             title: Text('${world.title} · ${world.subtitle}'),
-            backgroundColor: nightCanvas,
             foregroundColor: nightText,
           ),
           body: SafeArea(
@@ -533,6 +627,9 @@ class _StoryMapScreenState extends ConsumerState<StoryMapScreen> {
                                               stage.playable &&
                                               _unlocked(c, stage),
                                           selected: stage.id == selected.id,
+                                          anchor: stage.id == selected.id
+                                              ? _stageAnchor
+                                              : null,
                                           left:
                                               scene.node(stage.number).dx - 26,
                                           top: scene.node(stage.number).dy - 46,
@@ -568,46 +665,94 @@ class _StoryMapScreenState extends ConsumerState<StoryMapScreen> {
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-                      decoration: const BoxDecoration(
-                        color: nightSurface,
-                        border: Border(top: BorderSide(color: nightBorder)),
+                      padding: const EdgeInsets.fromLTRB(20, 16, 16, 18),
+                      decoration: BoxDecoration(
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF2A1D3A), FlowColors.deep],
+                        ),
+                        border: Border(
+                          top: BorderSide(
+                            color: FlowColors.peach.withValues(alpha: .35),
+                          ),
+                        ),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x88000000),
+                            blurRadius: 24,
+                            offset: Offset(0, -6),
+                          ),
+                        ],
                       ),
                       child: Row(
                         children: [
                           Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Text(
-                                  'Etapa ${selected.number} · ${selected.title}',
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(fontWeight: FontWeight.w800),
+                            child: AnimatedSwitcher(
+                              duration: FlowMotion.of(
+                                context,
+                                FlowMotion.standard,
+                              ),
+                              transitionBuilder: (child, a) => FadeTransition(
+                                opacity: a,
+                                child: SlideTransition(
+                                  position: Tween(
+                                    begin: const Offset(0, .12),
+                                    end: Offset.zero,
+                                  ).animate(a),
+                                  child: child,
                                 ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  c.session?.purpose == 'story' &&
-                                          c.session?.completed == false
-                                      ? 'Partida en curso · ${c.session!.attempts.length} respuestas'
-                                      : progress == null
-                                      ? selected.description
-                                      : 'Mejor resultado · ${progress.bestStars} ${progress.bestStars == 1 ? 'estrella' : 'estrellas'}',
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                const SizedBox(height: 3),
-                                Text(
-                                  '♡ 3 vidas · meta ≤${storyTimeLabel(selected.responseTargetMs)} s · ${selected.waveSize} zombies',
-                                  style: Theme.of(
-                                    context,
-                                  ).textTheme.labelMedium?.copyWith(color: sun),
-                                  maxLines: 1,
-                                ),
-                              ],
+                              ),
+                              child: Column(
+                                key: ValueKey(selected.id),
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  FlowEyebrow(
+                                    'Etapa ${selected.number}',
+                                    color: FlowColors.peach,
+                                  ),
+                                  const SizedBox(height: 4),
+                                  Text(selected.title, style: FlowType.title),
+                                  const SizedBox(height: 3),
+                                  Text(
+                                    c.session?.purpose == 'story' &&
+                                            c.session?.completed == false
+                                        ? 'Partida en curso · ${c.session!.attempts.length} respuestas'
+                                        : progress == null
+                                        ? selected.description
+                                        : 'Mejor resultado · ${progress.bestStars} ${progress.bestStars == 1 ? 'estrella' : 'estrellas'}',
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: FlowType.body,
+                                  ),
+                                  const SizedBox(height: FlowSpace.sm),
+                                  Wrap(
+                                    spacing: 6,
+                                    runSpacing: 6,
+                                    children: [
+                                      const FlowChip(
+                                        '3 vidas',
+                                        icon: Icons.favorite_rounded,
+                                        color: FlowColors.salmon,
+                                      ),
+                                      FlowChip(
+                                        'meta ≤${storyTimeLabel(selected.responseTargetMs)} s',
+                                        icon: Icons.timer_outlined,
+                                        color: FlowColors.amber,
+                                      ),
+                                      FlowChip(
+                                        '${selected.waveSize} zombies',
+                                        icon: Icons.groups_rounded,
+                                        color: FlowColors.peach,
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
-                          const SizedBox(width: AppSpace.sm),
+                          const SizedBox(width: AppSpace.md),
                           FilledButton(
                             onPressed:
                                 selected.playable && _unlocked(c, selected)
@@ -638,6 +783,7 @@ class _StageMarker extends StatelessWidget {
   final StoryStageDefinition stage;
   final int stars;
   final bool unlocked, selected;
+  final GlobalKey? anchor;
   final double left, top;
   final VoidCallback onTap;
   const _StageMarker({
@@ -645,6 +791,7 @@ class _StageMarker extends StatelessWidget {
     required this.stars,
     required this.unlocked,
     required this.selected,
+    this.anchor,
     required this.left,
     required this.top,
     required this.onTap,
@@ -663,8 +810,14 @@ class _StageMarker extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SizedBox(
+          Container(
             height: 20,
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            // A dark pill keeps the stars legible over bright scenery.
+            decoration: BoxDecoration(
+              color: const Color(0xB30A1834),
+              borderRadius: BorderRadius.circular(10),
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: List.generate(
@@ -674,7 +827,7 @@ class _StageMarker extends StatelessWidget {
                   children: [
                     const Icon(
                       Icons.star_rounded,
-                      size: 20,
+                      size: 18,
                       color: Color(0xFF4A3B23),
                       shadows: [
                         Shadow(
@@ -686,45 +839,73 @@ class _StageMarker extends StatelessWidget {
                     ),
                     Icon(
                       Icons.star_rounded,
-                      size: 15.5,
-                      color: i < stars ? sun : const Color(0xFFD9DEE3),
+                      size: 14,
+                      color: i < stars ? sun : const Color(0xFFB4C0D6),
                     ),
                   ],
                 ),
               ),
             ),
           ),
-          Material(
-            color: selected
-                ? sun
-                : unlocked
-                ? frenchBlue
-                : Colors.blueGrey.shade500,
-            shape: CircleBorder(
-              side: BorderSide(color: Colors.white, width: selected ? 3 : 2),
-            ),
-            elevation: selected ? 8 : 3,
-            child: InkWell(
-              onTap: onTap,
-              customBorder: const CircleBorder(),
-              child: SizedBox(
-                width: 52,
-                height: 52,
-                child: Center(
-                  child: unlocked
-                      ? Text(
-                          '${stage.number}',
-                          style: TextStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w900,
-                            color: selected ? nightCanvas : Colors.white,
+          AnimatedScale(
+            scale: selected ? 1.12 : 1,
+            duration: FlowMotion.of(context, FlowMotion.emphasized),
+            curve: FlowMotion.settle,
+            child: Container(
+              key: anchor,
+              width: 54,
+              height: 54,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: LinearGradient(
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                  colors: selected
+                      ? const [FlowColors.amber, FlowColors.salmon]
+                      : unlocked
+                      ? const [FlowColors.ice, FlowColors.blue]
+                      : const [Color(0xFF7D879B), Color(0xFF4B5468)],
+                ),
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: selected ? 1 : .85),
+                  width: selected ? 3 : 2,
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: (selected ? FlowColors.amber : Colors.black)
+                        .withValues(alpha: selected ? .55 : .45),
+                    blurRadius: selected ? 18 : 8,
+                    offset: const Offset(0, 3),
+                  ),
+                ],
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                child: InkWell(
+                  enableFeedback: false,
+                  onTap: () {
+                    FlowHaptics.select();
+                    onTap();
+                  },
+                  customBorder: const CircleBorder(),
+                  child: Center(
+                    child: unlocked
+                        ? Text(
+                            '${stage.number}',
+                            style: TextStyle(
+                              fontSize: 21,
+                              fontWeight: FontWeight.w900,
+                              color: selected
+                                  ? const Color(0xFF2A1220)
+                                  : FlowColors.abyss,
+                            ),
+                          )
+                        : const Icon(
+                            Icons.lock_rounded,
+                            size: 21,
+                            color: Colors.white,
                           ),
-                        )
-                      : const Icon(
-                          Icons.lock_rounded,
-                          size: 21,
-                          color: Colors.white,
-                        ),
+                  ),
                 ),
               ),
             ),
@@ -1134,7 +1315,6 @@ class StoryResultScreen extends ConsumerWidget {
         builder: (context) => Scaffold(
           appBar: AppBar(
             title: const Text('Resultado de etapa'),
-            backgroundColor: nightCanvas,
             foregroundColor: nightText,
           ),
           body: SafeArea(
@@ -1144,90 +1324,130 @@ class StoryResultScreen extends ConsumerWidget {
                 child: ListView(
                   padding: const EdgeInsets.all(AppSpace.lg),
                   children: [
-                    Align(
-                      alignment: Alignment.center,
-                      child: StorySprite(
-                        asset: StoryHeroSprites.asset,
-                        columns: 8,
-                        rows: 3,
-                        frame: 0,
-                        size: 100,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Etapa ${stage.number} · ${stage.title}',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall
-                          ?.copyWith(fontWeight: FontWeight.w900),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(
-                      cleared
-                          ? 'Oleada eliminada'
-                          : 'La oleada te superó; vuelve a intentarlo',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.titleMedium,
-                    ),
-                    const SizedBox(height: AppSpace.lg),
-                    Panel(
-                      color: nightElevated,
-                      child: Column(
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: List.generate(
-                              3,
-                              (i) => Icon(
-                                Icons.star_rounded,
-                                size: 38,
-                                color: i < stars
-                                    ? sun
-                                    : nightMuted.withValues(alpha: .3),
+                    FlowReveal(
+                      child: FlowSurface(
+                        level: FlowLevel.hero,
+                        glow: cleared ? FlowColors.amber : FlowColors.violet,
+                        tint: Color.lerp(
+                          FlowColors.deep,
+                          cleared ? FlowColors.amber : FlowColors.plum,
+                          cleared ? .1 : .3,
+                        ),
+                        padding: const EdgeInsets.fromLTRB(
+                          FlowSpace.xl,
+                          FlowSpace.lg,
+                          FlowSpace.xl,
+                          FlowSpace.xl,
+                        ),
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: 118,
+                              child: Stack(
+                                alignment: Alignment.bottomCenter,
+                                children: [
+                                  // A patch of warm light for her to stand on.
+                                  Container(
+                                    width: 150,
+                                    height: 26,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(80),
+                                      gradient: RadialGradient(
+                                        colors: [
+                                          FlowColors.amber.withValues(
+                                            alpha: cleared ? .3 : .14,
+                                          ),
+                                          FlowColors.amber.withValues(alpha: 0),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
+                                  Positioned(
+                                    bottom: 4,
+                                    child: StorySprite(
+                                      asset: StoryHeroSprites.asset,
+                                      columns: 8,
+                                      rows: 3,
+                                      frame: 0,
+                                      size: 104,
+                                    ),
+                                  ),
+                                ],
                               ),
                             ),
-                          ),
-                          const SizedBox(height: 8),
-                          Text(
-                            stars == 0 && cleared
-                                ? 'Oleada superada; falta precisión para avanzar'
-                                : stars > 0
-                                ? 'Mejor marca: $best ${best == 1 ? 'estrella' : 'estrellas'}'
-                                : 'Sin estrellas esta vez',
-                            textAlign: TextAlign.center,
-                            style: Theme.of(context).textTheme.titleMedium
-                                ?.copyWith(fontWeight: FontWeight.w800),
-                          ),
-                        ],
+                            const SizedBox(height: FlowSpace.md),
+                            FlowEyebrow(
+                              'Etapa ${stage.number}',
+                              color: FlowColors.peach,
+                            ),
+                            const SizedBox(height: FlowSpace.xs),
+                            Text(
+                              stage.title,
+                              textAlign: TextAlign.center,
+                              style: FlowType.headline.copyWith(fontSize: 26),
+                            ),
+                            const SizedBox(height: FlowSpace.xs),
+                            Text(
+                              cleared
+                                  ? 'Oleada eliminada'
+                                  : 'La oleada te superó; vuelve a intentarlo',
+                              textAlign: TextAlign.center,
+                              style: FlowType.body,
+                            ),
+                            const SizedBox(height: FlowSpace.xl),
+                            _StarReveal(stars: stars),
+                            const SizedBox(height: FlowSpace.md),
+                            Text(
+                              stars == 0 && cleared
+                                  ? 'Oleada superada; falta precisión para avanzar'
+                                  : stars > 0
+                                  ? 'Mejor marca: $best ${best == 1 ? 'estrella' : 'estrellas'}'
+                                  : 'Sin estrellas esta vez',
+                              textAlign: TextAlign.center,
+                              style: FlowType.title.copyWith(fontSize: 15),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    const SizedBox(height: 12),
-                    Panel(
-                      child: Wrap(
-                        alignment: WrapAlignment.spaceAround,
-                        runSpacing: 16,
-                        children: [
-                          _StoryStat(
-                            '${session.correct}/${session.attempts.length}',
-                            'aciertos',
-                          ),
-                          _StoryStat(
-                            '${session.attempts.isEmpty ? 0 : (session.correct * 100 / session.attempts.length).round()}%',
-                            'precisión',
-                          ),
-                          _StoryStat('${session.sessionScore}', 'score'),
-                          _StoryStat(
-                            '$fastCorrect/${session.correct}',
-                            'dentro de meta',
-                          ),
-                        ],
+                    const SizedBox(height: FlowSpace.md),
+                    FlowReveal(
+                      index: 1,
+                      child: Panel(
+                        child: FlowStatGrid(
+                          children: [
+                            FlowFigure(
+                              value:
+                                  '${session.correct}/${session.attempts.length}',
+                              label: 'aciertos',
+                              size: 28,
+                            ),
+                            FlowFigure(
+                              value:
+                                  '${session.attempts.isEmpty ? 0 : (session.correct * 100 / session.attempts.length).round()}%',
+                              label: 'precisión',
+                              size: 28,
+                            ),
+                            FlowFigure(
+                              value: flowNumber(session.sessionScore),
+                              label: 'score',
+                              size: 28,
+                              color: FlowColors.amber,
+                            ),
+                            FlowFigure(
+                              value: '$fastCorrect/${session.correct}',
+                              label: 'dentro de meta',
+                              size: 28,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                     if (mistakes.isNotEmpty) ...[
                       const SizedBox(height: AppSpace.lg),
-                      Text(
+                      const Text(
                         'Repasa antes de volver',
-                        style: Theme.of(context).textTheme.titleLarge,
+                        style: FlowType.title,
                       ),
                       const SizedBox(height: 8),
                       for (final attempt in mistakes)
@@ -1283,23 +1503,123 @@ class StoryResultScreen extends ConsumerWidget {
   }
 }
 
-class _StoryStat extends StatelessWidget {
-  final String value, label;
-  const _StoryStat(this.value, this.label);
+/// Three stars that pop in one after another; earned ones are gold and lit.
+class _StarReveal extends StatefulWidget {
+  const _StarReveal({required this.stars});
+  final int stars;
+
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: 118,
-    child: Column(
+  State<_StarReveal> createState() => _StarRevealState();
+}
+
+class _StarRevealState extends State<_StarReveal>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1100),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (FlowMotion.reduced(context)) {
+      _c.value = 1;
+    } else if (!_c.isAnimating && _c.value == 0) {
+      _c.forward();
+      if (widget.stars > 0) {
+        Future.delayed(const Duration(milliseconds: 380), FlowHaptics.success);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: '${widget.stars} de 3 estrellas',
+    excludeSemantics: true,
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Text(
-          value,
-          style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w900,
-            color: sun,
+        for (var i = 0; i < 3; i++)
+          AnimatedBuilder(
+            animation: _c,
+            builder: (context, _) {
+              final t = FlowMotion.settle.transform(
+                Interval(i * .2, .5 + i * .2).transform(_c.value),
+              );
+              final earned = i < widget.stars;
+              // The middle star sits a little higher and larger.
+              final big = i == 1;
+              return Transform.translate(
+                offset: Offset(0, big ? -8 : 0),
+                child: Transform.scale(
+                  scale: (.4 + .6 * t).clamp(0.0, 1.3),
+                  child: Opacity(
+                    opacity: t.clamp(0.0, 1.0),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                      child: _Star(earned: earned, size: big ? 58 : 46),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
-        ),
-        Text(label, textAlign: TextAlign.center),
       ],
     ),
   );
+}
+
+class _Star extends StatelessWidget {
+  const _Star({required this.earned, required this.size});
+  final bool earned;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!earned) {
+      // An empty slot: a faint fill with a visible outline.
+      return Stack(
+        alignment: Alignment.center,
+        children: [
+          Icon(
+            Icons.star_rounded,
+            size: size,
+            color: Colors.white.withValues(alpha: .07),
+          ),
+          Icon(
+            Icons.star_border_rounded,
+            size: size,
+            color: FlowColors.ice.withValues(alpha: .3),
+          ),
+        ],
+      );
+    }
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: [
+          BoxShadow(
+            color: FlowColors.amber.withValues(alpha: .35),
+            blurRadius: size * .5,
+            spreadRadius: -size * .18,
+          ),
+        ],
+      ),
+      child: ShaderMask(
+        blendMode: BlendMode.srcIn,
+        shaderCallback: (rect) => const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFFFE89A), FlowColors.amber, FlowColors.peach],
+        ).createShader(rect),
+        child: Icon(Icons.star_rounded, size: size),
+      ),
+    );
+  }
 }

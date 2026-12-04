@@ -10,6 +10,7 @@ import '../domain/learning_levels.dart';
 import '../domain/clinical_priority.dart';
 import '../domain/clinical_mastery.dart';
 import '../domain/story_mode.dart';
+import 'flow_answer.dart';
 import 'theme.dart';
 import 'zombie_lane.dart';
 import 'shell.dart';
@@ -35,6 +36,8 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
   String? rangeQuestionId;
   String? visibleQuestionId;
   QuestionInk? _questionInk;
+  // Attempts already acknowledged with haptics; null until the first build.
+  int? _hapticAttempts;
   String? _inkQuestionId;
   bool _keepInkActive = false;
   static const _audio = MethodChannel('elementary/practice_audio');
@@ -242,6 +245,12 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
     }
   }
 
+  /// Long option sets read a step smaller so more of them fit at once.
+  TextStyle _answerStyle(Question q) =>
+      q.options.fold<int>(0, (sum, o) => sum + o.length) > 260
+      ? AppType.answer.copyWith(fontSize: 14, height: 1.25)
+      : AppType.answer;
+
   Widget _answerButton(StudyController c, String value, int index) {
     final session = c.session;
     final clinicalFeedback =
@@ -255,82 +264,19 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
         clinicalFeedback &&
         session.attempts.last.selectedOptions.contains(value) &&
         !isCorrect;
-    final feedbackColor = isCorrect
-        ? successBright
-        : isChosenIncorrectly
-        ? errorCoral
-        : nightBorderStrong;
-    final button = OutlinedButton(
-      key: ValueKey('answer-$index'),
-      style: OutlinedButton.styleFrom(
-        backgroundColor: isCorrect
-            ? successBright.withValues(alpha: .12)
-            : isChosenIncorrectly
-            ? errorCoral.withValues(alpha: .12)
-            : nightElevated,
-        foregroundColor: nightText,
-        side: BorderSide(
-          color: feedbackColor,
-          width: isCorrect || isChosenIncorrectly ? 1.5 : 1,
-        ),
-        minimumSize: const Size(48, 48),
-        padding: const EdgeInsets.symmetric(
-          horizontal: AppSpace.md,
-          vertical: AppSpace.sm,
-        ),
-        alignment: Alignment.centerLeft,
-      ),
+    final button = FlowAnswerTile(
+      buttonKey: ValueKey('answer-$index'),
+      letter: String.fromCharCode(65 + index),
+      label: value,
+      textStyle: _answerStyle(session!.question),
+      state: isCorrect
+          ? FlowAnswerState.correct
+          : isChosenIncorrectly
+          ? FlowAnswerState.chosenWrong
+          : clinicalFeedback
+          ? FlowAnswerState.settled
+          : FlowAnswerState.idle,
       onPressed: !c.canAnswer ? null : () => c.answer(value),
-      child: Row(
-        children: [
-          Container(
-            width: 24,
-            height: 24,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: nightInset,
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Text(
-              String.fromCharCode(65 + index),
-              style: const TextStyle(fontSize: 12, color: nightMuted),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Expanded(child: Text(value, style: AppType.answer)),
-          if (isCorrect) ...[
-            const SizedBox(width: 6),
-            const Flexible(
-              child: Text(
-                'Correcta',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: successBright,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(Icons.verified_rounded, color: successBright, size: 18),
-          ] else if (isChosenIncorrectly) ...[
-            const SizedBox(width: 6),
-            const Flexible(
-              child: Text(
-                'Tu opción',
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: errorCoral,
-                  fontSize: 11,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ),
-            const SizedBox(width: 4),
-            const Icon(Icons.close_rounded, color: errorCoral, size: 18),
-          ],
-        ],
-      ),
     );
     return _inkRegion(c, 'option-$index', button);
   }
@@ -344,36 +290,40 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
         Row(
           children: [
             Text(
-              s.moduleId == 'pharmacology'
-                  ? 'TAREA ${(s.answered ? s.attempts.length : s.attempts.length + 1).clamp(1, s.limit)} / ${s.limit}'
-                  : s.purpose == 'story'
+              s.purpose == 'story'
                   ? 'ETAPA ${StoryWorldCatalog.world1.stages.firstWhere((stage) => stage.id == s.storyStageId).number} · ${s.attempts.length} RESPUESTAS'
-                  : 'TAREA ${(s.answered ? s.attempts.length : s.attempts.length + 1).clamp(1, s.limit)} / ${s.limit}',
-              style: const TextStyle(
-                fontSize: 11,
-                letterSpacing: 1.2,
-                fontWeight: FontWeight.w700,
-              ),
+                  // A timed session ends with the clock; its limit is only the pool size.
+                  : 'TAREA ${(s.answered ? s.attempts.length : s.attempts.length + 1).clamp(1, s.limit)}${s.remainingPracticeMs != null ? '' : ' / ${s.limit}'}',
+              style: FlowType.eyebrow,
             ),
             if (s.moduleId != 'pharmacology') ...[
               const Spacer(),
-              Icon(
-                Icons.local_fire_department_rounded,
-                color: s.streak > 0 ? errorCoral : nightMuted,
-                size: 18,
+              Row(
+                children: [
+                  Icon(
+                    Icons.local_fire_department_rounded,
+                    color: s.streak > 0 ? errorCoral : nightMuted,
+                    size: 18,
+                  ),
+                  Text(' ${s.streak}'),
+                ],
               ),
-              Text(' ${s.streak}'),
             ],
           ],
         ),
         const SizedBox(height: AppSpace.xs),
-        LinearProgressIndicator(
-          value: s.purpose == 'story'
-              ? _storyWaveProgress(s)
-              : s.attempts.length / s.limit,
-          minHeight: 5,
-          borderRadius: BorderRadius.circular(6),
-        ),
+        if (s.purpose == 'story')
+          FlowMeter(
+            value: _storyWaveProgress(s),
+            colors: const [FlowColors.salmon, FlowColors.amber],
+            semanticsLabel: 'Avance de la oleada',
+          )
+        else if (s.remainingPracticeMs == null)
+          FlowSessionTrack(
+            results: [for (final a in s.attempts) a.correct],
+            total: math.max(s.limit, s.attempts.length),
+            answered: s.answered,
+          ),
         if (s.remainingPracticeMs != null) ...[
           const SizedBox(height: AppSpace.sm),
           ValueListenableBuilder<int>(
@@ -396,12 +346,14 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
             children: [
               _sessionTally(
                 icon: Icons.check_rounded,
-                label: '${s.correct} correctas',
-                color: successBright,
+                label:
+                    '${s.correct} ${s.correct == 1 ? 'correcta' : 'correctas'}',
+                color: s.correct > 0 ? successBright : nightMuted,
               ),
               _sessionTally(
                 icon: Icons.close_rounded,
-                label: '${s.errors} incorrectas',
+                label:
+                    '${s.errors} ${s.errors == 1 ? 'incorrecta' : 'incorrectas'}',
                 color: s.errors > 0 ? errorCoral : nightMuted,
               ),
               ValueListenableBuilder<int>(
@@ -615,28 +567,13 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                     _doseEntryInput(c, q)
                   else
                     _answerChoices(c, q),
-                  if (!s.answered) ...[
-                    const SizedBox(height: 3),
-                    Align(
-                      alignment: Alignment.centerRight,
-                      child: TextButton.icon(
-                        onPressed: c.canAnswer
-                            ? () => c.answer(null, noRecall: true)
-                            : null,
-                        style: TextButton.styleFrom(
-                          foregroundColor: nightCanvas,
-                          backgroundColor: warningAmber,
-                          minimumSize: const Size(48, 48),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: AppSpace.sm,
-                          ),
-                          visualDensity: VisualDensity.compact,
-                        ),
-                        icon: const Icon(Icons.help_outline_rounded, size: 16),
-                        label: const Text('No recuerdo'),
-                      ),
+                  if (!s.answered)
+                    _NoRecallChip(
+                      label: 'No recuerdo',
+                      onTap: c.canAnswer
+                          ? () => c.answer(null, noRecall: true)
+                          : null,
                     ),
-                  ],
                   if (c.error != null)
                     Panel(
                       color: nightElevated,
@@ -681,7 +618,9 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
               ? const EdgeInsets.symmetric(horizontal: 8, vertical: 10)
               : EdgeInsets.zero,
           child: Text(
-            text,
+            // A word joiner after «/» keeps units such as mg/dL on one line.
+            q.moduleId == 'clinical' ? text : text.replaceAll('/', '/\u2060'),
+            semanticsLabel: text,
             key: ValueKey((region, q.id)),
             style: q.moduleId == 'clinical'
                 ? AppType.clinicalCase.copyWith(fontSize: compact ? 16 : 17)
@@ -696,10 +635,13 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         if (q.moduleId != 'clinical' && q.moduleId != 'pharmacology')
-          Wrap(
-            children: [
-              Tag('N${q.level} · ${levelNames[q.level]}', color: nightMuted),
-            ],
+          Text(
+            'Nivel ${q.level} · ${levelNames[q.level]}',
+            style: FlowType.caption.copyWith(
+              color: FlowColors.lilac,
+              fontWeight: FontWeight.w600,
+              letterSpacing: .2,
+            ),
           ),
         if (q.presentationKind == 'multi_select') ...[
           const SizedBox(height: 4),
@@ -742,33 +684,27 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
             q.prompt.substring(splitAt).trimLeft(),
             'prompt-after-image',
           ),
-        if (_inkFor(c) case final QuestionInk ink)
-          Visibility(
-            visible: ink.expanded,
-            maintainState: true,
-            maintainAnimation: true,
-            maintainSize: true,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: AppSpace.md),
-                const Text('Apuntes', style: TextStyle(color: nightMuted)),
-                const SizedBox(height: AppSpace.xs),
-                _inkRegion(
-                  c,
-                  'notes',
-                  Container(
-                    width: double.infinity,
-                    height: 168,
-                    decoration: BoxDecoration(
-                      color: nightInset,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: nightBorder),
-                    ),
+        if (_inkFor(c) case final QuestionInk ink when ink.expanded)
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: AppSpace.md),
+              const Text('Apuntes', style: TextStyle(color: nightMuted)),
+              const SizedBox(height: AppSpace.xs),
+              _inkRegion(
+                c,
+                'notes',
+                Container(
+                  width: double.infinity,
+                  height: 168,
+                  decoration: BoxDecoration(
+                    color: nightInset,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: nightBorder),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         if (q.moduleId == 'clinical' && questionCode != null) ...[
           const SizedBox(height: AppSpace.xs),
@@ -826,166 +762,187 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
     final unexpectedOptions = attempt.selectedOptions
         .where((item) => !q.correctAnswers.contains(item))
         .join(', ');
-    return Panel(
-      color: nightElevated,
-      padding: const EdgeInsets.all(AppSpace.lg),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
+    final tone = attempt.correct ? FlowColors.success : FlowColors.danger;
+    return FlowReveal(
+      key: ValueKey(('feedback', attempt.id)),
+      offset: 18,
+      child: FlowSurface(
+        tint: tone.withValues(alpha: .5),
+        glow: tone,
+        padding: const EdgeInsets.all(AppSpace.lg),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(
-                attempt.correct
-                    ? Icons.check_circle_rounded
-                    : Icons.info_outline_rounded,
-                color: attempt.correct ? successBright : errorCoral,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  attempt.correct
-                      ? '¡Buena respuesta!'
-                      : attempt.reason == 'no_recall'
-                      ? 'Seguimos aprendiendo'
-                      : attempt.timedOut
-                      ? 'Se agotó el tiempo'
-                      : 'Vamos a afianzarlo',
-                  style: const TextStyle(
-                    fontWeight: FontWeight.w700,
-                    color: nightText,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          if (s.scoreEnabled) ...[
-            const SizedBox(height: AppSpace.xs),
-            Text(
-              attempt.correct ? '+${attempt.scorePoints} puntos' : '+0 puntos',
-              style: const TextStyle(
-                color: accentViolet,
-                fontSize: 24,
-                fontWeight: FontWeight.w800,
-              ),
-            ),
-          ],
-          if (q.moduleId == 'pharmacology') ...[
-            if (attempt.partialCredit > 0 && !attempt.correct)
-              Text(
-                'Crédito parcial · ${attempt.selectedOptions.where(q.correctAnswers.contains).length} de ${q.correctAnswers.length} opciones correctas',
-                style: const TextStyle(
-                  color: accentViolet,
-                  fontWeight: FontWeight.w800,
-                ),
-              ),
-            const SizedBox(height: 4),
-            Text(
-              'Respuesta: ${q.correctAnswers.join(' + ')}',
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                color: nightText,
-              ),
-            ),
-            if (q.presentationKind == 'multi_select') ...[
-              if (missingOptions.isNotEmpty)
-                Text('Te faltó seleccionar: $missingOptions'),
-              if (unexpectedOptions.isNotEmpty)
-                Text('Marcaste opciones no indicadas: $unexpectedOptions'),
-            ],
-          ],
-          if (q.moduleId == 'clinical') ...[
-            const SizedBox(height: AppSpace.md),
-            DecoratedBox(
-              decoration: BoxDecoration(
-                color: successBright.withValues(alpha: .07),
-                border: BorderDirectional(
-                  start: BorderSide(color: successBright, width: 3),
-                ),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.all(AppSpace.md),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Respuesta correcta',
-                      style: TextStyle(
-                        color: successBright,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: AppSpace.xs),
-                    Text(q.correctAnswers.single, style: AppType.explanation),
-                  ],
-                ),
-              ),
-            ),
-            if (explanation.isNotEmpty) ...[
-              const SizedBox(height: AppSpace.md),
-              Text(explanation, style: AppType.explanation),
-            ],
-          ] else ...[
-            if (explanation.isNotEmpty) ...[
-              const SizedBox(height: AppSpace.xs),
-              Text(explanation, style: AppType.explanation),
-            ],
-          ],
-          if (q.moduleId != 'pharmacology' && q.moduleId != 'clinical') ...[
-            const SizedBox(height: AppSpace.xs),
-            Text.rich(
-              TextSpan(
-                text: q.level >= 5
-                    ? 'Relación principal: '
-                    : 'Valores normales: ',
-                style: const TextStyle(
-                  fontWeight: FontWeight.w700,
-                  color: nightText,
-                ),
+              Row(
                 children: [
-                  TextSpan(
-                    text: q.reference,
-                    style: const TextStyle(fontWeight: FontWeight.w800),
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: tone.withValues(alpha: .16),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      attempt.correct
+                          ? Icons.check_rounded
+                          : attempt.reason == 'no_recall'
+                          ? Icons.lightbulb_outline_rounded
+                          : Icons.close_rounded,
+                      color: tone,
+                      size: 20,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      attempt.correct
+                          ? '¡Buena respuesta!'
+                          : attempt.reason == 'no_recall'
+                          ? 'Seguimos aprendiendo'
+                          : attempt.timedOut
+                          ? 'Se agotó el tiempo'
+                          : 'Vamos a afianzarlo',
+                      style: FlowType.title.copyWith(fontSize: 17),
+                    ),
                   ),
                 ],
               ),
-            ),
-          ],
-          if ((q.moduleId != 'clinical' && !attempt.correct) ||
-              q.moduleId == 'pharmacology')
-            ExpansionTile(
-              tilePadding: EdgeInsets.zero,
-              title: Text(
-                q.moduleId == 'pharmacology'
-                    ? 'Fuentes y pauta del material'
-                    : 'Fuente y contexto',
-                style: const TextStyle(fontSize: 13),
-              ),
-              children: [
-                SelectableText(
-                  q.sources.join('\n\n'),
-                  style: const TextStyle(fontSize: 12),
+              if (s.scoreEnabled) ...[
+                const SizedBox(height: AppSpace.xs),
+                Text(
+                  attempt.correct
+                      ? '+${attempt.scorePoints} puntos'
+                      : '+0 puntos',
+                  style: const TextStyle(
+                    color: accentViolet,
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                  ),
                 ),
               ],
-            ),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: TextButton.icon(
-              key: const Key('report-question-problem'),
-              onPressed: c.busy ? null : () => _flag(c, q),
-              style: TextButton.styleFrom(
-                foregroundColor: nightMuted,
-                visualDensity: VisualDensity.compact,
-                padding: const EdgeInsets.symmetric(horizontal: 4),
-                minimumSize: const Size(48, 40),
+              if (q.moduleId == 'pharmacology') ...[
+                if (attempt.partialCredit > 0 && !attempt.correct)
+                  Text(
+                    'Crédito parcial · ${attempt.selectedOptions.where(q.correctAnswers.contains).length} de ${q.correctAnswers.length} opciones correctas',
+                    style: const TextStyle(
+                      color: accentViolet,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                const SizedBox(height: 4),
+                Text(
+                  'Respuesta: ${q.correctAnswers.join(' + ')}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.w800,
+                    color: nightText,
+                  ),
+                ),
+                if (q.presentationKind == 'multi_select') ...[
+                  if (missingOptions.isNotEmpty)
+                    Text('Te faltó seleccionar: $missingOptions'),
+                  if (unexpectedOptions.isNotEmpty)
+                    Text('Marcaste opciones no indicadas: $unexpectedOptions'),
+                ],
+              ],
+              if (q.moduleId == 'clinical') ...[
+                const SizedBox(height: AppSpace.md),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    color: successBright.withValues(alpha: .07),
+                    border: BorderDirectional(
+                      start: BorderSide(color: successBright, width: 3),
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.all(AppSpace.md),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Respuesta correcta',
+                          style: TextStyle(
+                            color: successBright,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        const SizedBox(height: AppSpace.xs),
+                        Text(
+                          q.correctAnswers.single,
+                          style: AppType.explanation,
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (explanation.isNotEmpty) ...[
+                  const SizedBox(height: AppSpace.md),
+                  Text(explanation, style: AppType.explanation),
+                ],
+              ] else ...[
+                if (explanation.isNotEmpty) ...[
+                  const SizedBox(height: AppSpace.xs),
+                  Text(explanation, style: AppType.explanation),
+                ],
+              ],
+              if (q.moduleId != 'pharmacology' && q.moduleId != 'clinical') ...[
+                const SizedBox(height: AppSpace.xs),
+                Text.rich(
+                  TextSpan(
+                    text: q.level >= 5
+                        ? 'Relación principal: '
+                        : 'Valores normales: ',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      color: nightText,
+                    ),
+                    children: [
+                      TextSpan(
+                        text: q.reference,
+                        style: const TextStyle(fontWeight: FontWeight.w800),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+              if ((q.moduleId != 'clinical' && !attempt.correct) ||
+                  q.moduleId == 'pharmacology')
+                ExpansionTile(
+                  tilePadding: EdgeInsets.zero,
+                  title: Text(
+                    q.moduleId == 'pharmacology'
+                        ? 'Fuentes y pauta del material'
+                        : 'Fuente y contexto',
+                    style: const TextStyle(fontSize: 13),
+                  ),
+                  children: [
+                    SelectableText(
+                      q.sources.join('\n\n'),
+                      style: const TextStyle(fontSize: 12),
+                    ),
+                  ],
+                ),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  key: const Key('report-question-problem'),
+                  onPressed: c.busy ? null : () => _flag(c, q),
+                  style: TextButton.styleFrom(
+                    foregroundColor: nightMuted,
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    minimumSize: const Size(48, 48),
+                  ),
+                  icon: const Icon(Icons.flag_outlined, size: 16),
+                  label: const Text(
+                    'Reportar un problema',
+                    style: TextStyle(fontSize: 12),
+                  ),
+                ),
               ),
-              icon: const Icon(Icons.flag_outlined, size: 16),
-              label: const Text(
-                'Reportar un problema',
-                style: TextStyle(fontSize: 12),
-              ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
@@ -1014,7 +971,6 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
               controlAffinity: ListTileControlAffinity.leading,
               contentPadding: const EdgeInsets.symmetric(horizontal: 8),
               dense: true,
-              visualDensity: VisualDensity.compact,
               shape: RoundedRectangleBorder(
                 side: const BorderSide(color: nightBorder),
                 borderRadius: BorderRadius.circular(12),
@@ -1030,21 +986,20 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
         ],
       );
     }
-    if (q.options.length != 4) {
-      return Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          for (final entry in q.options.asMap().entries) ...[
-            _answerButton(c, entry.value, entry.key),
-            if (entry.key != q.options.length - 1)
-              const SizedBox(height: AppSpace.xs),
-          ],
+    final column = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final entry in q.options.asMap().entries) ...[
+          _answerButton(c, entry.value, entry.key),
+          if (entry.key != q.options.length - 1)
+            const SizedBox(height: AppSpace.xs),
         ],
-      );
-    }
+      ],
+    );
+    if (q.options.length != 4) return column;
     return LayoutBuilder(
       builder: (context, constraints) {
-        final textStyle = AppType.answer;
+        final textStyle = _answerStyle(q);
         final textWidth = math.max(
           40.0,
           (constraints.maxWidth - 10) / 2 - 24 - 8 - 20 - 2,
@@ -1058,6 +1013,10 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
           )..layout(maxWidth: textWidth);
           tileHeight = math.max(tileHeight, painter.height + 18);
         }
+        // Every grid tile takes the tallest option's height: past three
+        // lines one column wastes less space than two.
+        final lineHeight = textStyle.fontSize! * textStyle.height!;
+        if (tileHeight > lineHeight * 3 + 18 + 1) return column;
         return GridView.count(
           crossAxisCount: 2,
           shrinkWrap: true,
@@ -1496,20 +1455,37 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
         : null;
     _syncAudio(c, s, achievement);
     _schedule(c);
+    final attemptCount = s.attempts.length;
+    if (_hapticAttempts != null && attemptCount > _hapticAttempts!) {
+      final correct = s.attempts.last.correct;
+      // Practice's mute covers these too; a streak fanfare replaces the chime.
+      final sound = _audioEnabled;
+      final fanfare =
+          s.purpose == 'practice' && const {3, 6, 9}.contains(s.streak);
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (achievement != null) {
+          FlowHaptics.milestone();
+        } else if (correct) {
+          FlowHaptics.success(sound: sound && !fanfare);
+        } else {
+          FlowHaptics.error(sound: sound);
+        }
+      });
+    }
+    _hapticAttempts = attemptCount;
     return PopScope(
       canPop: !c.busy && c.error == null,
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) c.pause();
       },
       child: Scaffold(
-        backgroundColor: nightCanvas,
         appBar: AppBar(
           automaticallyImplyLeading: false,
           title: Text(
             s.purpose == 'story'
                 ? 'Historia · Etapa ${StoryWorldCatalog.world1.stages.firstWhere((stage) => stage.id == s.storyStageId).number}'
                 : s.moduleId == 'pharmacology'
-                ? 'Fármacos · Urgencias'
+                ? 'Fármacos'
                 : s.mode == 'zombie'
                 ? '¡Zombiecitos!'
                 : s.moduleId == 'clinical'
@@ -1518,6 +1494,14 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
           ),
           actions: [
+            // First, so the icons to its right stay put when it leaves after answering.
+            if (s.purpose == 'practice' && !s.answered && s.phase == 'practice')
+              IconButton(
+                key: const Key('report-question-problem-before-answer'),
+                tooltip: 'Reportar un problema con esta pregunta',
+                onPressed: c.busy ? null : () => _flag(c, q),
+                icon: const Icon(Icons.flag_outlined),
+              ),
             if (s.purpose == 'practice') const PomodoroControlButton(),
             if (s.purpose == 'practice' &&
                 Theme.of(context).platform == TargetPlatform.android)
@@ -1531,13 +1515,6 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                       ? Icons.volume_up_outlined
                       : Icons.volume_off_outlined,
                 ),
-              ),
-            if (s.purpose == 'practice' && !s.answered && s.phase == 'practice')
-              IconButton(
-                key: const Key('report-question-problem-before-answer'),
-                tooltip: 'Reportar un problema con esta pregunta',
-                onPressed: c.busy ? null : () => _flag(c, q),
-                icon: const Icon(Icons.flag_outlined),
               ),
             if (ink != null)
               IconButton(
@@ -1586,165 +1563,227 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.stretch,
                           children: [
-                            if (ink != null)
-                              Visibility(
-                                visible: !c.paused && ink.expanded,
-                                maintainState: true,
-                                maintainAnimation: true,
-                                maintainSize: true,
-                                child: InkToolbar(ink: ink),
-                              ),
+                            // Takes room only while annotating; strokes are
+                            // stored per region, so the shift is harmless.
+                            if (ink != null && !c.paused && ink.expanded)
+                              InkToolbar(ink: ink),
                             Expanded(
-                              child: SingleChildScrollView(
-                                key: const ValueKey('practice-question-scroll'),
-                                controller: questionScrollController,
-                                child: Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        _sessionHeader(c, s),
-                                        if (s.purpose == 'story' &&
-                                            s.storyCombat != null) ...[
-                                          StoryCombatLane(
-                                            state: s.storyCombat!,
-                                            attackEvents: c.storyAttackEvents,
-                                            onAttackFinished:
-                                                c.completeStoryAttack,
-                                          ),
-                                          const SizedBox(height: AppSpace.xs),
-                                        ] else if (s.mode == 'zombie') ...[
-                                          ZombieLane(
-                                            danger: c.danger,
-                                            lives: s.lives,
-                                            defeated:
-                                                s.answered &&
-                                                s.attempts.last.correct,
-                                            compact: true,
-                                          ),
-                                          const SizedBox(height: AppSpace.xs),
-                                        ],
-                                        if (s.preparing)
-                                          _preparationPanel(context, c)
-                                        else if (s.phase == 'confidence')
-                                          _confidencePanel(context, c)
-                                        else if (c.paused)
-                                          FlowReadingSurface(
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.stretch,
-                                              children: [
-                                                Icon(
-                                                  Icons
-                                                      .pause_circle_outline_rounded,
-                                                  size: 40,
-                                                  color: Theme.of(
-                                                    context,
-                                                  ).colorScheme.primary,
-                                                ),
-                                                const SizedBox(height: 12),
-                                                Text(
-                                                  'Sesión en pausa',
-                                                  textAlign: TextAlign.center,
-                                                  style: Theme.of(
-                                                    context,
-                                                  ).textTheme.titleLarge,
-                                                ),
-                                                const SizedBox(height: 8),
-                                                Text(
-                                                  s.scoreEnabled
-                                                      ? 'El tiempo del score sigue contando mientras la sesión está pausada.'
-                                                      : 'Esta pregunta no contará para la velocidad si fue interrumpida.',
-                                                  textAlign: TextAlign.center,
-                                                  style: AppType.context,
-                                                ),
-                                                const SizedBox(height: 16),
-                                                FilledButton(
-                                                  onPressed: c.resume,
-                                                  child: const Text(
-                                                    'Seguir practicando',
-                                                  ),
-                                                ),
-                                                const SizedBox(height: 8),
-                                                OutlinedButton(
-                                                  onPressed:
-                                                      c.busy || c.error != null
-                                                      ? null
-                                                      : () {
-                                                          Navigator.of(
-                                                            context,
-                                                          ).pop();
-                                                        },
-                                                  child: const Text(
-                                                    'Guardar para después',
-                                                    style: TextStyle(
-                                                      fontFamily: 'Elemental',
+                              child: _EdgeFade(
+                                child: LayoutBuilder(
+                                  builder: (context, viewport) => SingleChildScrollView(
+                                    key: const ValueKey(
+                                      'practice-question-scroll',
+                                    ),
+                                    controller: questionScrollController,
+                                    // The question sits under the header; spare height opens
+                                    // above the answers, near the thumb. Long prompts scroll.
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        minHeight: viewport.maxHeight,
+                                      ),
+                                      child: IntrinsicHeight(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.stretch,
+                                          children: [
+                                            Expanded(
+                                              child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.stretch,
+                                                children: [
+                                                  _sessionHeader(c, s),
+                                                  if (s.purpose == 'story' &&
+                                                      s.storyCombat !=
+                                                          null) ...[
+                                                    StoryCombatLane(
+                                                      state: s.storyCombat!,
+                                                      attackEvents:
+                                                          c.storyAttackEvents,
+                                                      onAttackFinished:
+                                                          c.completeStoryAttack,
                                                     ),
+                                                    const SizedBox(
+                                                      height: AppSpace.xs,
+                                                    ),
+                                                  ] else if (s.mode ==
+                                                      'zombie') ...[
+                                                    ZombieLane(
+                                                      danger: c.danger,
+                                                      lives: s.lives,
+                                                      defeated:
+                                                          s.answered &&
+                                                          s
+                                                              .attempts
+                                                              .last
+                                                              .correct,
+                                                      compact: true,
+                                                    ),
+                                                    const SizedBox(
+                                                      height: AppSpace.xs,
+                                                    ),
+                                                  ],
+                                                  const SizedBox(
+                                                    height: FlowSpace.xl,
                                                   ),
-                                                ),
-                                                if (s.purpose != 'story')
-                                                  TextButton(
-                                                    onPressed:
-                                                        c.busy ||
-                                                            c.error != null
-                                                        ? null
-                                                        : c.finish,
-                                                    child: const Text(
-                                                      'Terminar y ver resumen',
-                                                      style: TextStyle(
-                                                        fontFamily: 'Elemental',
+                                                  if (s.preparing)
+                                                    _preparationPanel(
+                                                      context,
+                                                      c,
+                                                    )
+                                                  else if (s.phase ==
+                                                      'confidence')
+                                                    _confidencePanel(context, c)
+                                                  else if (c.paused)
+                                                    FlowReadingSurface(
+                                                      child: Column(
+                                                        crossAxisAlignment:
+                                                            CrossAxisAlignment
+                                                                .stretch,
+                                                        children: [
+                                                          Icon(
+                                                            Icons
+                                                                .pause_circle_outline_rounded,
+                                                            size: 40,
+                                                            color:
+                                                                Theme.of(
+                                                                      context,
+                                                                    )
+                                                                    .colorScheme
+                                                                    .primary,
+                                                          ),
+                                                          const SizedBox(
+                                                            height: 12,
+                                                          ),
+                                                          Text(
+                                                            'Sesión en pausa',
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            style:
+                                                                Theme.of(
+                                                                      context,
+                                                                    )
+                                                                    .textTheme
+                                                                    .titleLarge,
+                                                          ),
+                                                          const SizedBox(
+                                                            height: 8,
+                                                          ),
+                                                          Text(
+                                                            s.scoreEnabled
+                                                                ? 'El tiempo del score sigue contando mientras la sesión está pausada.'
+                                                                : 'Esta pregunta no contará para la velocidad si fue interrumpida.',
+                                                            textAlign: TextAlign
+                                                                .center,
+                                                            style:
+                                                                AppType.context,
+                                                          ),
+                                                          const SizedBox(
+                                                            height: 16,
+                                                          ),
+                                                          FilledButton(
+                                                            onPressed: c.resume,
+                                                            child: const Text(
+                                                              'Seguir practicando',
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            height: 8,
+                                                          ),
+                                                          OutlinedButton(
+                                                            onPressed:
+                                                                c.busy ||
+                                                                    c.error !=
+                                                                        null
+                                                                ? null
+                                                                : () {
+                                                                    Navigator.of(
+                                                                      context,
+                                                                    ).pop();
+                                                                  },
+                                                            child: const Text(
+                                                              'Guardar para después',
+                                                              style: TextStyle(
+                                                                fontFamily:
+                                                                    'Elemental',
+                                                              ),
+                                                            ),
+                                                          ),
+                                                          if (s.purpose !=
+                                                              'story')
+                                                            TextButton(
+                                                              onPressed:
+                                                                  c.busy ||
+                                                                      c.error !=
+                                                                          null
+                                                                  ? null
+                                                                  : c.finish,
+                                                              child: const Text(
+                                                                'Terminar y ver resumen',
+                                                                style: TextStyle(
+                                                                  fontFamily:
+                                                                      'Elemental',
+                                                                ),
+                                                              ),
+                                                            ),
+                                                        ],
+                                                      ),
+                                                    )
+                                                  else
+                                                    _questionPanel(context, c),
+                                                  if (c.error != null) ...[
+                                                    const SizedBox(
+                                                      height: AppSpace.lg,
+                                                    ),
+                                                    Panel(
+                                                      color: nightElevated,
+                                                      child: Column(
+                                                        children: [
+                                                          Text(c.error!),
+                                                          if (c
+                                                              .hasPendingSave) ...[
+                                                            const SizedBox(
+                                                              height: 12,
+                                                            ),
+                                                            FilledButton(
+                                                              onPressed: c.busy
+                                                                  ? null
+                                                                  : c.retry,
+                                                              child: const Text(
+                                                                'Reintentar guardado',
+                                                              ),
+                                                            ),
+                                                          ] else ...[
+                                                            const SizedBox(
+                                                              height: 8,
+                                                            ),
+                                                            TextButton(
+                                                              onPressed: c.busy
+                                                                  ? null
+                                                                  : c.clearSelectionError,
+                                                              child: const Text(
+                                                                'Cerrar aviso',
+                                                              ),
+                                                            ),
+                                                          ],
+                                                        ],
                                                       ),
                                                     ),
-                                                  ),
-                                              ],
-                                            ),
-                                          )
-                                        else
-                                          _questionPanel(context, c),
-                                        if (c.error != null) ...[
-                                          const SizedBox(height: AppSpace.lg),
-                                          Panel(
-                                            color: nightElevated,
-                                            child: Column(
-                                              children: [
-                                                Text(c.error!),
-                                                if (c.hasPendingSave) ...[
-                                                  const SizedBox(height: 12),
-                                                  FilledButton(
-                                                    onPressed: c.busy
-                                                        ? null
-                                                        : c.retry,
-                                                    child: const Text(
-                                                      'Reintentar guardado',
-                                                    ),
-                                                  ),
-                                                ] else ...[
-                                                  const SizedBox(height: 8),
-                                                  TextButton(
-                                                    onPressed: c.busy
-                                                        ? null
-                                                        : c.clearSelectionError,
-                                                    child: const Text(
-                                                      'Cerrar aviso',
-                                                    ),
-                                                  ),
+                                                  ],
+                                                  if (s.answered &&
+                                                      s.phase != 'confidence' &&
+                                                      s.purpose != 'story') ...[
+                                                    const SizedBox(height: 8),
+                                                    _feedbackPanel(c),
+                                                  ],
+                                                  const Spacer(),
                                                 ],
-                                              ],
+                                              ),
                                             ),
-                                          ),
-                                        ],
-                                        if (s.answered &&
-                                            s.phase != 'confidence' &&
-                                            s.purpose != 'story') ...[
-                                          const SizedBox(height: 8),
-                                          _feedbackPanel(c),
-                                        ],
-                                      ],
+                                          ],
+                                        ),
+                                      ),
                                     ),
-                                  ],
+                                  ),
                                 ),
                               ),
                             ),
@@ -1752,123 +1791,83 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
                                 !s.preparing &&
                                 s.phase != 'confidence')
                               ConstrainedBox(
+                                // Answers keep their natural height up to most of the
+                                // screen; the question above scrolls first.
+                                // The question keeps at least a strip for the header
+                                // and its first lines; landscape keeps 60 % for answers.
                                 constraints: BoxConstraints(
-                                  maxHeight: math.min(box.maxHeight * .60, 320),
+                                  maxHeight: math.max(
+                                    box.maxHeight * .6,
+                                    box.maxHeight - 160,
+                                  ),
                                 ),
-                                child: SingleChildScrollView(
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(top: 4),
-                                    child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.stretch,
-                                      children: [
-                                        if (!s.answered &&
-                                            !s.preparing &&
-                                            s.phase == 'practice')
-                                          Align(
-                                            alignment: Alignment.centerRight,
-                                            child: Semantics(
-                                              button: true,
-                                              enabled: c.canAnswer,
+                                child: _EdgeFade(
+                                  child: SingleChildScrollView(
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(top: 4),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        children: [
+                                          if (!s.answered &&
+                                              !s.preparing &&
+                                              s.phase == 'practice')
+                                            _NoRecallChip(
                                               label: 'Chuta, no recuerdo',
-                                              child: GestureDetector(
-                                                behavior:
-                                                    HitTestBehavior.opaque,
-                                                onTap: c.canAnswer
-                                                    ? () => c.answer(
-                                                        null,
-                                                        noRecall: true,
-                                                      )
-                                                    : null,
-                                                child: SizedBox(
-                                                  height: 48,
-                                                  child: Center(
-                                                    child: Container(
-                                                      padding:
-                                                          const EdgeInsets.symmetric(
-                                                            horizontal: 10,
-                                                            vertical: 6,
-                                                          ),
-                                                      decoration: BoxDecoration(
-                                                        color: nightElevated,
-                                                        border: Border.all(
-                                                          color: nightBorder,
-                                                        ),
-                                                        borderRadius:
-                                                            BorderRadius.circular(
-                                                              10,
-                                                            ),
-                                                      ),
-                                                      child: const Row(
-                                                        mainAxisSize:
-                                                            MainAxisSize.min,
-                                                        children: [
-                                                          Icon(
-                                                            Icons
-                                                                .help_outline_rounded,
-                                                            size: 16,
-                                                            color: nightMuted,
-                                                          ),
-                                                          SizedBox(width: 7),
-                                                          Text(
-                                                            'Chuta, no recuerdo',
-                                                            style: TextStyle(
-                                                              fontSize: 13,
-                                                              color: nightMuted,
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
+                                              onTap: c.canAnswer
+                                                  ? () => c.answer(
+                                                      null,
+                                                      noRecall: true,
+                                                    )
+                                                  : null,
+                                            ),
+                                          if (!s.answered &&
+                                              !s.preparing &&
+                                              s.phase == 'practice')
+                                            const SizedBox(height: 4),
+                                          if (s.answered &&
+                                              s.purpose == 'story')
+                                            const Padding(
+                                              padding: EdgeInsets.all(8),
+                                              child: Text(
+                                                'Avanzando…',
+                                                textAlign: TextAlign.center,
+                                              ),
+                                            )
+                                          else if (s.answered &&
+                                              s.phase != 'confidence') ...[
+                                            FilledButton(
+                                              onPressed:
+                                                  c.busy || c.error != null
+                                                  ? null
+                                                  : () {
+                                                      feedback?.cancel();
+                                                      c.advance();
+                                                    },
+                                              child: Text(
+                                                s.finished
+                                                    ? 'Ver resumen'
+                                                    : 'Continuar',
                                               ),
                                             ),
-                                          ),
-                                        if (!s.answered &&
-                                            !s.preparing &&
-                                            s.phase == 'practice')
-                                          const SizedBox(height: 4),
-                                        if (s.answered && s.purpose == 'story')
-                                          const Padding(
-                                            padding: EdgeInsets.all(8),
-                                            child: Text(
-                                              'Avanzando…',
-                                              textAlign: TextAlign.center,
+                                          ] else if (q.presentationKind ==
+                                              'range')
+                                            _rangeInput(c, q)
+                                          else if (q.presentationKind ==
+                                              'dose_input')
+                                            _doseEntryInput(c, q)
+                                          else
+                                            _answerChoices(c, q),
+                                          if (c.busy && !c.isTimerCheckpoint)
+                                            const Padding(
+                                              padding: EdgeInsets.all(8),
+                                              child: Text(
+                                                'Guardando…',
+                                                textAlign: TextAlign.center,
+                                              ),
                                             ),
-                                          )
-                                        else if (s.answered &&
-                                            s.phase != 'confidence') ...[
-                                          FilledButton(
-                                            onPressed: c.busy || c.error != null
-                                                ? null
-                                                : () {
-                                                    feedback?.cancel();
-                                                    c.advance();
-                                                  },
-                                            child: Text(
-                                              s.finished
-                                                  ? 'Ver resumen'
-                                                  : 'Continuar',
-                                            ),
-                                          ),
-                                        ] else if (q.presentationKind ==
-                                            'range')
-                                          _rangeInput(c, q)
-                                        else if (q.presentationKind ==
-                                            'dose_input')
-                                          _doseEntryInput(c, q)
-                                        else
-                                          _answerChoices(c, q),
-                                        if (c.busy && !c.isTimerCheckpoint)
-                                          const Padding(
-                                            padding: EdgeInsets.all(8),
-                                            child: Text(
-                                              'Guardando…',
-                                              textAlign: TextAlign.center,
-                                            ),
-                                          ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -1895,6 +1894,67 @@ class _PracticeScreenState extends ConsumerState<PracticeScreen>
   }
 }
 
+/// Fades a scroll view's edge wherever there is more content past it, so a
+/// clipped card reads as "more below" instead of as cut off.
+class _EdgeFade extends StatefulWidget {
+  const _EdgeFade({required this.child});
+  final Widget child;
+
+  @override
+  State<_EdgeFade> createState() => _EdgeFadeState();
+}
+
+class _EdgeFadeState extends State<_EdgeFade> {
+  bool _before = false, _after = false;
+
+  bool _update(ScrollMetrics m, int depth) {
+    if (depth != 0) return false;
+    final before = m.extentBefore > 1, after = m.extentAfter > 1;
+    if (before != _before || after != _after) {
+      // Metrics arrive during layout; repaint the mask after it.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          setState(() {
+            _before = before;
+            _after = after;
+          });
+        }
+      });
+    }
+    return false;
+  }
+
+  @override
+  Widget build(BuildContext context) =>
+      NotificationListener<ScrollMetricsNotification>(
+        onNotification: (n) => _update(n.metrics, n.depth),
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (n) => _update(n.metrics, n.depth),
+          // Always masked, so toggling the fade never rebuilds the scroll view.
+          child: ShaderMask(
+            blendMode: BlendMode.dstIn,
+            shaderCallback: (rect) {
+              final f = rect.height <= 0
+                  ? 0.0
+                  : (28 / rect.height).clamp(0.0, .4);
+              return LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  _before ? Colors.transparent : Colors.white,
+                  Colors.white,
+                  Colors.white,
+                  _after ? Colors.transparent : Colors.white,
+                ],
+                stops: [0, f, 1 - f, 1],
+              ).createShader(rect);
+            },
+            child: widget.child,
+          ),
+        ),
+      );
+}
+
 class _MasteryFlash extends StatelessWidget {
   const _MasteryFlash({super.key, required this.mastery});
 
@@ -1903,7 +1963,7 @@ class _MasteryFlash extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final consolidated = mastery == ClinicalMastery.consolidated;
-    final color = consolidated ? const Color(0xFFF4C65E) : successBright;
+    final color = consolidated ? FlowColors.amber : FlowColors.success;
     final label = consolidated
         ? '¡Pregunta consolidada!'
         : '¡Pregunta aprendida!';
@@ -1915,10 +1975,20 @@ class _MasteryFlash extends StatelessWidget {
     }
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
-      duration: const Duration(milliseconds: 1800),
-      builder: (context, progress, child) {
-        final opacity = math.sin(progress * math.pi).clamp(0.0, 1.0);
-        return Opacity(opacity: opacity, child: child);
+      duration: const Duration(milliseconds: 2000),
+      builder: (context, t, child) {
+        // Arrive with a spring, hold, then lift away.
+        final arrive = FlowMotion.settle.transform((t / .22).clamp(0.0, 1.0));
+        final leave = Curves.easeIn.transform(
+          ((t - .78) / .22).clamp(0.0, 1.0),
+        );
+        return Opacity(
+          opacity: (arrive.clamp(0.0, 1.0)) * (1 - leave),
+          child: Transform.translate(
+            offset: Offset(0, -16 * leave + 12 * (1 - arrive)),
+            child: Transform.scale(scale: .86 + .14 * arrive, child: child),
+          ),
+        );
       },
       child: Align(
         alignment: Alignment.topCenter,
@@ -1936,17 +2006,21 @@ class _MasteryBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.all(12),
+    padding: const EdgeInsets.all(FlowSpace.md),
     child: DecoratedBox(
       decoration: BoxDecoration(
-        color: nightSurface,
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: color, width: 2),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color.lerp(FlowColors.raised, color, .22)!, FlowColors.deep],
+        ),
+        borderRadius: BorderRadius.circular(FlowRadius.surface),
+        border: Border.all(color: color.withValues(alpha: .7), width: 1.4),
         boxShadow: [
           BoxShadow(
-            color: color.withValues(alpha: .7),
-            blurRadius: 28,
-            spreadRadius: 7,
+            color: color.withValues(alpha: .35),
+            blurRadius: 36,
+            spreadRadius: -4,
           ),
         ],
       ),
@@ -1955,12 +2029,21 @@ class _MasteryBadge extends StatelessWidget {
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.auto_awesome_rounded, color: color),
-            const SizedBox(width: 8),
+            Container(
+              width: 30,
+              height: 30,
+              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              child: const Icon(
+                Icons.auto_awesome_rounded,
+                color: FlowColors.abyss,
+                size: 18,
+              ),
+            ),
+            const SizedBox(width: 10),
             Flexible(
               child: Text(
                 label,
-                style: TextStyle(color: color, fontWeight: FontWeight.w700),
+                style: FlowType.title.copyWith(fontSize: 16, color: color),
               ),
             ),
           ],
@@ -1968,6 +2051,95 @@ class _MasteryBadge extends StatelessWidget {
       ),
     ),
   );
+}
+
+/// The session's protagonist: a result ring split into its functional
+/// colours (green correct, red incorrect) around the accuracy figure.
+class _SessionResultHero extends StatelessWidget {
+  const _SessionResultHero({
+    required this.correct,
+    required this.errors,
+    required this.answers,
+    required this.streak,
+  });
+  final int correct, errors, answers, streak;
+
+  @override
+  Widget build(BuildContext context) {
+    return FlowSurface(
+      level: FlowLevel.hero,
+      glow: FlowColors.blueBright,
+      padding: const EdgeInsets.all(FlowSpace.xl),
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
+          final side = constraints.maxWidth >= 290 && scale <= 1.3;
+          final text = Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const FlowEyebrow('Sesión terminada'),
+              const SizedBox(height: FlowSpace.xs),
+              Text(
+                'Resultados',
+                style: FlowType.headline.copyWith(fontSize: side ? 24 : 28),
+              ),
+              const SizedBox(height: FlowSpace.xxs),
+              Text(
+                answers == 1
+                    ? '1 respuesta registrada'
+                    : '$answers respuestas registradas',
+                style: FlowType.caption,
+              ),
+            ],
+          );
+          final chips = Wrap(
+            spacing: FlowSpace.sm,
+            runSpacing: FlowSpace.sm,
+            children: [
+              FlowChip(
+                '$correct ${correct == 1 ? 'correcta' : 'correctas'}',
+                icon: Icons.check_rounded,
+                color: FlowColors.success,
+              ),
+              FlowChip(
+                '$errors ${errors == 1 ? 'incorrecta' : 'incorrectas'}',
+                icon: Icons.close_rounded,
+                color: FlowColors.danger,
+              ),
+              FlowChip(
+                'Mejor racha · $streak',
+                icon: Icons.local_fire_department_rounded,
+                color: FlowColors.amber,
+              ),
+            ],
+          );
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (side)
+                Row(
+                  children: [
+                    FlowResultRing(correct: correct, errors: errors, size: 112),
+                    const SizedBox(width: FlowSpace.lg),
+                    Expanded(child: text),
+                  ],
+                )
+              else ...[
+                Center(
+                  child: FlowResultRing(correct: correct, errors: errors),
+                ),
+                const SizedBox(height: FlowSpace.lg),
+                text,
+              ],
+              const SizedBox(height: FlowSpace.lg),
+              chips,
+            ],
+          );
+        },
+      ),
+    );
+  }
 }
 
 class SummaryScreen extends ConsumerWidget {
@@ -1992,6 +2164,29 @@ class SummaryScreen extends ConsumerWidget {
       }
     }
     final failed = s.attempts.where((a) => !a.correct).toList();
+    final stats = <Widget>[
+      if (s.moduleId == 'pharmacology') Stat('${s.partial}', 'parciales'),
+      if (s.moduleId == 'pharmacology')
+        Stat(
+          (s.correct +
+                  s.attempts.fold<double>(
+                    0,
+                    (sum, attempt) => sum + attempt.partialCredit,
+                  ))
+              .toStringAsFixed(1),
+          'crédito total',
+        ),
+      // Precision is the ring above; a median only
+      // exists once something was answered right.
+      if (s.moduleId != 'pharmacology' && median != null)
+        Stat('${median.toStringAsFixed(1)} s', 'mediana de aciertos'),
+      if (s.scoreEnabled) Stat('${s.sessionScore}', 'score'),
+      if (s.mode == 'zombie')
+        Stat(
+          '${s.attempts.where((a) => a.timedOut).length}',
+          'tiempos agotados',
+        ),
+    ];
     final footprintCounts = <String, int>{};
     for (final attempt in s.attempts) {
       final tag = attempt.errorTag;
@@ -2005,7 +2200,6 @@ class SummaryScreen extends ConsumerWidget {
         builder: (context) => Scaffold(
           appBar: AppBar(
             title: const Text('Tu sesión'),
-            backgroundColor: nightCanvas,
             foregroundColor: nightText,
           ),
           body: SafeArea(
@@ -2036,24 +2230,12 @@ class SummaryScreen extends ConsumerWidget {
                       ),
                     ],
                     const SizedBox(height: AppSpace.lg),
-                    FlowReadingSurface(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Icon(Icons.insights_rounded, color: flowBlue),
-                          const SizedBox(height: AppSpace.md),
-                          Text(
-                            'Resultados',
-                            style: Theme.of(context).textTheme.headlineMedium,
-                          ),
-                          const SizedBox(height: AppSpace.xs),
-                          Text(
-                            s.attempts.length == 1
-                                ? '1 respuesta registrada'
-                                : '${s.attempts.length} respuestas registradas',
-                            style: AppType.context,
-                          ),
-                        ],
+                    FlowReveal(
+                      child: _SessionResultHero(
+                        correct: s.correct,
+                        errors: s.errors,
+                        answers: s.attempts.length,
+                        streak: s.bestStreak,
                       ),
                     ),
                     if (s.scoreEnabled && scoreRank == 1) ...[
@@ -2086,51 +2268,14 @@ class SummaryScreen extends ConsumerWidget {
                       ),
                     ],
                     const SizedBox(height: AppSpace.xl),
-                    Panel(
-                      padding: const EdgeInsets.all(AppSpace.lg),
-                      child: Wrap(
-                        spacing: AppSpace.sm,
-                        runSpacing: 24,
-                        children: [
-                          Stat('${s.correct}', 'correctas'),
-                          Stat('${s.errors}', 'incorrectas'),
-                          if (s.moduleId == 'pharmacology')
-                            Stat('${s.partial}', 'parciales'),
-                          if (s.moduleId == 'pharmacology')
-                            Stat(
-                              (s.correct +
-                                      s.attempts.fold<double>(
-                                        0,
-                                        (sum, attempt) =>
-                                            sum + attempt.partialCredit,
-                                      ))
-                                  .toStringAsFixed(1),
-                              'crédito total',
-                            ),
-                          Stat(
-                            s.attempts.isEmpty
-                                ? '—'
-                                : '${(s.correct / s.attempts.length * 100).round()}%',
-                            'precisión',
-                          ),
-                          if (s.moduleId != 'pharmacology')
-                            Stat(
-                              median == null
-                                  ? '—'
-                                  : '${median.toStringAsFixed(1)} s',
-                              'mediana de aciertos',
-                            ),
-                          Stat('${s.bestStreak}', 'mejor racha'),
-                          if (s.scoreEnabled)
-                            Stat('${s.sessionScore}', 'score'),
-                          if (s.mode == 'zombie')
-                            Stat(
-                              '${s.attempts.where((a) => a.timedOut).length}',
-                              'tiempos agotados',
-                            ),
-                        ],
+                    if (stats.isNotEmpty)
+                      FlowReveal(
+                        index: 1,
+                        child: Panel(
+                          padding: const EdgeInsets.all(AppSpace.xl),
+                          child: FlowStatGrid(children: stats),
+                        ),
                       ),
-                    ),
                     if (s.scoreEnabled) ...[
                       if (scoreRank > 1)
                         Padding(
@@ -2313,4 +2458,65 @@ class SummaryScreen extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// The quiet «I don't remember» way out: present, never louder than an answer.
+class _NoRecallChip extends StatelessWidget {
+  const _NoRecallChip({required this.label, required this.onTap});
+  final String label;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) => Align(
+    alignment: Alignment.centerRight,
+    child: Semantics(
+      button: true,
+      enabled: onTap != null,
+      label: label,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: SizedBox(
+          height: 48,
+          child: Center(
+            child: AnimatedOpacity(
+              opacity: onTap == null ? .5 : 1,
+              duration: FlowMotion.of(context, FlowMotion.standard),
+              child: Container(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 7,
+                ),
+                decoration: BoxDecoration(
+                  color: FlowColors.raised.withValues(alpha: .7),
+                  border: Border.all(color: FlowColors.line),
+                  borderRadius: BorderRadius.circular(FlowRadius.chip),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(
+                      Icons.help_outline_rounded,
+                      size: 16,
+                      color: FlowColors.mist,
+                    ),
+                    const SizedBox(width: 7),
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontFamily: 'Elemental',
+                        fontSize: 13,
+                        color: FlowColors.mist,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
 }

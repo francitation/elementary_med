@@ -32,17 +32,13 @@ class LevelProgressBar extends StatelessWidget {
     return Semantics(
       button: true,
       label: 'Progreso de niveles. $description. ${snapshot.scopeLabel}.',
-      child: Material(
-        color: nightSurface,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(18),
-          side: const BorderSide(color: nightBorder),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(14, 12, 14, 11),
+      child: FlowSurface(
+        onTap: onTap,
+        padding: EdgeInsets.zero,
+        radius: FlowRadius.surface,
+        child: Builder(
+          builder: (context) => Padding(
+            padding: const EdgeInsets.fromLTRB(20, 18, 14, 16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -85,13 +81,16 @@ class LevelProgressBar extends StatelessWidget {
                         ),
                       ),
                     ),
-                    const Icon(Icons.chevron_right_rounded, color: accentCyan),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
                   ],
                 ),
                 const SizedBox(height: 2),
                 Text(
                   snapshot.scopeLabel,
-                  style: const TextStyle(color: nightMuted, fontSize: 11),
+                  style: FlowType.caption,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -123,21 +122,31 @@ class _LevelSegment extends StatelessWidget {
   Widget build(BuildContext context) {
     final scaledFontSize = MediaQuery.textScalerOf(context).scale(11);
     final segmentHeight = math.max(30.0, scaledFontSize * 1.5);
+    final accent = Theme.of(context).colorScheme.primary;
     return LayoutBuilder(
       builder: (context, constraints) => Container(
         height: segmentHeight,
         clipBehavior: Clip.antiAlias,
         decoration: BoxDecoration(
-          color: nightElevated,
+          color: const Color(0xFF081430),
           borderRadius: BorderRadius.circular(10),
           border: Border.all(
             color: current
-                ? sun
+                ? accent
                 : achieved
-                ? accentCyan
-                : nightBorder,
-            width: current ? 2 : 1,
+                ? FlowColors.amber.withValues(alpha: .6)
+                : FlowColors.line,
+            width: current ? 1.6 : 1,
           ),
+          boxShadow: current
+              ? [
+                  BoxShadow(
+                    color: accent.withValues(alpha: .25),
+                    blurRadius: 12,
+                    spreadRadius: -2,
+                  ),
+                ]
+              : null,
         ),
         child: Stack(
           fit: StackFit.expand,
@@ -146,11 +155,15 @@ class _LevelSegment extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: AnimatedContainer(
                 duration: duration,
-                curve: Curves.easeOutCubic,
+                curve: FlowMotion.enter,
                 width: constraints.maxWidth * fill.clamp(0, 1),
                 height: segmentHeight,
                 decoration: BoxDecoration(
-                  color: achieved ? sun : accentCyan,
+                  gradient: LinearGradient(
+                    colors: achieved
+                        ? const [FlowColors.amber, FlowColors.peach]
+                        : [accent.withValues(alpha: .7), accent],
+                  ),
                   borderRadius: BorderRadius.circular(8),
                 ),
               ),

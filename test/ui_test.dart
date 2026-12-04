@@ -14,26 +14,54 @@ import 'package:medicina_elemental/domain/models.dart';
 import 'package:medicina_elemental/domain/pharmacology_rationales.dart';
 import 'package:medicina_elemental/main.dart';
 import 'package:medicina_elemental/ui/practice.dart';
-import 'package:medicina_elemental/ui/shell.dart' show ClinicalAreaScreen, ClinicalScreen;
+import 'package:medicina_elemental/ui/home_experience.dart'
+    show PracticeHubScreen;
+import 'package:medicina_elemental/ui/shell.dart'
+    show
+        ClinicalAreaScreen,
+        ClinicalScreen,
+        LaboratoryScreen,
+        LearningReportsScreen,
+        LearningSettingsScreen,
+        PersonalScoresScreen,
+        PharmacologyScreen,
+        ProgressScreen,
+        ReviewFlagsScreen;
 import 'package:medicina_elemental/ui/level_progress.dart';
 import 'package:medicina_elemental/ui/theme.dart';
 import 'package:medicina_elemental/ui/zombie_lane.dart';
 import 'package:medicina_elemental/ui/story_screens.dart';
 import 'package:medicina_elemental/ui/story_hero_sprites.dart';
 import 'package:medicina_elemental/domain/story_mode.dart';
-import 'core_test.dart' show testBank, MemoryRepository, FakeClock;
+import 'package:drift/native.dart';
+import 'package:medicina_elemental/data/database.dart';
+import 'core_test.dart' show testBank, MemoryRepository, FakeClock, makeAttempt;
 
 class DelayedCheckpointRepository extends MemoryRepository {
   Completer<void>? gate;
 
   @override
-  Future<void> save(StudySession session, {Attempt? attempt, String? levelMilestonesPayload, String? storyProgressPayload}) async {
+  Future<void> save(
+    StudySession session, {
+    Attempt? attempt,
+    String? levelMilestonesPayload,
+    String? storyProgressPayload,
+  }) async {
     if (gate case final pending?) await pending.future;
-    await super.save(session, attempt: attempt, levelMilestonesPayload: levelMilestonesPayload, storyProgressPayload: storyProgressPayload);
+    await super.save(
+      session,
+      attempt: attempt,
+      levelMilestonesPayload: levelMilestonesPayload,
+      storyProgressPayload: storyProgressPayload,
+    );
   }
 }
 
-Future<void> capture(WidgetTester tester, String name, {Finder? surface}) async {
+Future<void> capture(
+  WidgetTester tester,
+  String name, {
+  Finder? surface,
+}) async {
   final boundary = tester.firstRenderObject<RenderRepaintBoundary>(
     surface ?? find.byType(RepaintBoundary),
   );
@@ -79,7 +107,12 @@ void main() {
     expect(contrast(nightText, nightCanvas), greaterThanOrEqualTo(7));
     expect(contrast(nightMuted, nightCanvas), greaterThanOrEqualTo(4.5));
     expect(contrast(errorCoral, nightSurface), greaterThanOrEqualTo(4.5));
-    expect(contrast(navy, accentCyan), greaterThanOrEqualTo(4.5));
+    expect(contrast(FlowColors.abyss, accentCyan), greaterThanOrEqualTo(4.5));
+    expect(
+      contrast(FlowColors.danger, nightSurface),
+      greaterThanOrEqualTo(4.5),
+    );
+    expect(contrast(FlowColors.ice, nightSurface), greaterThanOrEqualTo(7));
     for (final accent in [flowBlue, accentCyan, sun]) {
       expect(contrast(nightCanvas, accent), greaterThanOrEqualTo(4.5));
     }
@@ -178,7 +211,12 @@ void main() {
       expect(find.text('Avance de Práctica'), findsOneWidget);
       expect(find.text('0%'), findsOneWidget);
       expect(find.byType(NavigationBar), findsNothing);
-      await tester.scrollUntilVisible(find.byKey(const Key('home-start-story')), 300);
+      await tester.scrollUntilVisible(
+        find.byKey(const Key('home-start-story')),
+        300,
+      );
+      await tester.ensureVisible(find.byKey(const Key('home-start-story')));
+      await tester.pumpAndSettle();
       expect(find.text('Comenzar historia'), findsOneWidget);
       await tester.tap(find.byKey(const Key('home-start-story')));
       await tester.pumpAndSettle();
@@ -290,7 +328,10 @@ void main() {
       await tester.tap(respiratory);
       await tester.pumpAndSettle();
       expect(
-        find.textContaining('La clindamicina tiene actividad', findRichText: true),
+        find.textContaining(
+          'La clindamicina tiene actividad',
+          findRichText: true,
+        ),
         findsOneWidget,
       );
       await tester.tap(respiratory);
@@ -312,7 +353,10 @@ void main() {
       expect(c.history, historyBeforeExplore);
       expect(c.storyProgress, campaignBeforeExplore);
       await tapAppBack(tester);
-      await tester.drag(find.byKey(const Key('home-scroll')), const Offset(0, 900));
+      await tester.drag(
+        find.byKey(const Key('home-scroll')),
+        const Offset(0, 900),
+      );
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('home-practice')));
       await tester.pumpAndSettle();
@@ -386,9 +430,7 @@ void main() {
       await tapAppBack(tester);
       expect(find.byKey(const Key('home-practice-action')), findsOneWidget);
       expect(find.text('Continuar práctica'), findsOneWidget);
-      await tester.ensureVisible(
-        find.byKey(const Key('home-practice-action')),
-      );
+      await tester.ensureVisible(find.byKey(const Key('home-practice-action')));
       await tester.tap(find.byKey(const Key('home-practice-action')));
       await tester.pump(const Duration(milliseconds: 250));
       await tester.tap(find.byTooltip('Pausar sesión'));
@@ -426,17 +468,402 @@ void main() {
       expect(find.text('Configuración de aprendizaje'), findsOneWidget);
       expect(find.text('90%'), findsWidgets);
       await capture(tester, 'flow-settings-phone');
-      await tester.tap(find.widgetWithText(ChoiceChip, '85%').first);
+      await tester.tap(find.text('85%').first);
       await tester.fling(find.byType(ListView), const Offset(0, -600), 1000);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Guardar configuración'));
       await tester.pumpAndSettle();
       expect(c.policy.masteryAccuracyCutoff, .85);
-      expect(find.text('Configuración de aprendizaje'), findsOneWidget);
+      // Still on the settings screen (its app bar title).
+      expect(find.text('Ajustes'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );
-  testWidgets('transición de Inicio a Práctica con movimiento activo', (tester) async {
+  testWidgets('una partida de Historia pendiente no bloquea Laboratorio', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final c = StudyController(
+      MemoryRepository(),
+      testBank(),
+      clock: FakeClock(),
+    );
+    expect(
+      await c.tryStartStoryStage(StoryWorldCatalog.world1.stages.first),
+      isTrue,
+    );
+    final story = c.session!;
+    useReducedMotionForSettlingHomeTests(tester);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => c)],
+        child: MaterialApp(
+          theme: navigationTheme(),
+          home: const Scaffold(body: LaboratoryScreen()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final start = find.text('Comenzar sesión');
+    await tester.scrollUntilVisible(
+      start,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(start);
+    await tester.pumpAndSettle();
+    expect(find.text('Tienes una sesión pendiente'), findsOneWidget);
+    await capture(
+      tester,
+      'flow-pending-dialog-phone',
+      surface: find
+          .ancestor(
+            of: find.byType(AlertDialog),
+            matching: find.byType(RepaintBoundary),
+          )
+          .last,
+    );
+    await tester.tap(find.byKey(const Key('pending-session-close')));
+    // The practice screen keeps its clock running, so it never settles.
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(c.session!.id, isNot(story.id));
+    expect(c.session!.purpose, isNot('story'));
+    expect(c.session!.moduleId, 'laboratory');
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('un informe con diez sesiones muestra cifras y fechas legibles', (
+    tester,
+  ) async {
+    late AppDatabase db;
+    await tester.runAsync(() async {
+      db = AppDatabase(NativeDatabase.memory());
+      final content = ContentBank(
+        '{"version":"test","templates":[],"sources":[]}',
+        clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
+      );
+      final q = content.instantiate(content.clinicalTemplates.first, Random(2));
+      for (var i = 0; i < 10; i++) {
+        final at = DateTime.utc(2026, 1, 1).add(Duration(days: i));
+        final a = makeAttempt(q, correct: i.isEven, session: 'c$i', at: at);
+        await db.save(
+          StudySession(
+            id: 'c$i',
+            mode: 'study',
+            moduleId: 'clinical',
+            limit: 1,
+            completed: true,
+            completedAt: at,
+            completionReason: 'natural',
+            question: q,
+            attempts: [a],
+          ),
+          attempt: a,
+        );
+      }
+    });
+    addTearDown(() => tester.runAsync(db.close));
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          studyProvider.overrideWith(
+            (ref) => StudyController(db, testBank(), clock: FakeClock()),
+          ),
+        ],
+        child: MaterialApp(
+          theme: navigationTheme(),
+          home: const LearningReportsScreen(),
+        ),
+      ),
+    );
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 300)),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 2));
+    expect(tester.takeException(), isNull);
+    expect(find.text('50%'), findsOneWidget);
+    expect(find.text('10'), findsWidgets);
+    expect(find.text('5 correctas'), findsOneWidget);
+    expect(find.textContaining('T00:00'), findsNothing);
+    expect(
+      find.textContaining(RegExp(r'^Sesiones del \d\d/\d\d/\d{4} al ')),
+      findsOneWidget,
+    );
+    await capture(tester, 'report-filled');
+  });
+  testWidgets('las pantallas caben con texto al 200 %, apaisado y tablet', (
+    tester,
+  ) async {
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    useReducedMotionForSettlingHomeTests(tester);
+    tester.view.devicePixelRatio = 1;
+
+    final c = StudyController(
+      MemoryRepository(),
+      testBank(),
+      clock: FakeClock(),
+    );
+    await c.addReviewFlag(
+      question: (await c.start() ? c.session!.question : null)!,
+      reason: 'Respuesta discutible',
+    );
+    c.questionVisible();
+    await c.answer(c.session!.question.answer);
+    await c.finish();
+    final practice = c.session!;
+    c.personalScores = [
+      PersonalScoreRecord(
+        sessionId: 's',
+        score: 1840,
+        completedAt: DateTime(2026, 12, 1),
+        level: 2,
+        mode: 'quick',
+        questionLimit: 10,
+        answeredCount: 10,
+        scorePolicyVersion: 'v1',
+      ),
+    ];
+    final story = StudyController(
+      MemoryRepository(),
+      testBank(),
+      clock: FakeClock(),
+    );
+    await story.tryStartStoryStage(StoryWorldCatalog.world1.stages.first);
+    await tester.runAsync(
+      () => StorySprite.precacheAsset(StoryHeroSprites.asset),
+    );
+
+    // One scope per controller: a new scope would dispose it.
+    final groups = <(StudyController, Map<String, Widget>)>[
+      (
+        c,
+        {
+          'laboratorio': const Scaffold(body: LaboratoryScreen()),
+          'clínica': const Scaffold(body: ClinicalAreaScreen()),
+          'fármacos': const Scaffold(body: PharmacologyScreen()),
+          'ajustes': const LearningSettingsScreen(),
+          'practicar': const PracticeHubScreen(),
+          'progreso': const Scaffold(body: ProgressScreen()),
+          'puntajes': const PersonalScoresScreen(),
+          'observaciones': const ReviewFlagsScreen(),
+          'resumen': SummaryScreen(session: practice),
+        },
+      ),
+      (story, {'historia': StoryResultScreen(session: story.session!)}),
+    ];
+    for (final (controller, screens) in groups) {
+      final overrides = [studyProvider.overrideWith((ref) => controller)];
+      for (final (size, scale) in [
+        (const Size(360, 740), 2.0),
+        (const Size(740, 360), 1.0),
+        (const Size(1024, 768), 1.0),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        for (final MapEntry(key: name, value: screen) in screens.entries) {
+          await tester.pumpWidget(
+            ProviderScope(
+              overrides: overrides,
+              child: MaterialApp(
+                key: ValueKey('$name-$size-$scale'),
+                theme: navigationTheme(),
+                home: screen,
+              ),
+            ),
+          );
+          await tester.pump(const Duration(seconds: 1));
+          expect(
+            tester.takeException(),
+            isNull,
+            reason: '$name at $size, text x$scale',
+          );
+        }
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('un caso clínico largo deja todas las respuestas a la vista', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    useReducedMotionForSettlingHomeTests(tester);
+    final bank = ContentBank(
+      File('assets/content/laboratory.json').readAsStringSync(),
+      clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
+    );
+    // The case from a phone report: five options, two of them two lines long.
+    final question = bank.instantiate(
+      bank.clinicalTemplates.firstWhere(
+        (item) => (item['prompt'] as String).contains(
+          'recién nacido prematuro solicita',
+        ),
+      ),
+      Random(0),
+    );
+    for (final size in const [Size(360, 640), Size(360, 740), Size(412, 915)]) {
+      tester.view.physicalSize = size;
+      // A new scope disposes its controller, so each size gets its own.
+      final c = StudyController(MemoryRepository(), bank, clock: FakeClock());
+      c.session = StudySession(
+        id: 's-largo',
+        mode: 'quick',
+        moduleId: 'clinical',
+        limit: 336,
+        remainingPracticeMs: 600000,
+        question: question,
+        performanceFilter: 'unpracticed',
+      );
+      c.questionVisible();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [studyProvider.overrideWith((ref) => c)],
+          child: MaterialApp(
+            theme: navigationTheme(),
+            home: const RepaintBoundary(child: PracticeScreen()),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull, reason: '$size');
+      for (final option in question.options) {
+        expect(
+          tester.getRect(find.text(option)).bottom,
+          lessThanOrEqualTo(size.height),
+          reason: '«$option» queda fuera de la pantalla en $size',
+        );
+      }
+      expect(find.text('TAREA 1'), findsOneWidget);
+      if (size.height == 740) await capture(tester, 'clinical-long-case-phone');
+      // After answering, the explanation and «Continuar» must be reachable too.
+      await tester.tap(find.text(question.options.first));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.takeException(), isNull, reason: 'respondida $size');
+      expect(
+        tester.getRect(find.text('Continuar')).bottom,
+        lessThanOrEqualTo(size.height),
+        reason: 'Continuar fuera de la pantalla en $size',
+      );
+      if (size.height == 740) {
+        await capture(tester, 'clinical-long-case-answered-phone');
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+
+    // Four options with one long dose: two columns would make every tile
+    // that tall, so they stack in one column and fit a small phone.
+    tester.view.physicalSize = const Size(360, 640);
+    final pharmBank = ContentBank(
+      File('assets/content/laboratory.json').readAsStringSync(),
+      pharmacologyJson: File(
+        'assets/content/pharmacology.json',
+      ).readAsStringSync(),
+    );
+    final dose = pharmBank.instantiate(
+      pharmBank.templates.firstWhere(
+        (item) => item['id'] == 'dose_procainamide_stable_wide_qrs',
+      ),
+      Random(0),
+    );
+    final c = StudyController(
+      MemoryRepository(),
+      pharmBank,
+      clock: FakeClock(),
+    );
+    c.session = StudySession(
+      id: 's-dosis',
+      mode: 'quick',
+      moduleId: 'pharmacology',
+      limit: 10,
+      question: dose,
+    );
+    c.questionVisible();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => c)],
+        child: MaterialApp(
+          theme: navigationTheme(),
+          home: const PracticeScreen(),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(seconds: 1));
+    for (final option in dose.options) {
+      expect(
+        tester.getRect(find.text(option)).bottom,
+        lessThanOrEqualTo(640),
+        reason: '«$option» queda fuera en 360x640',
+      );
+    }
+  });
+
+  testWidgets('observaciones y puntajes caben en un teléfono de 360 px', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final c = StudyController(
+      MemoryRepository(),
+      testBank(),
+      clock: FakeClock(),
+    );
+    await c.start();
+    c.questionVisible();
+    await c.addReviewFlag(
+      question: c.session!.question,
+      reason: 'Respuesta discutible',
+      note: 'Revisar la guía vigente.',
+    );
+    c.personalScores = [
+      for (var i = 0; i < 4; i++)
+        PersonalScoreRecord(
+          sessionId: 's$i',
+          score: 1840 - i * 215,
+          completedAt: DateTime(2026, 12, 1 + i, 21, 5),
+          level: 2,
+          mode: 'quick',
+          questionLimit: 10,
+          answeredCount: 10,
+          scorePolicyVersion: 'v1',
+        ),
+    ];
+    Future<void> show(Widget screen, String name) async {
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [studyProvider.overrideWith((ref) => c)],
+          child: MaterialApp(theme: navigationTheme(), home: screen),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await capture(tester, name);
+      expect(tester.takeException(), isNull);
+    }
+
+    await show(const ReviewFlagsScreen(), 'flow-review-flags-phone');
+    expect(find.text('Respuesta discutible'), findsOneWidget);
+    expect(find.text('Pendientes · 1'), findsOneWidget);
+    await show(const PersonalScoresScreen(), 'flow-personal-scores-phone');
+    expect(find.text('1.840 pts', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('transición de Inicio a Práctica con movimiento activo', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -456,9 +883,15 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 110));
     final title = find.text('Practicar');
-    final slide = find.ancestor(of: title, matching: find.byType(SlideTransition));
+    final slide = find.ancestor(
+      of: title,
+      matching: find.byType(SlideTransition),
+    );
     expect(slide, findsWidgets);
-    expect(tester.widget<SlideTransition>(slide.first).position.value.dy, greaterThan(0));
+    expect(
+      tester.widget<SlideTransition>(slide.first).position.value.dy,
+      greaterThan(0),
+    );
     await capture(
       tester,
       'flow-practice-transition-midpoint',
@@ -468,12 +901,17 @@ void main() {
     expect(find.text('Clínica').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
     await tapAppBack(tester);
-    expect(find.byKey(const Key('home-practice')).hitTestable(), findsOneWidget);
+    expect(
+      find.byKey(const Key('home-practice')).hitTestable(),
+      findsOneWidget,
+    );
   });
   test('el índice distribuido permite cargar todos los bancos clínicos', () {
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
-      clinicalIndexJson: File('assets/content/clinical_index.json').readAsStringSync(),
+      clinicalIndexJson: File(
+        'assets/content/clinical_index.json',
+      ).readAsStringSync(),
     );
     expect(bank.clinicalAreas, isNotEmpty);
     for (final area in bank.clinicalAreas) {
@@ -483,7 +921,9 @@ void main() {
       expect(bank.loadedClinicalCategories, contains(id));
     }
   });
-  testWidgets('captura el selector de Clínica en tablet y teléfono', (tester) async {
+  testWidgets('captura el selector de Clínica en tablet y teléfono', (
+    tester,
+  ) async {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -491,7 +931,9 @@ void main() {
       MemoryRepository(),
       ContentBank(
         File('assets/content/laboratory.json').readAsStringSync(),
-        clinicalIndexJson: File('assets/content/clinical_index.json').readAsStringSync(),
+        clinicalIndexJson: File(
+          'assets/content/clinical_index.json',
+        ).readAsStringSync(),
       ),
     );
     for (final (size, name) in [
@@ -499,16 +941,18 @@ void main() {
       (const Size(360, 640), 'flow-clinica-selector-phone'),
     ]) {
       tester.view.physicalSize = size;
-      await tester.pumpWidget(ProviderScope(
-        overrides: [studyProvider.overrideWith((ref) => controller)],
-        child: MaterialApp(
-          theme: appTheme(),
-          home: Scaffold(
-            appBar: AppBar(title: const Text('Clínica')),
-            body: const ClinicalAreaScreen(),
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [studyProvider.overrideWith((ref) => controller)],
+          child: MaterialApp(
+            theme: appTheme(),
+            home: Scaffold(
+              appBar: AppBar(title: const Text('Clínica')),
+              body: const ClinicalAreaScreen(),
+            ),
           ),
         ),
-      ));
+      );
       await tester.pumpAndSettle();
       expect(find.text('Repaso por ensayos'), findsOneWidget);
       expect(tester.takeException(), isNull);
@@ -646,7 +1090,10 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.byKey(const Key('home-progress-ring')), 200);
+    await tester.scrollUntilVisible(
+      find.byKey(const Key('home-progress-ring')),
+      200,
+    );
     expect(find.text('Avance de Práctica'), findsOneWidget);
     expect(find.byType(NavigationBar), findsNothing);
     expect(tester.takeException(), isNull);
@@ -674,8 +1121,12 @@ void main() {
     expect(find.byKey(const Key('home-progress-ring')), findsOneWidget);
     await tester.scrollUntilVisible(find.byKey(const Key('home-history')), 300);
     expect(find.byKey(const Key('home-history')), findsOneWidget);
-    expect(find.byType(Image), findsWidgets);
-    expect(tester.getSize(find.byType(Image).first).height, greaterThan(0));
+    // Home's imagery is now drawn (helix, glyphs, Story sprite), not raster.
+    expect(find.byType(StorySprite), findsWidgets);
+    expect(
+      tester.getSize(find.byType(StorySprite).first).height,
+      greaterThan(0),
+    );
     expect(tester.binding.hasScheduledFrame, isTrue);
     await capture(tester, 'home-animated-phone');
     expect(tester.takeException(), isNull);
@@ -737,11 +1188,19 @@ void main() {
   testWidgets('celebra cuando una pregunta clínica se aprende', (tester) async {
     const audioChannel = MethodChannel('elementary/practice_audio');
     final sounds = <String>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(audioChannel, (call) async {
-      sounds.add(call.method);
-      return null;
-    });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(audioChannel, null));
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      audioChannel,
+      (call) async {
+        sounds.add(call.method);
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        audioChannel,
+        null,
+      ),
+    );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
@@ -791,31 +1250,53 @@ void main() {
   testWidgets('el sonido acompaña la consolidación clínica', (tester) async {
     const channel = MethodChannel('elementary/practice_audio');
     final calls = <String>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
       calls.add(call.method);
       return null;
     });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
     await controller.start(moduleId: 'clinical');
     final question = controller.session!.question;
     final before = DateTime.now().subtract(const Duration(hours: 30));
     for (var i = 0; i < 3; i++) {
-      controller.history.add(Attempt(
-        id: 'old-$i', sessionId: 'old-$i', mode: 'quick', question: question,
-        selected: question.answer, elapsedMs: 1000, timedOut: false,
-        at: before.add(Duration(hours: i)), masteryBefore: 0, masteryAfter: 0,
-      ));
+      controller.history.add(
+        Attempt(
+          id: 'old-$i',
+          sessionId: 'old-$i',
+          mode: 'quick',
+          question: question,
+          selected: question.answer,
+          elapsedMs: 1000,
+          timedOut: false,
+          at: before.add(Duration(hours: i)),
+          masteryBefore: 0,
+          masteryAfter: 0,
+        ),
+      );
     }
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     await controller.answer(question.answer);
     await tester.pump();
@@ -824,25 +1305,40 @@ void main() {
     expect(calls.where((method) => method == 'mastery'), hasLength(1));
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('las rachas reproducen las tres fanfarrias en orden', (tester) async {
+  testWidgets('las rachas reproducen las tres fanfarrias en orden', (
+    tester,
+  ) async {
     const channel = MethodChannel('elementary/practice_audio');
     final calls = <String>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
       calls.add(call.method);
       return null;
     });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
     await controller.start(moduleId: 'clinical');
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     for (var i = 0; i < 9; i++) {
       await controller.answer(controller.session!.question.answer);
@@ -852,29 +1348,45 @@ void main() {
         await tester.pump();
       }
     }
-    expect(calls.where((call) => call.startsWith('fanfare_')).toList(),
-        ['fanfare_f', 'fanfare_g', 'fanfare_a']);
+    expect(calls.where((call) => call.startsWith('fanfare_')).toList(), [
+      'fanfare_f',
+      'fanfare_g',
+      'fanfare_a',
+    ]);
     await tester.pumpWidget(const SizedBox());
   });
   testWidgets('al completar la sesión suena una sola vez', (tester) async {
     const channel = MethodChannel('elementary/practice_audio');
     final calls = <String>[];
-    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (call) async {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, (
+      call,
+    ) async {
       calls.add(call.method);
       return null;
     });
-    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(channel, null));
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        channel,
+        null,
+      ),
+    );
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
     await controller.start(moduleId: 'clinical', sessionLimit: 1);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     await controller.answer(controller.session!.question.answer);
     await tester.pump();
@@ -885,26 +1397,47 @@ void main() {
     expect(calls.where((call) => call == 'session_complete'), hasLength(1));
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('diez minutos solo ofrece preguntas sin practicar', (tester) async {
+  testWidgets('diez minutos solo ofrece preguntas sin practicar', (
+    tester,
+  ) async {
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
-    final practicedTemplate = bank.templates.firstWhere((item) =>
-        item['moduleId'] == 'clinical' && item['clinicalTheme'] == 'asma');
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
+    final practicedTemplate = bank.templates.firstWhere(
+      (item) =>
+          item['moduleId'] == 'clinical' && item['clinicalTheme'] == 'asma',
+    );
     final practiced = bank.instantiate(practicedTemplate, Random(3));
-    controller.history.add(Attempt(
-      id: 'practiced', sessionId: 'old', mode: 'quick', question: practiced,
-      selected: practiced.answer, elapsedMs: 1000, timedOut: false,
-      at: DateTime.now(), masteryBefore: 0, masteryAfter: 0,
-    ));
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const ClinicalScreen()),
-    ));
+    controller.history.add(
+      Attempt(
+        id: 'practiced',
+        sessionId: 'old',
+        mode: 'quick',
+        question: practiced,
+        selected: practiced.answer,
+        elapsedMs: 1000,
+        timedOut: false,
+        at: DateTime.now(),
+        masteryBefore: 0,
+        masteryAfter: 0,
+      ),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const ClinicalScreen()),
+      ),
+    );
     await tester.pumpAndSettle();
-    final folder = find.byKey(const PageStorageKey('clinical-folder-respiratorio'));
+    final folder = find.byKey(
+      const PageStorageKey('clinical-folder-respiratorio'),
+    );
     await tester.ensureVisible(folder);
     await tester.tap(folder);
     await tester.pumpAndSettle();
@@ -935,24 +1468,40 @@ void main() {
     expect(session.remainingPracticeMs, 600000);
     expect(session.limit, greaterThan(10));
     expect(session.question.templateId, isNot(practiced.templateId));
-    expect(StudySession.fromJson(session.toJson()).performanceFilter, 'unpracticed');
+    expect(
+      StudySession.fromJson(session.toJson()).performanceFilter,
+      'unpracticed',
+    );
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('Clínica habilita alternativas al mostrar cada pregunta', (tester) async {
+  testWidgets('Clínica habilita alternativas al mostrar cada pregunta', (
+    tester,
+  ) async {
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
     await controller.start(moduleId: 'clinical', sessionLimit: 2);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     expect(controller.canAnswer, isTrue);
-    expect(tester.widget<OutlinedButton>(find.byKey(const Key('answer-0'))).onPressed, isNotNull);
+    expect(
+      tester
+          .widget<OutlinedButton>(find.byKey(const Key('answer-0')))
+          .onPressed,
+      isNotNull,
+    );
     final first = controller.session!.question;
     await controller.answer(first.answer);
     await tester.pump();
@@ -961,46 +1510,60 @@ void main() {
     await tester.pump(const Duration(milliseconds: 100));
     expect(controller.session!.question.id, isNot(first.id));
     expect(controller.canAnswer, isTrue);
-    expect(tester.widget<OutlinedButton>(find.byKey(const Key('answer-0'))).onPressed, isNotNull);
-    await tester.pumpWidget(const SizedBox());
-  });
-  testWidgets('guardar el tiempo no desplaza alternativas ni retrocede el reloj', (tester) async {
-    tester.view.physicalSize = const Size(1200, 800);
-    tester.view.devicePixelRatio = 1;
-    final bank = ContentBank(
-      File('assets/content/laboratory.json').readAsStringSync(),
-      clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
+    expect(
+      tester
+          .widget<OutlinedButton>(find.byKey(const Key('answer-0')))
+          .onPressed,
+      isNotNull,
     );
-    final repository = DelayedCheckpointRepository();
-    final controller = StudyController(repository, bank, clock: FakeClock());
-    await controller.start(moduleId: 'clinical', practiceDurationMs: 600000);
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
-    await tester.pump();
-    controller.questionVisible();
-    final answer = find.byKey(const ValueKey('answer-0'));
-    final baseline = tester.getRect(answer);
-    repository.gate = Completer<void>();
-    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5100)));
-    final before = controller.practiceRemainingMs!;
-    controller.checkTimeout();
-    expect(controller.isTimerCheckpoint, isTrue);
-    expect(controller.practiceRemainingMs, lessThanOrEqualTo(before));
-    await tester.pump();
-    expect(find.text('Guardando…'), findsNothing);
-    expect(tester.getRect(answer), baseline);
-    repository.gate!.complete();
-    await tester.pump();
-    await tester.pump();
-    expect(controller.isTimerCheckpoint, isFalse);
-    expect(tester.getRect(answer), baseline);
     await tester.pumpWidget(const SizedBox());
-    tester.view.resetPhysicalSize();
-    tester.view.resetDevicePixelRatio();
   });
-  testWidgets('activar lápiz mantiene las alternativas inmóviles', (tester) async {
+  testWidgets(
+    'guardar el tiempo no desplaza alternativas ni retrocede el reloj',
+    (tester) async {
+      tester.view.physicalSize = const Size(1200, 800);
+      tester.view.devicePixelRatio = 1;
+      final bank = ContentBank(
+        File('assets/content/laboratory.json').readAsStringSync(),
+        clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
+      );
+      final repository = DelayedCheckpointRepository();
+      final controller = StudyController(repository, bank, clock: FakeClock());
+      await controller.start(moduleId: 'clinical', practiceDurationMs: 600000);
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [studyProvider.overrideWith((ref) => controller)],
+          child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+        ),
+      );
+      await tester.pump();
+      controller.questionVisible();
+      final answer = find.byKey(const ValueKey('answer-0'));
+      final baseline = tester.getRect(answer);
+      repository.gate = Completer<void>();
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5100)),
+      );
+      final before = controller.practiceRemainingMs!;
+      controller.checkTimeout();
+      expect(controller.isTimerCheckpoint, isTrue);
+      expect(controller.practiceRemainingMs, lessThanOrEqualTo(before));
+      await tester.pump();
+      expect(find.text('Guardando…'), findsNothing);
+      expect(tester.getRect(answer), baseline);
+      repository.gate!.complete();
+      await tester.pump();
+      await tester.pump();
+      expect(controller.isTimerCheckpoint, isFalse);
+      expect(tester.getRect(answer), baseline);
+      await tester.pumpWidget(const SizedBox());
+      tester.view.resetPhysicalSize();
+      tester.view.resetDevicePixelRatio();
+    },
+  );
+  testWidgets('activar lápiz mantiene las alternativas inmóviles', (
+    tester,
+  ) async {
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
@@ -1008,36 +1571,53 @@ void main() {
     for (final size in [const Size(1200, 800), const Size(800, 1200)]) {
       tester.view.physicalSize = size;
       tester.view.devicePixelRatio = 1;
-      final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
+      final controller = StudyController(
+        MemoryRepository(),
+        bank,
+        clock: FakeClock(),
+      );
       await controller.start(moduleId: 'clinical');
-      await tester.pumpWidget(ProviderScope(
-        overrides: [studyProvider.overrideWith((ref) => controller)],
-        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-      ));
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [studyProvider.overrideWith((ref) => controller)],
+          child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+        ),
+      );
       await tester.pump(const Duration(milliseconds: 300));
       final option = find.byKey(const ValueKey('answer-0'));
-      final scroll = tester.widget<SingleChildScrollView>(
-        find.byKey(const ValueKey('practice-question-scroll')),
-      ).controller!;
+      final scroll = tester
+          .widget<SingleChildScrollView>(
+            find.byKey(const ValueKey('practice-question-scroll')),
+          )
+          .controller!;
       scroll.jumpTo(scroll.position.maxScrollExtent);
       await tester.pump();
       final baseline = tester.getRect(option);
       final answerRects = <Finder, Rect>{
         for (var i = 0; i < controller.session!.question.options.length; i++)
-          find.byKey(ValueKey('answer-$i')):
-              tester.getRect(find.byKey(ValueKey('answer-$i'))),
+          find.byKey(ValueKey('answer-$i')): tester.getRect(
+            find.byKey(ValueKey('answer-$i')),
+          ),
       };
       void checkAnswers() {
         for (final entry in answerRects.entries) {
-          expect(tester.getRect(entry.key), entry.value,
-              reason: 'answer moved while using the pen, size $size');
+          expect(
+            tester.getRect(entry.key),
+            entry.value,
+            reason: 'answer moved while using the pen, size $size',
+          );
         }
       }
+
       final offset = scroll.offset;
       await tester.tap(find.byTooltip('Herramientas de anotación'));
       for (final time in [0, 16, 50, 200, 500]) {
         await tester.pump(Duration(milliseconds: time));
-        expect(tester.getRect(option), baseline, reason: 'size $size at $time ms');
+        expect(
+          tester.getRect(option),
+          baseline,
+          reason: 'size $size at $time ms',
+        );
         expect(scroll.offset, offset, reason: 'scroll size $size at $time ms');
       }
       // Reproduce pen hover and drawing over an answer, not just the toolbar.
@@ -1076,14 +1656,28 @@ void main() {
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: Scaffold(appBar: AppBar(title: const Text('Clínica')), body: const ClinicalScreen())),
-    ));
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(
+          theme: appTheme(),
+          home: Scaffold(
+            appBar: AppBar(title: const Text('Clínica')),
+            body: const ClinicalScreen(),
+          ),
+        ),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('clinical-theme-asma')), findsNothing);
-    await tester.tap(find.byKey(const PageStorageKey('clinical-folder-respiratorio')));
+    await tester.tap(
+      find.byKey(const PageStorageKey('clinical-folder-respiratorio')),
+    );
     await tester.pumpAndSettle();
     final obstructive = find.byKey(
       const PageStorageKey('clinical-folder-obstructivas_y_funcion_pulmonar'),
@@ -1098,7 +1692,10 @@ void main() {
     await tester.ensureVisible(asma);
     await tester.tap(asma);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('clinical-start')).hitTestable(), findsOneWidget);
+    expect(
+      find.byKey(const Key('clinical-start')).hitTestable(),
+      findsOneWidget,
+    );
     await capture(tester, 'flow-clinica-configurar-tablet');
     await tester.pumpWidget(const SizedBox());
   });
@@ -1107,22 +1704,33 @@ void main() {
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const ClinicalScreen()),
-    ));
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const ClinicalScreen()),
+      ),
+    );
     await tester.pumpAndSettle();
     final surgery = find.byKey(const PageStorageKey('clinical-folder-cirugia'));
     await tester.ensureVisible(surgery);
     await tester.pumpAndSettle();
     await tester.tap(surgery);
     await tester.pumpAndSettle();
-    final urology = find.byKey(const PageStorageKey('clinical-folder-urologia'));
+    final urology = find.byKey(
+      const PageStorageKey('clinical-folder-urologia'),
+    );
     await tester.ensureVisible(urology);
     await tester.pumpAndSettle();
     expect(urology, findsOneWidget);
-    expect(find.byKey(const Key('clinical-theme-urologia_hematuria')), findsNothing);
+    expect(
+      find.byKey(const Key('clinical-theme-urologia_hematuria')),
+      findsNothing,
+    );
     await tester.tap(urology);
     await tester.pumpAndSettle();
     final topic = find.byKey(const Key('clinical-theme-urologia_hematuria'));
@@ -1142,18 +1750,31 @@ void main() {
     final template = bank.clinicalTemplates.firstWhere(
       (item) => item['sourceMetadata']['shortCode'] == 'CL-2782',
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
-    await controller.start(moduleId: 'clinical', concepts: {template['conceptId'] as String});
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
+    await controller.start(
+      moduleId: 'clinical',
+      concepts: {template['conceptId'] as String},
+    );
     final question = controller.session!.question;
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     final prompt = find.byKey(ValueKey(('prompt', question.id)));
-    final table = find.byWidgetPredicate((widget) => widget is Image &&
-        widget.image is AssetImage &&
-        (widget.image as AssetImage).assetName == 'assets/content/clinical_images/cl-2782-tabla.png');
+    final table = find.byWidgetPredicate(
+      (widget) =>
+          widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName ==
+              'assets/content/clinical_images/cl-2782-tabla.png',
+    );
     expect(table, findsOneWidget);
     expect(tester.getTopLeft(prompt).dy, lessThan(tester.getTopLeft(table).dy));
     await capture(tester, 'flow-clinical-question');
@@ -1161,7 +1782,9 @@ void main() {
     expect(tester.takeException(), isNull);
     await tester.pumpWidget(const SizedBox());
   });
-  testWidgets('CL-220 muestra la impedanciometría dentro del enunciado', (tester) async {
+  testWidgets('CL-220 muestra la impedanciometría dentro del enunciado', (
+    tester,
+  ) async {
     final bank = ContentBank(
       File('assets/content/laboratory.json').readAsStringSync(),
       clinicalJson: File('assets/content/clinical.json').readAsStringSync(),
@@ -1169,19 +1792,32 @@ void main() {
     final template = bank.clinicalTemplates.firstWhere(
       (item) => item['sourceMetadata']['shortCode'] == 'CL-220',
     );
-    final controller = StudyController(MemoryRepository(), bank, clock: FakeClock());
-    await controller.start(moduleId: 'clinical', concepts: {template['conceptId'] as String});
+    final controller = StudyController(
+      MemoryRepository(),
+      bank,
+      clock: FakeClock(),
+    );
+    await controller.start(
+      moduleId: 'clinical',
+      concepts: {template['conceptId'] as String},
+    );
     final question = controller.session!.question;
-    await tester.pumpWidget(ProviderScope(
-      overrides: [studyProvider.overrideWith((ref) => controller)],
-      child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
-    ));
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [studyProvider.overrideWith((ref) => controller)],
+        child: MaterialApp(theme: appTheme(), home: const PracticeScreen()),
+      ),
+    );
     await tester.pump();
     final before = find.byKey(ValueKey(('prompt', question.id)));
     final after = find.byKey(ValueKey(('prompt-after-image', question.id)));
-    final image = find.byWidgetPredicate((widget) => widget is Image &&
-        widget.image is AssetImage &&
-        (widget.image as AssetImage).assetName == 'assets/content/clinical_images/cl-220-impedanciometria.png');
+    final image = find.byWidgetPredicate(
+      (widget) =>
+          widget is Image &&
+          widget.image is AssetImage &&
+          (widget.image as AssetImage).assetName ==
+              'assets/content/clinical_images/cl-220-impedanciometria.png',
+    );
     expect(before, findsOneWidget);
     expect(image, findsOneWidget);
     expect(after, findsOneWidget);
@@ -1457,6 +2093,10 @@ void main() {
     },
   );
   testWidgets('story results retain the gold campaign accent', (tester) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
     final c = StudyController(
       MemoryRepository(),
       testBank(),
@@ -1476,6 +2116,8 @@ void main() {
       ),
     );
     await tester.pump();
+    await tester.pump(const Duration(seconds: 2));
+    await capture(tester, 'story-result-phone');
     expect(find.text('Resultado de etapa'), findsOneWidget);
     expect(
       Theme.of(

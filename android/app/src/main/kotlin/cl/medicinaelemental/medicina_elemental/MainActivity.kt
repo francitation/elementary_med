@@ -11,7 +11,10 @@ import android.content.Intent
 import android.content.ClipData
 import android.content.pm.PackageManager
 import android.net.Uri
+import android.media.AudioAttributes
+import android.media.AudioManager
 import android.media.MediaPlayer
+import android.media.SoundPool
 import android.os.Build
 import android.provider.Settings
 import androidx.core.content.FileProvider
@@ -35,6 +38,22 @@ class MainActivity : FlutterActivity() {
     override fun onPause() {
         stopPracticeAudio()
         super.onPause()
+    }
+
+    // Short interface sounds: SoundPool keeps them decoded so a tap plays without latency.
+    private val uiSounds by lazy {
+        SoundPool.Builder().setMaxStreams(3).setAudioAttributes(
+            AudioAttributes.Builder()
+                .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+                .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+                .build()
+        ).build()
+    }
+    private val uiSoundIds = mutableMapOf<String, Int>()
+
+    override fun onDestroy() {
+        if (uiSoundIds.isNotEmpty()) uiSounds.release()
+        super.onDestroy()
     }
 
     private val channelName = "elementary/learning_reports"
@@ -182,6 +201,22 @@ class MainActivity : FlutterActivity() {
                 } catch (error: Exception) {
                     result.error("pomodoro_error", error.message, null)
                 }
+            }
+        if (uiSoundIds.isEmpty()) {
+            mapOf(
+                "tap" to R.raw.ui_tap, "select" to R.raw.ui_select, "correct" to R.raw.ui_correct,
+                "wrong" to R.raw.ui_wrong, "shimmer" to R.raw.ui_shimmer,
+            ).forEach { (name, id) -> uiSoundIds[name] = uiSounds.load(this, id, 1) }
+        }
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elementary/ui_sound")
+            .setMethodCallHandler { call, result ->
+                // Silent and vibrate mode mean no interface sounds; haptics still play.
+                val audio = getSystemService(AudioManager::class.java)
+                val id = uiSoundIds[call.argument<String>("name")]
+                if (call.method == "play" && id != null && audio.ringerMode == AudioManager.RINGER_MODE_NORMAL) {
+                    uiSounds.play(id, 1f, 1f, 1, 0, 1f)
+                }
+                result.success(null)
             }
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "elementary/practice_audio")
             .setMethodCallHandler { call, result ->

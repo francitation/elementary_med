@@ -70,6 +70,7 @@ class _BootstrapState extends State<Bootstrap> {
     _db = database;
     final controller = StudyController(database, bank);
     await controller.load();
+    FlowSounds.enabled = await database.readConfig('ui_sounds') != 'off';
     return controller;
   }
 
@@ -171,22 +172,7 @@ class _StartupLoadingViewState extends State<StartupLoadingView> {
             ),
           ),
           const SizedBox(height: 20),
-          Text.rich(
-            TextSpan(
-              style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                fontWeight: FontWeight.w800,
-                color: nightText,
-              ),
-              children: const [
-                TextSpan(text: 'Elementary'),
-                TextSpan(
-                  text: '•med',
-                  style: TextStyle(color: accentCyan),
-                ),
-              ],
-            ),
-            textAlign: TextAlign.center,
-          ),
+          const FlowWordmark(size: 30),
           const SizedBox(height: 12),
           AnimatedSwitcher(
             duration: MediaQuery.disableAnimationsOf(context)
@@ -196,13 +182,17 @@ class _StartupLoadingViewState extends State<StartupLoadingView> {
               phrases[currentPhrase],
               key: ValueKey(currentPhrase),
               textAlign: TextAlign.center,
+              style: FlowType.body,
             ),
           ),
           const SizedBox(height: 24),
-          const SizedBox(
-            width: 28,
-            height: 28,
-            child: CircularProgressIndicator(strokeWidth: 3),
+          const SizedBox.square(
+            dimension: 24,
+            child: CircularProgressIndicator(
+              strokeWidth: 2.5,
+              color: FlowColors.ice,
+              backgroundColor: FlowColors.line,
+            ),
           ),
         ],
       ),

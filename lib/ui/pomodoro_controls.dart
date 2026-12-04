@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -13,36 +15,37 @@ class PomodoroControlButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final timer = ref.watch(pomodoroProvider);
     final active = timer.isActive || timer.isPaused;
+    final remaining = timer.remainingMs ?? 0;
+    final seconds = (remaining / 1000).ceil();
     return IconButton(
       tooltip: active
           ? 'Pomodoro · ${timer.formatRemaining()}'
           : 'Temporizador Pomodoro',
       onPressed: () => _openControls(context),
       icon: active
-          ? Stack(
-              alignment: Alignment.center,
-              children: [
-                const Icon(Icons.hourglass_bottom_rounded),
-                Positioned(
-                  bottom: -5,
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: nightCanvas,
-                      borderRadius: BorderRadius.circular(5),
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: Text(
-                        timer.formatRemaining(),
-                        style: const TextStyle(
-                          fontSize: 8,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
+          ? SizedBox.square(
+              dimension: 32,
+              child: CustomPaint(
+                painter: _PomodoroRingPainter(
+                  fraction: _remainingFraction(timer),
+                  colors: _phaseColors(timer),
+                  stroke: 3,
+                  dimmed: timer.isPaused,
+                ),
+                child: Center(
+                  child: Text(
+                    // Minutes with a prime; the last minute counts seconds.
+                    seconds >= 60 ? '${(seconds / 60).ceil()}′' : '$seconds″',
+                    style: const TextStyle(
+                      fontFamily: 'Elemental',
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                      color: FlowColors.white,
+                      fontFeatures: [FontFeature.tabularFigures()],
                     ),
                   ),
                 ),
-              ],
+              ),
             )
           : const Icon(Icons.timer_outlined),
     );
@@ -90,33 +93,62 @@ class _PomodoroControlsSheet extends ConsumerWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(heading, style: Theme.of(context).textTheme.titleLarge),
-              const SizedBox(height: 8),
+              FlowEyebrow('Pomodoro', color: _phaseColors(timer).first),
+              const SizedBox(height: FlowSpace.xs),
+              Text(heading, style: FlowType.headline.copyWith(fontSize: 24)),
+              const SizedBox(height: FlowSpace.sm),
               if (active || paused) ...[
                 Center(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 12),
-                    child: Text(
-                      timer.formatRemaining(),
-                      style: Theme.of(context).textTheme.displaySmall?.copyWith(
-                        color: accentViolet,
-                        fontWeight: FontWeight.w800,
-                        fontFeatures: const [],
+                    padding: const EdgeInsets.symmetric(vertical: FlowSpace.lg),
+                    child: Semantics(
+                      label:
+                          'Tiempo restante del Pomodoro: ${timer.formatRemaining()}',
+                      excludeSemantics: true,
+                      child: SizedBox.square(
+                        dimension: 196,
+                        child: CustomPaint(
+                          painter: _PomodoroRingPainter(
+                            fraction: _remainingFraction(timer),
+                            colors: _phaseColors(timer),
+                            stroke: 10,
+                            dimmed: paused,
+                          ),
+                          child: Center(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                FlowEyebrow(
+                                  timer.phase == PomodoroPhase.breakTime ||
+                                          timer.phase ==
+                                              PomodoroPhase.pausedBreak
+                                      ? 'Descanso'
+                                      : 'Estudio',
+                                  color: _phaseColors(timer).first,
+                                ),
+                                const SizedBox(height: FlowSpace.xs),
+                                Text(
+                                  timer.formatRemaining(),
+                                  style: FlowType.figure.copyWith(
+                                    fontSize: 44,
+                                    color: paused
+                                        ? FlowColors.mist
+                                        : FlowColors.white,
+                                  ),
+                                ),
+                                if (paused)
+                                  const Text(
+                                    'en pausa',
+                                    style: FlowType.caption,
+                                  ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                   ),
                 ),
-                FlowTimeBar(
-                  remaining: timer.remainingMs ?? 0,
-                  total:
-                      (timer.phase == PomodoroPhase.breakTime ||
-                              timer.phase == PomodoroPhase.pausedBreak
-                          ? selectedBreak
-                          : 25) *
-                      Duration.millisecondsPerMinute,
-                  label: 'Tiempo restante del Pomodoro',
-                ),
-                const SizedBox(height: AppSpace.lg),
                 Row(
                   children: [
                     Expanded(
@@ -164,24 +196,17 @@ class _PomodoroControlsSheet extends ConsumerWidget {
               ] else ...[
                 const Text(
                   'Estudia 25 minutos y elige un descanso de 5 o 10 minutos.',
+                  style: FlowType.body,
                 ),
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  children: [
-                    ChoiceChip(
-                      label: const Text('Descanso 5 min'),
-                      selected: selectedBreak == 5,
-                      onSelected: (_) => timer.selectBreakMinutes(5),
-                    ),
-                    ChoiceChip(
-                      label: const Text('Descanso 10 min'),
-                      selected: selectedBreak == 10,
-                      onSelected: (_) => timer.selectBreakMinutes(10),
-                    ),
-                  ],
+                const SizedBox(height: FlowSpace.lg),
+                FlowSegmented<int>(
+                  options: const [5, 10],
+                  selected: selectedBreak,
+                  label: (minutes) => 'Descanso $minutes min',
+                  minSegment: 120,
+                  onChanged: timer.selectBreakMinutes,
                 ),
-                const SizedBox(height: 8),
+                const SizedBox(height: FlowSpace.md),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
@@ -216,8 +241,8 @@ class _PomodoroControlsSheet extends ConsumerWidget {
               ),
               const SizedBox(height: 12),
               const Text(
-                'Sigue contando aunque bloquees la tablet o cambies de aplicación. Android puede retrasar avisos si no se permite la hora exacta. No guarda historial.',
-                style: TextStyle(color: nightMuted, fontSize: 12),
+                'Sigue contando aunque bloquees la pantalla o cambies de aplicación. Android puede retrasar avisos si no se permite la hora exacta. No guarda historial.',
+                style: FlowType.caption,
               ),
             ],
           ),
@@ -246,36 +271,31 @@ class _PomodoroTodoSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final store = ref.watch(pomodoroTodosProvider);
     final tasks = store.itemsFor(type);
-    return Container(
-      width: double.infinity,
-      padding: const EdgeInsets.fromLTRB(14, 12, 8, 8),
-      decoration: BoxDecoration(
-        color: nightElevated,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: nightBorder),
-      ),
+    return FlowSurface(
+      level: FlowLevel.sunken,
+      radius: FlowRadius.control,
+      padding: const EdgeInsets.fromLTRB(16, 12, 8, 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(icon, size: 19, color: accentViolet),
-              const SizedBox(width: 8),
+              Icon(icon, size: 19, color: FlowColors.lilac),
+              const SizedBox(width: 10),
               Expanded(
                 child: Text(
                   title,
-                  style: Theme.of(context).textTheme.titleSmall,
+                  style: FlowType.title.copyWith(fontSize: 15),
                 ),
               ),
               IconButton(
                 tooltip: 'Agregar tarea',
-                visualDensity: VisualDensity.compact,
                 onPressed: store.loading ? null : () => _addTask(context, ref),
                 icon: const Icon(Icons.add_circle_outline_rounded),
               ),
             ],
           ),
-          Text(description, style: const TextStyle(color: nightMuted)),
+          Text(description, style: FlowType.caption),
           if (store.loading)
             const Padding(
               padding: EdgeInsets.symmetric(vertical: 12),
@@ -286,20 +306,18 @@ class _PomodoroTodoSection extends ConsumerWidget {
               padding: const EdgeInsets.only(top: 10, bottom: 6),
               child: Text(
                 'Sin tareas. $example',
-                style: const TextStyle(color: nightMuted, fontSize: 13),
+                style: FlowType.caption.copyWith(color: FlowColors.slate),
               ),
             )
           else
             ...tasks.map(
               (task) => ListTile(
                 dense: true,
-                visualDensity: VisualDensity.compact,
                 contentPadding: EdgeInsets.zero,
                 leading: Checkbox(
                   value: task.completed,
                   onChanged: (value) =>
                       store.setCompleted(task.id, value ?? false),
-                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                 ),
                 title: Text(
                   task.title,
@@ -312,7 +330,6 @@ class _PomodoroTodoSection extends ConsumerWidget {
                 ),
                 trailing: IconButton(
                   tooltip: 'Eliminar tarea',
-                  visualDensity: VisualDensity.compact,
                   onPressed: () => store.remove(task.id),
                   icon: const Icon(Icons.close_rounded, size: 19),
                 ),
@@ -356,4 +373,71 @@ class _PomodoroTodoSection extends ConsumerWidget {
     if (task == null || task.trim().isEmpty || !context.mounted) return;
     await ref.read(pomodoroTodosProvider).add(task, type);
   }
+}
+
+double _remainingFraction(PomodoroTimer timer) {
+  final breakPhase =
+      timer.phase == PomodoroPhase.breakTime ||
+      timer.phase == PomodoroPhase.pausedBreak;
+  final total =
+      (breakPhase ? timer.breakMinutes : 25) * Duration.millisecondsPerMinute;
+  return ((timer.remainingMs ?? 0) / total).clamp(0.0, 1.0);
+}
+
+/// Study burns in the brand blue to lilac; a break rests in green.
+List<Color> _phaseColors(PomodoroTimer timer) =>
+    timer.phase == PomodoroPhase.breakTime ||
+        timer.phase == PomodoroPhase.pausedBreak ||
+        timer.phase == PomodoroPhase.readyForStudy
+    ? const [FlowColors.success, FlowColors.ice]
+    : const [FlowColors.blueBright, FlowColors.lilac];
+
+class _PomodoroRingPainter extends CustomPainter {
+  _PomodoroRingPainter({
+    required this.fraction,
+    required this.colors,
+    required this.stroke,
+    required this.dimmed,
+  });
+  final double fraction;
+  final List<Color> colors;
+  final double stroke;
+  final bool dimmed;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = (Offset.zero & size).deflate(stroke / 2);
+    canvas.drawArc(
+      rect,
+      0,
+      math.pi * 2,
+      false,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = stroke
+        ..color = FlowColors.line,
+    );
+    if (fraction <= 0) return;
+    final sweep = math.pi * 2 * fraction;
+    // The round cap pokes behind the start; shift the gradient so it does not
+    // pick up the end colour there.
+    final cap = stroke / rect.width;
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = stroke
+      ..strokeCap = StrokeCap.round
+      ..shader = SweepGradient(
+        startAngle: 0,
+        endAngle: math.min(sweep + cap * 2, math.pi * 2),
+        colors: [
+          for (final color in colors) color.withValues(alpha: dimmed ? .45 : 1),
+        ],
+        transform: GradientRotation(-math.pi / 2 - cap),
+      ).createShader(rect);
+    canvas.drawArc(rect, -math.pi / 2, sweep, false, paint);
+  }
+
+  @override
+  bool shouldRepaint(_PomodoroRingPainter old) =>
+      old.fraction != fraction || old.dimmed != dimmed || old.colors != colors;
 }

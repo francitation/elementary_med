@@ -1363,10 +1363,13 @@ class StudyController extends ChangeNotifier {
     }
   }
 
-  Future<bool> finish() async {
+  /// Closes the session. A story battle only closes once won or lost, unless
+  /// [abandon] is set: then it closes unfinished and awards no stars.
+  Future<bool> finish({bool abandon = false}) async {
     if (session == null || busy || error != null) return false;
     if (session!.completed) return true;
-    if (session!.purpose == 'story' && !session!.finished) return false;
+    final abandoned = session!.purpose == 'story' && !session!.finished;
+    if (abandoned && !abandon) return false;
     clock.stop();
     final ending = _stopPracticeTimer(session!);
     final complete = ending.finished;
@@ -1393,7 +1396,9 @@ class StudyController extends ChangeNotifier {
       ending.copy(
         completed: true,
         completedAt: completedAt,
-        completionReason: session!.purpose == 'story'
+        completionReason: abandoned
+            ? 'story_abandoned'
+            : session!.purpose == 'story'
             ? (session!.storyCombat?.cleared == true
                   ? 'story_cleared'
                   : 'story_defeated')

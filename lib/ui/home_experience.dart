@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,8 +17,10 @@ import 'shell.dart'
         LaboratoryScreen,
         PharmacologyScreen,
         ClinicalAreaScreen,
-        openSession;
+        describeSession,
+        resumePendingSession;
 import 'story_screens.dart';
+import 'flow_helix.dart';
 import 'theme.dart';
 import 'question_ink.dart';
 import 'pomodoro_controls.dart';
@@ -107,20 +108,9 @@ class ElementaryHomeScreen extends ConsumerStatefulWidget {
 }
 
 class _ElementaryHomeScreenState extends ConsumerState<ElementaryHomeScreen>
-    with TickerProviderStateMixin, WidgetsBindingObserver {
-  late final AnimationController _entrance = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 900),
-  );
-  late final AnimationController _progress = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 450),
-  );
-  double _progressFrom = 0;
-  double _progressTo = 0;
-  bool _reduceMotion = false;
+    with WidgetsBindingObserver {
+  final _scroll = ScrollController();
   bool _openingRoute = false;
-  bool _progressWasAnimating = false;
   bool _homeAssetsPrecached = false;
   Stream<int>? _reportProgress;
   Timer? _dayChangeTimer;
@@ -134,7 +124,6 @@ class _ElementaryHomeScreenState extends ConsumerState<ElementaryHomeScreen>
     }
     WidgetsBinding.instance.addObserver(this);
     _scheduleDayChange();
-    _entrance.forward();
   }
 
   void _scheduleDayChange() {
@@ -154,30 +143,10 @@ class _ElementaryHomeScreenState extends ConsumerState<ElementaryHomeScreen>
     if (!_homeAssetsPrecached) {
       _homeAssetsPrecached = true;
       unawaited(
-        precacheImage(
-          const AssetImage('assets/home/explore-book-v1-512.png'),
-          context,
-        ).then<void>((_) {}, onError: (Object error, StackTrace stack) {}),
-      );
-      unawaited(
-        precacheImage(
-          const AssetImage('assets/home/practice-cards-v1-512.png'),
-          context,
-        ).then<void>((_) {}, onError: (Object error, StackTrace stack) {}),
-      );
-      unawaited(
         StorySprite.precacheAsset(
           StoryZombieSprites.asset,
         ).then<void>((_) {}, onError: (Object error, StackTrace stack) {}),
       );
-    }
-    final reduce = MediaQuery.disableAnimationsOf(context);
-    if (reduce != _reduceMotion) {
-      _reduceMotion = reduce;
-      if (reduce) {
-        _entrance.value = 1;
-        _progress.value = 1;
-      }
     }
   }
 
@@ -187,298 +156,198 @@ class _ElementaryHomeScreenState extends ConsumerState<ElementaryHomeScreen>
       setState(() {});
       _scheduleDayChange();
     }
-    if (state == AppLifecycleState.resumed && !_reduceMotion) {
-      if (_progressWasAnimating) _progress.forward();
-    } else {
-      _progressWasAnimating = _progress.isAnimating;
-      _progress.stop(canceled: false);
-    }
   }
 
   @override
   void dispose() {
     _dayChangeTimer?.cancel();
+    _scroll.dispose();
     WidgetsBinding.instance.removeObserver(this);
-    _entrance.dispose();
-    _progress.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    final ref = this.ref;
     final c = ref.watch(studyProvider);
     final active = c.session != null && !c.session!.completed;
     final percent = practiceProgressPercent(c);
-    ref.listen<int>(studyProvider.select(practiceProgressPercent), (
-      previous,
-      next,
-    ) {
-      if (previous == null || previous == next) return;
-      _progressFrom = previous / 100;
-      _progressTo = next / 100;
-      _progress.forward(from: 0);
-    });
-    final width = MediaQuery.sizeOf(context).width;
-    final compact = MediaQuery.sizeOf(context).height < 760;
+    final size = MediaQuery.sizeOf(context);
+    final compact = size.height < 700;
+    final textScale = MediaQuery.textScalerOf(context).scale(1);
     final heroStage = StoryWorldCatalog.world1.stages.firstWhere(
       (stage) =>
           stage.playable && (c.storyProgress[stage.id]?.bestStars ?? 0) == 0,
       orElse: () =>
           StoryWorldCatalog.world1.stages.lastWhere((s) => s.playable),
     );
-
     final activeStory = active && c.session!.purpose == 'story';
     final activePractice = active && !activeStory;
-    final textScale = MediaQuery.textScalerOf(context).scale(1);
-    final brandFontSize = textScale > 1.6
-        ? 17.0
-        : textScale > 1.25
-        ? 21.0
-        : width < 400
-        ? 27.0
-        : 29.0;
-    final ringSize = compact
-        ? (textScale > 1.6
-              ? 270.0
-              : textScale > 1.25
-              ? 236.0
-              : 204.0)
-        : (textScale > 1.6
-              ? 276.0
-              : textScale > 1.25
-              ? 252.0
-              : 228.0);
-    final exploreEntrance = CurvedAnimation(
-      parent: _entrance,
-      curve: const Interval(.2, .78, curve: Curves.easeOutCubic),
-    );
-    final practiceEntrance = CurvedAnimation(
-      parent: _entrance,
-      curve: const Interval(.28, .84, curve: Curves.easeOutCubic),
-    );
-    final historyEntrance = CurvedAnimation(
-      parent: _entrance,
-      curve: const Interval(.38, .96, curve: Curves.easeOutCubic),
-    );
 
     Future<void> resumeSession() async {
       if (_openingRoute || c.busy || !active) return;
       _openingRoute = true;
       unawaited(HapticFeedback.selectionClick());
       try {
-        await openSession(context, c);
+        await resumePendingSession(context, c);
       } finally {
         _openingRoute = false;
       }
     }
 
-    return Scaffold(
-      backgroundColor: nightCanvas,
-      body: Stack(
-        fit: StackFit.expand,
+    final header = Padding(
+      padding: const EdgeInsets.only(left: 4),
+      child: Row(
         children: [
-          Positioned(
-            left: -120,
-            top: -110,
-            child: Container(
-              width: 280,
-              height: 280,
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [flowBlue.withValues(alpha: .24), Colors.transparent],
-                ),
-              ),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              alignment: Alignment.centerLeft,
+              child: FlowWordmark(size: size.width < 400 ? 24 : 27),
             ),
           ),
-          Positioned(
-            right: -150,
-            top: 240,
-            child: Container(
-              width: 300,
-              height: 300,
-              decoration: BoxDecoration(
-                gradient: RadialGradient(
-                  colors: [
-                    warningAmber.withValues(alpha: .13),
-                    Colors.transparent,
-                  ],
-                ),
-              ),
-            ),
-          ),
-          SafeArea(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final wide = constraints.maxWidth >= 760 && textScale <= 1.3;
-                final practice = _PracticeHeroCard(
-                  key: const Key('home-practice'),
-                  entrance: practiceEntrance,
-                  goal: clinicalDailyGoal(c.history, DateTime.now()),
-                  resumeLabel: activePractice ? 'Continuar práctica' : null,
-                  resumeDetail: activePractice
-                      ? _resumeDescription(c.session!)
-                      : null,
-                  onResume: activePractice ? resumeSession : null,
-                  onTap: () => _push(context, const PracticeHubScreen()),
-                );
-                final progress = Center(
-                  child: SizedBox(
-                    height: ringSize,
-                    width: ringSize,
-                    child: AnimatedBuilder(
-                      animation: Listenable.merge([_entrance, _progress]),
-                      builder: (context, _) {
-                        final fill = _reduceMotion
-                            ? percent / 100
-                            : _progress.isAnimating
-                            ? _progressFrom +
-                                  (_progressTo - _progressFrom) *
-                                      Curves.easeOutCubic.transform(
-                                        _progress.value,
-                                      )
-                            : percent / 100 * _entrance.value;
-                        return _CampaignProgressRing(
-                          percent: percent,
-                          fill: fill,
-                          reveal: _reduceMotion ? 1 : _entrance.value,
-                          phase: 0,
-                        );
-                      },
-                    ),
-                  ),
-                );
-                return Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(maxWidth: wide ? 940 : 560),
-                    child: ListView(
-                      key: const Key('home-scroll'),
-                      padding: EdgeInsets.fromLTRB(
-                        16,
-                        compact ? 6 : 14,
-                        16,
-                        compact ? 12 : 28,
-                      ),
-                      children: [
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Text.rich(
-                                TextSpan(
-                                  style: TextStyle(
-                                    fontFamily: 'Elemental',
-                                    fontSize: brandFontSize,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: -.7,
-                                    color: Colors.white,
-                                  ),
-                                  children: [
-                                    TextSpan(text: 'Elementary'),
-                                    TextSpan(
-                                      text: ' Flow',
-                                      style: TextStyle(color: accentCyan),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                            const PomodoroControlButton(),
-                            IconButton(
-                              key: const Key('open-settings'),
-                              tooltip: 'Configuración de aprendizaje',
-                              onPressed: () => _push(
-                                context,
-                                const LearningSettingsScreen(),
-                              ),
-                              icon: const Icon(
-                                Icons.settings_outlined,
-                                color: Color(0xFFD1D8E8),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: compact ? 8 : 14),
-
-                        practice,
-                        if (_reportProgress != null)
-                          StreamBuilder<int>(
-                            stream: _reportProgress,
-                            builder: (context, snapshot) {
-                              final completed = snapshot.data;
-                              if (completed == null) {
-                                return const SizedBox.shrink();
-                              }
-                              final remaining = 10 - completed;
-                              return TextButton.icon(
-                                onPressed: () => _push(
-                                  context,
-                                  const LearningReportsScreen(),
-                                ),
-                                icon: const Icon(Icons.summarize_outlined),
-                                label: Text(
-                                  remaining == 1
-                                      ? 'Próximo informe · falta 1 sesión'
-                                      : 'Próximo informe · faltan $remaining sesiones',
-                                ),
-                              );
-                            },
-                          ),
-                        const SizedBox(height: AppSpace.md),
-                        progress,
-                        SizedBox(height: compact ? 8 : 16),
-                        _HomeActionCard(
-                          key: const Key('home-explore'),
-                          title: 'Explorar',
-                          description: 'Consulta y estudia',
-                          icon: Icons.menu_book_rounded,
-                          accent: frenchBlue,
-                          image: 'assets/home/explore-book-v1-512.png',
-                          entrance: exploreEntrance,
-                          onTap: () => _push(
-                            context,
-                            _ExploreLibraryScreen(
-                              browseState: widget.exploreBrowseState,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: compact ? 8 : 16),
-                        _HistoryActionCard(
-                          key: const Key('home-history'),
-                          entrance: historyEntrance,
-                          textScale: textScale,
-                          resumeLabel: activeStory ? 'Continuar' : null,
-                          resumeDetail: activeStory
-                              ? _resumeDescription(c.session!)
-                              : 'Mundo 1 · ${heroStage.title}',
-                          onResume: activeStory ? resumeSession : null,
-                          onTap: () => _push(context, const StoryMapScreen()),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
+          const PomodoroControlButton(),
+          IconButton(
+            key: const Key('open-settings'),
+            tooltip: 'Configuración de aprendizaje',
+            onPressed: () => _push(context, const LearningSettingsScreen()),
+            icon: const Icon(Icons.tune_rounded),
           ),
         ],
       ),
     );
+
+    final helixHeight = textScale > 1.6
+        ? 300.0
+        : size.width >= 760 && size.height >= 700
+        ? 260.0
+        : compact
+        ? 176.0
+        : 204.0;
+    final hero = _HelixHero(
+      key: const Key('home-progress-ring'),
+      percent: percent,
+      height: helixHeight,
+      reportProgress: _reportProgress,
+      scrollController: _scroll,
+      onReports: () => _push(context, const LearningReportsScreen()),
+    );
+
+    final practice = _PracticeHeroCard(
+      key: const Key('home-practice'),
+      goal: clinicalDailyGoal(c.history, DateTime.now()),
+      resumeLabel: activePractice ? 'Continuar práctica' : null,
+      resumeDetail: activePractice ? _resumeDescription(c.session!) : null,
+      onResume: activePractice ? resumeSession : null,
+      onTap: () => _push(context, const PracticeHubScreen()),
+    );
+
+    final explore = _ExploreStrip(
+      key: const Key('home-explore'),
+      onTap: () => _push(
+        context,
+        _ExploreLibraryScreen(browseState: widget.exploreBrowseState),
+      ),
+    );
+
+    final history = _HistoryActionCard(
+      key: const Key('home-history'),
+      textScale: textScale,
+      resumeLabel: activeStory ? 'Continuar' : null,
+      resumeDetail: activeStory
+          ? _resumeDescription(
+              c.session!,
+            ).replaceFirst('Historia · ', 'En curso · ')
+          : 'Mundo 1 · ${heroStage.title}',
+      progress: campaignProgressPercent(c.storyProgress),
+      onResume: activeStory ? resumeSession : null,
+      onTap: () => _push(context, const StoryMapScreen()),
+    );
+
+    return Scaffold(
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final wide = constraints.maxWidth >= 760 && textScale <= 1.3;
+            final gap = wide
+                ? FlowSpace.xl
+                : compact
+                ? FlowSpace.md
+                : FlowSpace.lg;
+            final children = wide
+                ? <Widget>[
+                    FlowReveal(child: header),
+                    SizedBox(height: gap),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          flex: 6,
+                          child: FlowReveal(index: 1, child: hero),
+                        ),
+                        SizedBox(width: gap),
+                        Expanded(
+                          flex: 5,
+                          child: FlowReveal(index: 2, child: practice),
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: gap),
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: FlowReveal(index: 3, child: explore),
+                          ),
+                          SizedBox(width: gap),
+                          Expanded(
+                            flex: 7,
+                            child: FlowReveal(index: 4, child: history),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ]
+                : <Widget>[
+                    FlowReveal(child: header),
+                    FlowReveal(index: 1, child: hero),
+                    FlowReveal(index: 2, child: practice),
+                    SizedBox(height: gap),
+                    FlowReveal(index: 3, child: explore),
+                    SizedBox(height: gap),
+                    FlowReveal(index: 4, child: history),
+                  ];
+            return Center(
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: wide ? 980 : 560),
+                child: ListView(
+                  key: const Key('home-scroll'),
+                  controller: _scroll,
+                  // On tablets the composition breathes and sits lower,
+                  // instead of leaving the bottom third empty.
+                  padding: EdgeInsets.fromLTRB(
+                    wide ? FlowSpace.xl : FlowSpace.lg,
+                    wide
+                        ? FlowSpace.lg
+                        : compact
+                        ? FlowSpace.xs
+                        : FlowSpace.sm,
+                    wide ? FlowSpace.xl : FlowSpace.lg,
+                    FlowSpace.xl,
+                  ),
+                  children: children,
+                ),
+              ),
+            );
+          },
+        ),
+      ),
+    );
   }
 
-  static String _resumeDescription(StudySession session) {
-    if (session.purpose == 'story') {
-      final stage = StoryWorldCatalog.world1.stages
-          .where((s) => s.id == session.storyStageId)
-          .firstOrNull;
-      return 'Historia · ${stage?.title ?? 'partida guardada'}';
-    }
-    final module = switch (session.moduleId) {
-      'pharmacology' => 'Fármacos',
-      'clinical' => 'Clínica',
-      _ => 'Laboratorio',
-    };
-    return '$module · pregunta ${session.attempts.length + 1} de ${session.limit}';
-  }
+  static String _resumeDescription(StudySession session) =>
+      describeSession(session);
 
   void _push(BuildContext context, Widget page) {
     if (_openingRoute) return;
@@ -492,202 +361,137 @@ class _ElementaryHomeScreenState extends ConsumerState<ElementaryHomeScreen>
   }
 }
 
-class _CampaignProgressRing extends StatelessWidget {
-  final int percent;
-  final double fill;
-  final double reveal, phase;
-  const _CampaignProgressRing({
+/// The helix with its reading: the protagonist figure sits in the negative
+/// space below the strand, asymmetric, left-aligned.
+class _HelixHero extends StatelessWidget {
+  const _HelixHero({
+    super.key,
     required this.percent,
-    required this.fill,
-    required this.reveal,
-    required this.phase,
+    required this.height,
+    required this.reportProgress,
+    required this.onReports,
+    this.scrollController,
   });
+  final int percent;
+  final double height;
+  final Stream<int>? reportProgress;
+  final ScrollController? scrollController;
+  final VoidCallback onReports;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    key: const Key('home-progress-ring'),
-    painter: _ProgressPainter(fill, reveal, phase),
-    child: Center(
-      child: SizedBox(
-        width: double.infinity,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            SizedBox(
-              height: MediaQuery.textScalerOf(context).scale(1) > 1.6
-                  ? 72
-                  : 122,
-              width: 190,
-              child: CustomPaint(painter: _ParticleWavePainter(phase)),
-            ),
-            const SizedBox(height: 2),
-            const Text(
-              'Avance de Práctica',
-              style: TextStyle(
-                color: nightText,
-                fontWeight: FontWeight.w600,
-                fontSize: 16,
-              ),
-            ),
-            Text(
-              '$percent%',
-              style: const TextStyle(
-                color: sun,
-                fontWeight: FontWeight.w900,
-                fontSize: 42,
-                height: 1.1,
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SizedBox(
+        height: height,
+        child: FlowHelix(
+          progress: percent / 100,
+          scrollController: scrollController,
         ),
       ),
-    ),
+      Transform.translate(
+        offset: const Offset(0, -14),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: FlowSpace.xs),
+          child: Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.end,
+            runSpacing: FlowSpace.sm,
+            spacing: FlowSpace.md,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  TweenAnimationBuilder<double>(
+                    tween: Tween(end: percent.toDouble()),
+                    duration: FlowMotion.of(context, FlowMotion.slow * 2),
+                    curve: FlowMotion.enter,
+                    builder: (context, v, _) => Text(
+                      '${v.round()}%',
+                      style: FlowType.display.copyWith(
+                        fontSize: 52,
+                        foreground: Paint()
+                          ..shader = const LinearGradient(
+                            colors: [FlowColors.peach, FlowColors.amber],
+                          ).createShader(const Rect.fromLTWH(0, 0, 120, 52)),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: FlowSpace.xs),
+                  const Text(
+                    'Avance de Práctica',
+                    style: TextStyle(
+                      color: FlowColors.white,
+                      fontSize: 15,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const Text(
+                    'Preguntas clínicas aprendidas o consolidadas',
+                    style: FlowType.caption,
+                  ),
+                ],
+              ),
+              if (reportProgress != null)
+                StreamBuilder<int>(
+                  stream: reportProgress,
+                  builder: (context, snapshot) {
+                    final completed = snapshot.data;
+                    if (completed == null) return const SizedBox.shrink();
+                    final remaining = 10 - completed;
+                    return Semantics(
+                      button: true,
+                      child: InkWell(
+                        onTap: onReports,
+                        borderRadius: BorderRadius.circular(FlowRadius.chip),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              SizedBox.square(
+                                dimension: 16,
+                                child: CircularProgressIndicator(
+                                  value: completed == 0 ? .02 : completed / 10,
+                                  strokeWidth: 2.5,
+                                  color: FlowColors.lilac,
+                                  backgroundColor: FlowColors.line,
+                                ),
+                              ),
+                              const SizedBox(width: FlowSpace.sm),
+                              Text(
+                                remaining == 1
+                                    ? 'Próximo informe · falta 1 sesión'
+                                    : 'Próximo informe · faltan $remaining sesiones',
+                                style: const TextStyle(
+                                  color: FlowColors.mist,
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                ),
+                              ),
+                              const SizedBox(width: FlowSpace.xs),
+                              const Icon(
+                                Icons.chevron_right_rounded,
+                                size: 18,
+                                color: FlowColors.slate,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ),
+      ),
+    ],
   );
 }
 
-class _ProgressPainter extends CustomPainter {
-  final double progress, reveal, phase;
-  const _ProgressPainter(this.progress, this.reveal, this.phase);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final radius = math.min(size.width, size.height) / 2 - 11;
-    final base = Paint()
-      ..color = nightBorder
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 12;
-    canvas.drawCircle(center, radius, base);
-    final animatedProgress = progress * Curves.easeOutCubic.transform(reveal);
-    final sweep = math.pi * 2 * animatedProgress;
-    final ring = Rect.fromCircle(center: center, radius: radius);
-    canvas.drawArc(
-      ring,
-      -math.pi / 2,
-      sweep,
-      false,
-      Paint()
-        ..color = sun.withValues(alpha: .18)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 25
-        ..strokeCap = StrokeCap.round,
-    );
-    canvas.drawArc(
-      ring,
-      -math.pi / 2,
-      sweep,
-      false,
-      Paint()
-        ..color = sun
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 12
-        ..strokeCap = StrokeCap.round,
-    );
-    final animatedAngle = -math.pi / 2 + math.pi * 2 * animatedProgress;
-    final knob =
-        center +
-        Offset(math.cos(animatedAngle), math.sin(animatedAngle)) * radius;
-    canvas.drawCircle(
-      knob,
-      7,
-      Paint()..color = progress == 0 ? nightMuted : sun,
-    );
-    if (progress > 0) {
-      canvas.drawCircle(
-        knob,
-        11,
-        Paint()
-          ..color = sun.withValues(
-            alpha: .1 + .1 * math.sin(phase * math.pi * 2),
-          ),
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ProgressPainter oldDelegate) =>
-      oldDelegate.progress != progress ||
-      oldDelegate.reveal != reveal ||
-      oldDelegate.phase != phase;
-}
-
-class _ParticleWavePainter extends CustomPainter {
-  final double phase;
-  const _ParticleWavePainter(this.phase);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final pedestal = Rect.fromLTWH(
-      size.width * .17,
-      size.height * .71,
-      size.width * .66,
-      size.height * .23,
-    );
-    final glow = Paint()
-      ..color = accentCyan.withValues(
-        alpha: .025 + .025 * math.sin(phase * math.pi * 2).abs(),
-      )
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 16);
-    canvas.drawOval(
-      Rect.fromLTWH(
-        pedestal.left - 8,
-        pedestal.bottom - 4,
-        pedestal.width + 16,
-        size.height * .12,
-      ),
-      glow,
-    );
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(pedestal, const Radius.circular(18)),
-      Paint()
-        ..shader = const LinearGradient(
-          colors: [Color(0xFF25334D), Color(0xFF101A30), Color(0xFF30214C)],
-        ).createShader(pedestal),
-    );
-    canvas.drawLine(
-      Offset(pedestal.left + 8, pedestal.bottom - 5),
-      Offset(pedestal.right - 8, pedestal.bottom - 5),
-      Paint()
-        ..shader = const LinearGradient(
-          colors: [accentCyan, accentViolet, accentViolet],
-        ).createShader(pedestal)
-        ..strokeWidth = 3,
-    );
-    const colors = [sun, warningAmber, flowBlue, frenchBlue];
-    const columns = 40;
-    for (var i = 0; i < 320; i++) {
-      final column = i % columns;
-      final row = i ~/ columns;
-      final normalized = column / (columns - 1);
-      final depth = row / 7;
-      final x = (.05 + normalized * .9) * size.width;
-      final particlePhase = phase * math.pi * 2 + depth * .18;
-      final wave =
-          .48 +
-          .29 * math.sin(normalized * math.pi * 2.1 + particlePhase) +
-          .11 * math.sin(normalized * 8.5 + particlePhase * .55) +
-          (depth - .5) * .2;
-      final y = wave * size.height * .66;
-      final color = colors[((normalized * 3).floor()).clamp(0, 2)];
-      canvas.drawCircle(
-        Offset(x, y),
-        .7 + depth * 1.35,
-        Paint()
-          ..color = color.withValues(alpha: .24 + depth * .72)
-          ..maskFilter = depth > .82
-              ? const MaskFilter.blur(BlurStyle.normal, 1)
-              : null,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _ParticleWavePainter oldDelegate) =>
-      oldDelegate.phase != phase;
-}
-
-class _PracticeHeroCard extends StatefulWidget {
-  final Animation<double> entrance;
+class _PracticeHeroCard extends StatelessWidget {
   final String? resumeLabel, resumeDetail;
   final VoidCallback? onResume;
   final VoidCallback onTap;
@@ -695,7 +499,6 @@ class _PracticeHeroCard extends StatefulWidget {
 
   const _PracticeHeroCard({
     super.key,
-    required this.entrance,
     required this.goal,
     this.resumeLabel,
     this.resumeDetail,
@@ -704,461 +507,306 @@ class _PracticeHeroCard extends StatefulWidget {
   });
 
   @override
-  State<_PracticeHeroCard> createState() => _PracticeHeroCardState();
-}
-
-class _PracticeHeroCardState extends State<_PracticeHeroCard> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: widget.entrance,
-    builder: (context, _) => Opacity(
-      opacity: widget.entrance.value,
-      child: Transform.translate(
-        offset: Offset(0, (1 - widget.entrance.value) * 8),
-        child: AnimatedScale(
-          scale: MediaQuery.disableAnimationsOf(context) || !_pressed
-              ? 1
-              : .987,
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 130),
-          curve: Curves.easeOutCubic,
-          child: Material(
-            color: nightSurface,
-            borderRadius: BorderRadius.circular(26),
-            child: InkWell(
-              key: const Key('home-practice-card-tap'),
-              onTap: widget.onTap,
-              onHighlightChanged: (value) => setState(() => _pressed = value),
-              borderRadius: BorderRadius.circular(26),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 210),
-                padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(26),
-                  border: Border.all(
-                    color: accentViolet.withValues(alpha: .82),
-                    width: 1.4,
-                  ),
-                  gradient: RadialGradient(
-                    center: Alignment(
-                      -1.1 + widget.entrance.value * .72,
-                      -1.35,
-                    ),
-                    radius: 1.75,
-                    colors: const [
-                      Color(0xFF456BA5),
-                      flowHeroLight,
-                      Color(0xFF0B2046),
-                      nightSurface,
-                    ],
-                    stops: const [0, .34, .72, 1],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: flowBlue.withValues(alpha: .34),
-                      blurRadius: 32,
-                      offset: const Offset(0, 8),
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 102,
-                      height: 120,
-                      child: Image.asset(
-                        'assets/home/practice-cards-v1-512.png',
-                        fit: BoxFit.contain,
-                        semanticLabel: 'Tarjetas de práctica',
-                        errorBuilder: (_, _, _) => const Icon(
-                          Icons.quiz_rounded,
-                          color: accentViolet,
-                          size: 66,
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Práctica',
-                            style: Theme.of(context).textTheme.titleLarge
-                                ?.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 24,
-                                ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            'Clínica, Laboratorio y Fármacos',
-                            style: TextStyle(
-                              color: Colors.white.withValues(alpha: .8),
-                              fontSize: 13,
-                              height: 1.2,
-                            ),
-                          ),
-                          const SizedBox(height: 10),
-                          Text(
-                            '${widget.goal.today} revisadas hoy',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 20,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          Text(
-                            'Faltan ${widget.goal.remaining} para la meta de hoy',
-                            style: const TextStyle(color: nightMuted),
-                          ),
-                          Text(
-                            '${widget.goal.total} de 9.000 preguntas revisadas',
-                            style: const TextStyle(
-                              color: nightMuted,
-                              fontSize: 12,
-                            ),
-                          ),
-                          if ((widget.resumeDetail ?? '').isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              widget.resumeDetail!,
-                              style: TextStyle(
-                                color: Colors.white.withValues(alpha: .66),
-                                fontSize: 11,
-                              ),
-                            ),
-                          ],
-                          const SizedBox(height: 10),
-                          SizedBox(
-                            width: double.infinity,
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 48),
-                              child: FilledButton.icon(
-                                key: const Key('home-practice-action'),
-                                onPressed: widget.onResume ?? widget.onTap,
-                                icon: Icon(
-                                  widget.onResume == null
-                                      ? Icons.arrow_forward_rounded
-                                      : Icons.play_arrow_rounded,
-                                  size: 19,
-                                ),
-                                label: Text(
-                                  widget.resumeLabel ?? 'Elegir tema',
-                                ),
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: flowBlue,
-                                  foregroundColor: nightCanvas,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
+  Widget build(BuildContext context) {
+    final target = goal.today + goal.remaining;
+    final dayFraction = target == 0 ? 1.0 : goal.today / target;
+    return FlowSurface(
+      level: FlowLevel.hero,
+      glow: FlowColors.blueBright,
+      padding: const EdgeInsets.fromLTRB(
+        FlowSpace.xl,
+        FlowSpace.xl,
+        FlowSpace.xl,
+        FlowSpace.lg,
       ),
-    ),
-  );
-}
-
-class _HomeActionCard extends StatefulWidget {
-  final String title, description;
-  final IconData icon;
-  final Color accent;
-  final String image;
-  final Animation<double> entrance;
-  final VoidCallback onTap;
-  const _HomeActionCard({
-    super.key,
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.accent,
-    required this.image,
-    required this.entrance,
-    required this.onTap,
-  });
-
-  @override
-  State<_HomeActionCard> createState() => _HomeActionCardState();
-}
-
-class _HomeActionCardState extends State<_HomeActionCard> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: widget.entrance,
-    builder: (context, _) => Opacity(
-      opacity: widget.entrance.value,
-      child: Transform.translate(
-        offset: Offset(0, (1 - widget.entrance.value) * 8),
-        child: AnimatedScale(
-          scale: MediaQuery.disableAnimationsOf(context) || !_pressed
-              ? 1
-              : .985,
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : Duration(milliseconds: _pressed ? 90 : 140),
-          curve: Curves.easeOutCubic,
-          child: Material(
-            color: nightSurface,
-            borderRadius: BorderRadius.circular(22),
-            child: InkWell(
-              onTap: widget.onTap,
-              onHighlightChanged: (value) => setState(() => _pressed = value),
-              borderRadius: BorderRadius.circular(22),
-              child: Container(
-                constraints: const BoxConstraints(minHeight: 172),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 8,
-                ),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(22),
-                  border: Border.all(
-                    color: widget.accent.withValues(alpha: .48),
-                  ),
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: const [Color(0xFF234B80), nightSurface],
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: widget.accent.withValues(alpha: .08),
-                      blurRadius: 22,
-                    ),
-                  ],
-                ),
+      onTap: onTap,
+      semanticLabel: 'Práctica',
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
                 child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  crossAxisAlignment: CrossAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    SizedBox(
-                      height: 86,
-                      child: Center(
-                        child: Image.asset(
-                          widget.image,
-                          fit: BoxFit.contain,
-                          semanticLabel: widget.title == 'Explorar'
-                              ? 'Libro de estudio'
-                              : 'Tarjetas de práctica',
-                          errorBuilder: (_, _, _) =>
-                              Icon(widget.icon, size: 46, color: widget.accent),
-                        ),
-                      ),
-                    ),
-                    Text(
-                      widget.title,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.w800,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      widget.description,
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: Colors.white.withValues(alpha: .76),
-                        fontSize: 12,
-                        height: 1.2,
-                      ),
+                    const FlowEyebrow('Hoy'),
+                    const SizedBox(height: FlowSpace.sm),
+                    Text('Práctica', style: FlowType.headline),
+                    const SizedBox(height: FlowSpace.xs),
+                    const Text(
+                      'Clínica, Laboratorio y Fármacos',
+                      style: FlowType.body,
                     ),
                   ],
                 ),
               ),
+              const SizedBox(width: FlowSpace.md),
+              FlowFigure(
+                value: '${goal.today}',
+                label: 'revisadas hoy',
+                size: 44,
+                crossAxisAlignment: CrossAxisAlignment.end,
+              ),
+            ],
+          ),
+          const SizedBox(height: FlowSpace.lg),
+          FlowMeter(value: dayFraction, semanticsLabel: 'Meta de hoy'),
+          const SizedBox(height: FlowSpace.sm),
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            spacing: FlowSpace.md,
+            runSpacing: FlowSpace.xxs,
+            children: [
+              Text(
+                goal.remaining == 0
+                    ? 'Meta de hoy cumplida'
+                    : 'Faltan ${flowNumber(goal.remaining)} para ir al día con el plan',
+                style: FlowType.caption.copyWith(color: FlowColors.mist),
+              ),
+              Text(
+                '${flowNumber(goal.total)} de 9.000 revisadas en total',
+                style: FlowType.caption,
+              ),
+            ],
+          ),
+          if ((resumeDetail ?? '').isNotEmpty) ...[
+            const SizedBox(height: FlowSpace.md),
+            FlowChip(resumeDetail!, icon: Icons.bookmark_rounded),
+          ],
+          const SizedBox(height: FlowSpace.lg),
+          FilledButton.icon(
+            key: const Key('home-practice-action'),
+            onPressed: onResume ?? onTap,
+            icon: Icon(
+              onResume == null
+                  ? Icons.arrow_forward_rounded
+                  : Icons.play_arrow_rounded,
+              size: 20,
             ),
+            label: Text(resumeLabel ?? 'Elegir tema'),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Explore is reference material: a calm, horizontal strip, lighter in weight
+/// than the two study entries.
+class _ExploreStrip extends StatelessWidget {
+  const _ExploreStrip({super.key, required this.onTap});
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => FlowSurface(
+    onTap: onTap,
+    semanticLabel: 'Explorar',
+    glow: FlowColors.violet,
+    tint: FlowColors.plum,
+    padding: const EdgeInsets.fromLTRB(
+      FlowSpace.md,
+      FlowSpace.md,
+      FlowSpace.lg,
+      FlowSpace.md,
+    ),
+    child: Row(
+      children: [
+        const _GlyphTile(
+          icon: Icons.auto_stories_outlined,
+          accent: FlowColors.lilac,
+          size: 52,
+        ),
+        const SizedBox(width: FlowSpace.md),
+        const Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Explorar', style: FlowType.title),
+              SizedBox(height: FlowSpace.xxs),
+              Text(
+                'Teoría, valores de laboratorio y fármacos',
+                style: FlowType.body,
+              ),
+              SizedBox(height: FlowSpace.sm),
+              Wrap(
+                spacing: 6,
+                runSpacing: 6,
+                children: [
+                  FlowChip('Teoría', color: FlowColors.lilac),
+                  FlowChip('Laboratorio', color: FlowColors.ice),
+                  FlowChip('Fármacos', color: FlowColors.peach),
+                ],
+              ),
+            ],
           ),
         ),
-      ),
+        const Icon(Icons.arrow_forward_rounded, color: FlowColors.lilac),
+      ],
     ),
   );
 }
 
-class _HistoryActionCard extends StatefulWidget {
+/// Story is the game: a warm dusk scene with the hero's foe on the horizon.
+class _HistoryActionCard extends StatelessWidget {
   final VoidCallback onTap;
-  final Animation<double> entrance;
   final double textScale;
   final String? resumeLabel, resumeDetail;
   final VoidCallback? onResume;
+  final int progress;
   const _HistoryActionCard({
     super.key,
     required this.onTap,
-    required this.entrance,
     required this.textScale,
+    required this.progress,
     this.resumeLabel,
     this.resumeDetail,
     this.onResume,
   });
 
   @override
-  State<_HistoryActionCard> createState() => _HistoryActionCardState();
-}
-
-class _HistoryActionCardState extends State<_HistoryActionCard> {
-  bool _pressed = false;
-
-  @override
-  Widget build(BuildContext context) => AnimatedBuilder(
-    animation: widget.entrance,
-    builder: (context, _) => Opacity(
-      opacity: widget.entrance.value,
-      child: Transform.translate(
-        offset: Offset(0, (1 - widget.entrance.value) * 8),
-        child: AnimatedScale(
-          scale: MediaQuery.disableAnimationsOf(context) || !_pressed
-              ? 1
-              : .985,
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : Duration(milliseconds: _pressed ? 90 : 140),
-          curve: Curves.easeOutCubic,
-          child: Material(
-            color: nightSurface,
-            borderRadius: BorderRadius.circular(26),
-            child: InkWell(
-              onTap: widget.onTap,
-              onHighlightChanged: (value) => setState(() => _pressed = value),
-              borderRadius: BorderRadius.circular(26),
-              child: Container(
-                constraints: BoxConstraints(
-                  minHeight: widget.textScale > 1.4 ? 192 : 140,
-                ),
-                padding: const EdgeInsets.fromLTRB(14, 8, 14, 8),
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(26),
-                  border: Border.all(color: accentCyan.withValues(alpha: .42)),
-                  gradient: const LinearGradient(
-                    colors: [nightSurface, flowHistorySurface],
-                    begin: Alignment.centerLeft,
-                    end: Alignment.centerRight,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: accentViolet.withValues(alpha: .1),
-                      blurRadius: 28,
-                    ),
-                  ],
-                ),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 116,
-                      height: 116,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Container(
-                            width: 92,
-                            height: 96,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(40),
-                              gradient: const LinearGradient(
-                                begin: Alignment.bottomLeft,
-                                end: Alignment.topRight,
-                                colors: [accentViolet, accentCyan],
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: accentViolet.withValues(alpha: .26),
-                                  blurRadius: 28,
-                                ),
-                              ],
-                            ),
-                          ),
-                          const StorySprite(
-                            asset: StoryZombieSprites.asset,
-                            columns: StoryZombieSprites.columns,
-                            rows: StoryZombieSprites.rows,
-                            frame: 0,
-                            size: 104,
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(width: AppSpace.sm),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            'Historia',
-                            style: TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 27,
-                            ),
-                          ),
-                          const SizedBox(height: 3),
-                          Text(
-                            widget.resumeDetail ?? 'Avanza en la campaña',
-                            style: const TextStyle(
-                              color: Color(0xFFD4D9EA),
-                              fontSize: 13,
-                            ),
-                          ),
-                          const SizedBox(height: 8),
-                          ConstrainedBox(
-                            constraints: const BoxConstraints(minHeight: 48),
-                            child: SizedBox(
-                              width: double.infinity,
-                              child: FilledButton.icon(
-                                key: Key(
-                                  widget.onResume == null
-                                      ? 'home-start-story'
-                                      : 'home-continue-story',
-                                ),
-                                onPressed: widget.onResume ?? widget.onTap,
-                                icon: Icon(
-                                  widget.onResume == null
-                                      ? Icons.arrow_forward_rounded
-                                      : Icons.play_arrow_rounded,
-                                  size: 19,
-                                ),
-                                label: Text(
-                                  widget.resumeLabel ?? 'Comenzar historia',
-                                ),
-                                style: FilledButton.styleFrom(
-                                  backgroundColor: accentCyan,
-                                  foregroundColor: nightCanvas,
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 8,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+  Widget build(BuildContext context) => FlowSurface(
+    onTap: onTap,
+    semanticLabel: 'Historia',
+    tint: const Color(0xFF3A1F3D),
+    glow: FlowColors.salmon,
+    clip: true,
+    padding: EdgeInsets.zero,
+    child: Stack(
+      children: [
+        const Positioned.fill(
+          child: RepaintBoundary(child: CustomPaint(painter: _DuskPainter())),
+        ),
+        Positioned(
+          right: 12,
+          top: _DuskPainter.horizon - 98,
+          child: const ExcludeSemantics(
+            child: StorySprite(
+              asset: StoryZombieSprites.asset,
+              columns: StoryZombieSprites.columns,
+              rows: StoryZombieSprites.rows,
+              frame: 0,
+              size: 104,
             ),
           ),
         ),
-      ),
+        Padding(
+          padding: const EdgeInsets.all(FlowSpace.xl),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // The scene band above the horizon holds the text and the foe.
+              ConstrainedBox(
+                constraints: BoxConstraints(
+                  minHeight: _DuskPainter.horizon - FlowSpace.xl,
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.only(right: 104),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      FlowEyebrow(
+                        'Campaña · $progress %',
+                        color: FlowColors.peach,
+                      ),
+                      const SizedBox(height: FlowSpace.sm),
+                      const Text('Historia', style: FlowType.headline),
+                      const SizedBox(height: FlowSpace.xs),
+                      Text(
+                        resumeDetail ?? 'Avanza en la campaña',
+                        style: FlowType.body.copyWith(
+                          color: const Color(0xFFE9D6D6),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: FlowSpace.lg),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton.icon(
+                  key: Key(
+                    onResume == null
+                        ? 'home-start-story'
+                        : 'home-continue-story',
+                  ),
+                  onPressed: onResume ?? onTap,
+                  style: FilledButton.styleFrom(
+                    foregroundColor: const Color(0xFF2A1220),
+                    backgroundBuilder: (context, states, child) => DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(FlowRadius.control),
+                        gradient: const LinearGradient(
+                          colors: [FlowColors.amber, FlowColors.salmon],
+                        ),
+                      ),
+                      child: child,
+                    ),
+                  ),
+                  icon: Icon(
+                    onResume == null
+                        ? Icons.arrow_forward_rounded
+                        : Icons.play_arrow_rounded,
+                    size: 20,
+                  ),
+                  label: Text(resumeLabel ?? 'Comenzar historia'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
     ),
   );
+}
+
+class _DuskPainter extends CustomPainter {
+  const _DuskPainter();
+
+  /// Distance of the horizon from the top: the foe stands on it, the
+  /// action sits below it.
+  static const horizon = 118.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final sun = Offset(size.width * .78, horizon);
+    canvas.drawCircle(
+      sun,
+      size.width * .42,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [
+            FlowColors.salmon.withValues(alpha: .34),
+            FlowColors.salmon.withValues(alpha: 0),
+          ],
+        ).createShader(Rect.fromCircle(center: sun, radius: size.width * .42)),
+    );
+    canvas.drawLine(
+      Offset(0, horizon),
+      Offset(size.width, horizon),
+      Paint()
+        ..shader = LinearGradient(
+          colors: [
+            FlowColors.peach.withValues(alpha: 0),
+            FlowColors.peach.withValues(alpha: .5),
+            FlowColors.amber.withValues(alpha: .15),
+          ],
+        ).createShader(Rect.fromLTWH(0, horizon, size.width, 1))
+        ..strokeWidth = 1,
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(0, horizon, size.width, size.height - horizon),
+      Paint()..color = const Color(0x33000000),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_DuskPainter oldDelegate) => false;
 }
 
 class _ExploreLibraryScreen extends StatefulWidget {
@@ -1195,9 +843,15 @@ class _ExploreLibraryScreenState extends State<_ExploreLibraryScreen>
     super.dispose();
   }
 
+  Color get _tabAccent => switch (_tabController.index) {
+    1 => FlowColors.ice,
+    2 => FlowColors.peach,
+    _ => FlowColors.lilac,
+  };
+
   @override
   Widget build(BuildContext context) => Theme(
-    data: navigationTheme(),
+    data: navigationTheme(accent: _tabAccent),
     child: Scaffold(
       appBar: AppBar(
         title: const Text('Explorar'),
@@ -1214,19 +868,43 @@ class _ExploreLibraryScreenState extends State<_ExploreLibraryScreen>
                 _theoryInk.expanded
                     ? Icons.edit_off_outlined
                     : Icons.edit_outlined,
-                color: _theoryInk.expanded ? accentCyan : null,
+                color: _theoryInk.expanded ? FlowColors.lilac : null,
               ),
             ),
         ],
-        bottom: TabBar(
-          controller: _tabController,
-          isScrollable: true,
-          tabAlignment: TabAlignment.start,
-          tabs: const [
-            Tab(text: 'Teoría médica'),
-            Tab(text: 'Laboratorio'),
-            Tab(text: 'Fármacos'),
-          ],
+        bottom: PreferredSize(
+          preferredSize: const Size.fromHeight(56),
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: FlowSpace.sm),
+            child: TabBar(
+              controller: _tabController,
+              isScrollable: false,
+              padding: const EdgeInsets.symmetric(horizontal: FlowSpace.md),
+              labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+              dividerHeight: 0,
+              splashBorderRadius: BorderRadius.circular(FlowRadius.control),
+              indicatorSize: TabBarIndicatorSize.tab,
+              labelColor: Color.lerp(_tabAccent, FlowColors.white, .55),
+              unselectedLabelColor: FlowColors.slate,
+              indicator: BoxDecoration(
+                borderRadius: BorderRadius.circular(FlowRadius.control),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    _tabAccent.withValues(alpha: .26),
+                    _tabAccent.withValues(alpha: .12),
+                  ],
+                ),
+                border: Border.all(color: _tabAccent.withValues(alpha: .55)),
+              ),
+              tabs: const [
+                _ExploreTab(Icons.auto_stories_outlined, 'Teoría médica'),
+                _ExploreTab(Icons.science_outlined, 'Laboratorio'),
+                _ExploreTab(Icons.medication_outlined, 'Fármacos'),
+              ],
+            ),
+          ),
         ),
       ),
       body: TabBarView(
@@ -1246,6 +924,34 @@ class _ExploreLibraryScreenState extends State<_ExploreLibraryScreen>
   );
 }
 
+class _ExploreTab extends StatelessWidget {
+  const _ExploreTab(this.icon, this.label);
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final roomy = MediaQuery.sizeOf(context).width >= 480;
+    return Tab(
+      height: 42,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (roomy) ...[Icon(icon, size: 18), const SizedBox(width: 8)],
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.fade,
+              softWrap: false,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _MedicalTheoryBrowser extends StatelessWidget {
   const _MedicalTheoryBrowser({required this.ink});
   final QuestionInk ink;
@@ -1261,22 +967,47 @@ class _MedicalTheoryBrowser extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              FlowReadingSurface(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.auto_stories_outlined, color: flowBlue),
-                    const SizedBox(height: AppSpace.md),
-                    Text(
-                      'Razonamiento clínico',
-                      style: Theme.of(context).textTheme.headlineSmall,
-                    ),
-                    const SizedBox(height: AppSpace.xs),
-                    const Text(
-                      'Informes hasta el 2 de diciembre de 2026',
-                      style: AppType.context,
-                    ),
-                  ],
+              FlowReveal(
+                child: FlowSurface(
+                  level: FlowLevel.hero,
+                  glow: FlowColors.violet,
+                  tint: FlowColors.plum,
+                  padding: const EdgeInsets.all(FlowSpace.xl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const FlowEyebrow('Teoría médica'),
+                      const SizedBox(height: FlowSpace.sm),
+                      const Text(
+                        'Razonamiento clínico',
+                        style: FlowType.headline,
+                      ),
+                      const SizedBox(height: FlowSpace.xs),
+                      const Text(
+                        'Informes hasta el 2 de diciembre de 2026',
+                        style: FlowType.body,
+                      ),
+                      const SizedBox(height: FlowSpace.lg),
+                      Wrap(
+                        spacing: FlowSpace.xl,
+                        runSpacing: FlowSpace.md,
+                        children: [
+                          FlowFigure(
+                            value: '${practiceReflections.length}',
+                            label: 'áreas',
+                            size: 30,
+                          ),
+                          FlowFigure(
+                            value:
+                                '${practiceReflections.values.fold(0, (n, list) => n + list.length)}',
+                            label: 'explicaciones',
+                            size: 30,
+                            color: FlowColors.lilac,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: AppSpace.xl),
@@ -1284,7 +1015,10 @@ class _MedicalTheoryBrowser extends StatelessWidget {
                 _ExploreExpandableCard(
                   key: PageStorageKey(area.key),
                   title: area.key,
-                  titleColor: frenchBlue,
+                  accent: FlowColors.familyAt(
+                    practiceReflections.keys.toList().indexOf(area.key),
+                  ),
+                  icon: flowTopicIcon(area.key),
                   horizontalPadding: 12,
                   subtitle: area.value.isEmpty
                       ? 'Sin intentos en este informe'
@@ -1311,8 +1045,7 @@ class _MedicalTheoryBrowser extends StatelessWidget {
                                 width: double.infinity,
                                 child: Text(
                                   reflection.title,
-                                  style: Theme.of(context).textTheme.titleMedium
-                                      ?.copyWith(color: frenchBlue),
+                                  style: FlowType.title.copyWith(fontSize: 17),
                                 ),
                               ),
                             ),
@@ -1339,7 +1072,7 @@ class _MedicalTheoryBrowser extends StatelessWidget {
                                                   ? const TextStyle(
                                                       fontWeight:
                                                           FontWeight.w700,
-                                                      color: Color(0xFFFFE6A0),
+                                                      color: FlowColors.peach,
                                                     )
                                                   : null,
                                             ),
@@ -1485,8 +1218,6 @@ class _ExploreSearchFieldState extends State<_ExploreSearchField> {
               )
             : null,
         isDense: true,
-        filled: true,
-        fillColor: nightElevated,
       ),
     ),
   );
@@ -1503,7 +1234,11 @@ class _NoExploreResults extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.search_off_rounded, size: 42, color: accentCyan),
+          const Icon(
+            Icons.search_off_rounded,
+            size: 42,
+            color: FlowColors.lilac,
+          ),
           const SizedBox(height: 12),
           const Text(
             'No encontramos coincidencias',
@@ -1664,19 +1399,8 @@ class _ReferenceGroup extends StatelessWidget {
     title: title,
     subtitle: '${lines.length} referencias',
     icon: Icons.science_outlined,
-    children: [
-      for (final line in lines)
-        Align(
-          alignment: Alignment.centerLeft,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(vertical: AppSpace.xs),
-            child: Text(
-              line,
-              style: AppType.clinicalCase.copyWith(fontSize: 15),
-            ),
-          ),
-        ),
-    ],
+    accent: FlowColors.ice,
+    children: [for (final line in lines) _ReferenceLine(line)],
   );
 }
 
@@ -1688,7 +1412,7 @@ class _ExploreExpandableCard extends StatelessWidget {
   final String subtitle;
   final List<Widget> children;
   final double horizontalPadding;
-  final Color titleColor;
+  final Color accent;
   final IconData? icon;
 
   const _ExploreExpandableCard({
@@ -1697,31 +1421,113 @@ class _ExploreExpandableCard extends StatelessWidget {
     required this.subtitle,
     required this.children,
     this.horizontalPadding = AppSpace.lg,
-    this.titleColor = nightText,
+    this.accent = FlowColors.ice,
     this.icon,
   });
 
   @override
-  Widget build(BuildContext context) => Card(
-    color: nightSurface,
-    margin: const EdgeInsets.only(bottom: AppSpace.sm),
-    child: ExpansionTile(
-      leading: icon == null ? null : Icon(icon, color: flowBlue),
-      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-      title: Text(
-        title,
-        style: TextStyle(color: titleColor, fontWeight: FontWeight.w700),
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: FlowSpace.sm),
+    child: FlowSurface(
+      padding: EdgeInsets.zero,
+      clip: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: ExpansionTile(
+          shape: const Border(),
+          collapsedShape: const Border(),
+          iconColor: accent,
+          leading: icon == null
+              ? null
+              : Container(
+                  width: 36,
+                  height: 36,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(11),
+                    color: accent.withValues(alpha: .14),
+                    border: Border.all(color: accent.withValues(alpha: .28)),
+                  ),
+                  child: Icon(icon, color: accent, size: 19),
+                ),
+          expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+          title: Text(title, style: FlowType.title.copyWith(fontSize: 16)),
+          subtitle: Text(
+            subtitle,
+            style: FlowType.caption,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          childrenPadding: EdgeInsets.fromLTRB(
+            horizontalPadding,
+            0,
+            horizontalPadding,
+            AppSpace.lg,
+          ),
+          children: children,
+        ),
       ),
-      subtitle: Text(subtitle, style: const TextStyle(color: nightMuted)),
-      childrenPadding: EdgeInsets.fromLTRB(
-        horizontalPadding,
-        0,
-        horizontalPadding,
-        AppSpace.lg,
-      ),
-      children: children,
     ),
   );
+}
+
+/// One reference split into its parts: the analyte, its range as the
+/// figure, and the context in a quieter line.
+class _ReferenceLine extends StatelessWidget {
+  const _ReferenceLine(this.line);
+  final String line;
+
+  @override
+  Widget build(BuildContext context) {
+    final colon = line.indexOf(': ');
+    if (colon < 0) {
+      return Text(line, style: AppType.clinicalCase.copyWith(fontSize: 15));
+    }
+    final name = line.substring(0, colon);
+    final parts = line.substring(colon + 2).split(' · ');
+    final value = parts.first;
+    final context_ = parts.skip(1).join(' · ');
+    return Semantics(
+      label: line,
+      excludeSemantics: true,
+      child: Container(
+        padding: const EdgeInsets.symmetric(vertical: FlowSpace.sm),
+        decoration: const BoxDecoration(
+          border: Border(bottom: BorderSide(color: FlowColors.line)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              alignment: WrapAlignment.spaceBetween,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: FlowSpace.md,
+              runSpacing: FlowSpace.xxs,
+              children: [
+                Text(
+                  name,
+                  style: const TextStyle(
+                    color: FlowColors.white,
+                    fontWeight: FontWeight.w700,
+                    fontSize: 15,
+                  ),
+                ),
+                Text(
+                  value,
+                  style: const TextStyle(
+                    color: FlowColors.ice,
+                    fontWeight: FontWeight.w800,
+                    fontSize: 15,
+                    fontFeatures: [FontFeature.tabularFigures()],
+                  ),
+                ),
+              ],
+            ),
+            if (context_.isNotEmpty) Text(context_, style: FlowType.caption),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 String _topicLabel(String key) => switch (key) {
@@ -1835,6 +1641,7 @@ class _PharmacologyReferenceBrowserState
                     for (final drug in drugs)
                       _ExploreExpandableCard(
                         icon: Icons.medication_outlined,
+                        accent: FlowColors.peach,
                         title: drug['name'] as String? ?? 'Fármaco',
                         subtitle: drug['indications'] as String? ?? '',
                         children: [
@@ -1883,10 +1690,7 @@ class _InfoRow extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          title,
-          style: const TextStyle(color: flowBlue, fontWeight: FontWeight.w700),
-        ),
+        Text(title, style: FlowType.eyebrow.copyWith(color: FlowColors.peach)),
         const SizedBox(height: AppSpace.xs),
         Text(value, style: AppType.clinicalCase.copyWith(fontSize: 15)),
       ],
@@ -1899,224 +1703,275 @@ class PracticeHubScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bank = ref.watch(studyProvider).bank;
+    final c = ref.watch(studyProvider);
+    final bank = c.bank;
+    final pending =
+        c.session != null &&
+            !c.session!.completed &&
+            c.session!.purpose != 'story'
+        ? c.session
+        : null;
     final clinicalQuestionCount = bank.clinicalEligibleQuestionIds.length;
     final clinicalThemeCount = bank.clinicalThemes.length;
-    final clinical = _PracticeEntry(
-      entranceDelay: Duration.zero,
-      title: 'Clínica',
-      description:
-          'Banco principal · $clinicalThemeCount temas · $clinicalQuestionCount preguntas',
-      icon: Icons.medical_information_outlined,
-      prominent: true,
-      onTap: () => Navigator.of(context).push(
-        flowRoute(
-          context,
-          (_) => const _PracticeModuleRoute(
-            title: 'Clínica',
-            child: ClinicalAreaScreen(),
-          ),
-        ),
+    void open(String title, Widget child) => Navigator.of(context).push(
+      flowRoute(
+        context,
+        (_) => _PracticeModuleRoute(title: title, child: child),
       ),
     );
-    final laboratory = _PracticeEntry(
-      entranceDelay: const Duration(milliseconds: 120),
+    final clinical = _ClinicalEntry(
+      questions: clinicalQuestionCount,
+      themes: clinicalThemeCount,
+      onTap: () => open('Clínica', const ClinicalAreaScreen()),
+    );
+    final laboratory = _BankTile(
       title: 'Laboratorio',
       description: 'Valores, interpretación y temas clínicos',
       icon: Icons.science_outlined,
-      onTap: () => Navigator.of(context).push(
-        flowRoute(
-          context,
-          (_) => const _PracticeModuleRoute(
-            title: 'Laboratorio',
-            child: LaboratoryScreen(),
-          ),
-        ),
-      ),
+      accent: FlowColors.lilac,
+      onTap: () => open('Laboratorio', const LaboratoryScreen()),
     );
-    final pharmacology = _PracticeEntry(
-      entranceDelay: const Duration(milliseconds: 190),
+    final pharmacology = _BankTile(
       title: 'Fármacos',
       description: 'Urgencias · adultos',
       icon: Icons.medication_outlined,
-      onTap: () => Navigator.of(context).push(
-        flowRoute(
-          context,
-          (_) => const _PracticeModuleRoute(
-            title: 'Fármacos',
-            child: PharmacologyScreen(),
-          ),
-        ),
-      ),
+      accent: FlowColors.peach,
+      onTap: () => open('Fármacos', const PharmacologyScreen()),
     );
     return Theme(
       data: navigationTheme(accent: accentViolet),
       child: Scaffold(
         appBar: AppBar(title: const Text('Practicar')),
-        body: ListView(
-          padding: const EdgeInsets.all(20),
-          children: [
-            const Text(
-              'Elige una ruta de estudio.',
-              style: TextStyle(color: nightMuted),
-            ),
-            const SizedBox(height: AppSpace.lg),
-            clinical,
-            const SizedBox(height: AppSpace.xl),
-            Text(
-              'Otros bancos',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: AppSpace.sm),
-            LayoutBuilder(
-              builder: (context, constraints) {
-                final scale = MediaQuery.textScalerOf(context).scale(16) / 16;
-                if (constraints.maxWidth >= 700 && scale <= 1.3) {
-                  return Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(child: laboratory),
-                      const SizedBox(width: AppSpace.md),
-                      Expanded(child: pharmacology),
-                    ],
-                  );
-                }
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    laboratory,
-                    const SizedBox(height: AppSpace.sm),
-                    pharmacology,
-                  ],
-                );
-              },
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _PracticeEntry extends StatefulWidget {
-  final String title, description;
-  final IconData icon;
-  final VoidCallback onTap;
-  final Duration entranceDelay;
-  final bool prominent;
-  const _PracticeEntry({
-    required this.title,
-    required this.description,
-    required this.icon,
-    required this.onTap,
-    this.entranceDelay = Duration.zero,
-    this.prominent = false,
-  });
-
-  @override
-  State<_PracticeEntry> createState() => _PracticeEntryState();
-}
-
-class _PracticeEntryState extends State<_PracticeEntry> {
-  bool _visible = false;
-  bool _pressed = false;
-
-  @override
-  void initState() {
-    super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) async {
-      if (widget.entranceDelay > Duration.zero) {
-        await Future<void>.delayed(widget.entranceDelay);
-      }
-      if (mounted) setState(() => _visible = true);
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.disableAnimationsOf(context);
-    return AnimatedOpacity(
-      duration: reduceMotion
-          ? Duration.zero
-          : const Duration(milliseconds: 260),
-      opacity: _visible || reduceMotion ? 1 : 0,
-      child: AnimatedSlide(
-        duration: reduceMotion
-            ? Duration.zero
-            : const Duration(milliseconds: 280),
-        curve: Curves.easeOutCubic,
-        offset: _visible || reduceMotion ? Offset.zero : const Offset(0, .06),
-        child: AnimatedScale(
-          scale: !reduceMotion && _pressed ? .985 : 1,
-          duration: reduceMotion
-              ? Duration.zero
-              : const Duration(milliseconds: 120),
-          child: Card(
-            color: widget.prominent ? nightElevated : nightSurface,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(24),
-              side: BorderSide(
-                color: widget.prominent
-                    ? accentViolet.withValues(alpha: .82)
-                    : Colors.white.withValues(alpha: .07),
+        body: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 980),
+            child: ListView(
+              padding: const EdgeInsets.fromLTRB(
+                FlowSpace.lg,
+                FlowSpace.md,
+                FlowSpace.lg,
+                FlowSpace.xl,
               ),
-            ),
-            child: Listener(
-              onPointerDown: (_) => setState(() => _pressed = true),
-              onPointerCancel: (_) => setState(() => _pressed = false),
-              onPointerUp: (_) => setState(() => _pressed = false),
-              child: Container(
-                decoration: widget.prominent
-                    ? BoxDecoration(
-                        borderRadius: BorderRadius.circular(24),
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            accentViolet.withValues(alpha: .17),
-                            nightSurface,
+              children: [
+                if (pending != null) ...[
+                  FlowReveal(
+                    index: 1,
+                    child: _ResumeStrip(
+                      session: pending,
+                      onTap: () {
+                        if (!c.busy) {
+                          unawaited(resumePendingSession(context, c));
+                        }
+                      },
+                    ),
+                  ),
+                  const SizedBox(height: FlowSpace.md),
+                ],
+                FlowReveal(index: 1, child: clinical),
+                const SizedBox(height: FlowSpace.xl),
+                const FlowReveal(index: 2, child: FlowEyebrow('Otros bancos')),
+                const SizedBox(height: FlowSpace.md),
+                LayoutBuilder(
+                  builder: (context, constraints) {
+                    final scale =
+                        MediaQuery.textScalerOf(context).scale(16) / 16;
+                    if (constraints.maxWidth >= 340 && scale <= 1.3) {
+                      return IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: FlowReveal(index: 3, child: laboratory),
+                            ),
+                            const SizedBox(width: FlowSpace.md),
+                            Expanded(
+                              child: FlowReveal(index: 4, child: pharmacology),
+                            ),
                           ],
                         ),
-                      )
-                    : null,
-                child: ListTile(
-                  minVerticalPadding: widget.prominent ? 25 : 17,
-                  leading: Icon(
-                    widget.icon,
-                    color: accentViolet,
-                    size: widget.prominent ? 38 : 30,
-                  ),
-                  title: Text(
-                    widget.title,
-                    style: TextStyle(
-                      color: nightText,
-                      fontWeight: FontWeight.w900,
-                      fontSize: widget.prominent ? 22 : 16,
-                    ),
-                  ),
-                  subtitle: Text(
-                    widget.description,
-                    style: TextStyle(
-                      color: widget.prominent ? nightText : nightMuted,
-                      fontSize: widget.prominent ? 14 : null,
-                    ),
-                  ),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(24),
-                  ),
-                  trailing: Icon(
-                    Icons.arrow_forward_rounded,
-                    color: widget.prominent ? accentViolet : null,
-                  ),
-                  onTap: widget.onTap,
+                      );
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        FlowReveal(index: 3, child: laboratory),
+                        const SizedBox(height: FlowSpace.md),
+                        FlowReveal(index: 4, child: pharmacology),
+                      ],
+                    );
+                  },
                 ),
-              ),
+                const SizedBox(height: FlowSpace.xxl),
+                const FlowReveal(
+                  index: 5,
+                  child: Row(
+                    children: [
+                      Icon(
+                        Icons.auto_graph_rounded,
+                        size: 18,
+                        color: FlowColors.slate,
+                      ),
+                      SizedBox(width: FlowSpace.sm),
+                      Expanded(
+                        child: Text(
+                          'Cada respuesta afina el repaso adaptativo. Tu progreso se guarda en este dispositivo.',
+                          style: FlowType.caption,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
             ),
           ),
         ),
       ),
     );
   }
+}
+
+/// The main bank gets the hero material and a protagonist figure.
+class _ClinicalEntry extends StatelessWidget {
+  const _ClinicalEntry({
+    required this.questions,
+    required this.themes,
+    required this.onTap,
+  });
+  final int questions, themes;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => FlowSurface(
+    level: FlowLevel.hero,
+    glow: FlowColors.blueBright,
+    onTap: onTap,
+    semanticLabel: 'Clínica',
+    padding: const EdgeInsets.all(FlowSpace.xl),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const _GlyphTile(
+              icon: Icons.medical_information_outlined,
+              accent: FlowColors.blueBright,
+              size: 52,
+            ),
+            const Spacer(),
+            const FlowChip('Banco principal', icon: Icons.star_rounded),
+          ],
+        ),
+        const SizedBox(height: FlowSpace.xl),
+        const Text('Clínica', style: FlowType.headline),
+        const SizedBox(height: FlowSpace.xs),
+        Text('Casos clínicos por especialidad y tema', style: FlowType.body),
+        const SizedBox(height: FlowSpace.xl),
+        Row(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Expanded(
+              child: Wrap(
+                spacing: FlowSpace.xl,
+                runSpacing: FlowSpace.md,
+                children: [
+                  FlowFigure(
+                    value: flowNumber(questions),
+                    label: 'preguntas',
+                    size: 32,
+                  ),
+                  FlowFigure(value: '$themes', label: 'temas', size: 32),
+                ],
+              ),
+            ),
+            Container(
+              width: 48,
+              height: 48,
+              decoration: const BoxDecoration(
+                color: FlowColors.blue,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.arrow_forward_rounded,
+                color: FlowColors.abyss,
+              ),
+            ),
+          ],
+        ),
+      ],
+    ),
+  );
+}
+
+/// Secondary banks: compact, vertical tiles with their own accent.
+class _BankTile extends StatelessWidget {
+  const _BankTile({
+    required this.title,
+    required this.description,
+    required this.icon,
+    required this.accent,
+    required this.onTap,
+  });
+  final String title, description;
+  final IconData icon;
+  final Color accent;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) => FlowSurface(
+    onTap: onTap,
+    semanticLabel: title,
+    glow: accent,
+    padding: const EdgeInsets.all(FlowSpace.lg),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            _GlyphTile(icon: icon, accent: accent, size: 40),
+            const Spacer(),
+            Icon(Icons.arrow_forward_rounded, color: accent, size: 20),
+          ],
+        ),
+        const SizedBox(height: FlowSpace.lg),
+        Text(title, style: FlowType.title),
+        const SizedBox(height: FlowSpace.xs),
+        Text(
+          description,
+          style: FlowType.caption.copyWith(color: FlowColors.mist),
+        ),
+      ],
+    ),
+  );
+}
+
+/// An icon set in a small lit tile: the glyph carries the accent, the tile
+/// the material.
+class _GlyphTile extends StatelessWidget {
+  const _GlyphTile({
+    required this.icon,
+    required this.accent,
+    required this.size,
+  });
+  final IconData icon;
+  final Color accent;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: size,
+    height: size,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(size * .3),
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [accent.withValues(alpha: .26), accent.withValues(alpha: .06)],
+      ),
+      border: Border.all(color: accent.withValues(alpha: .3)),
+    ),
+    child: Icon(icon, color: accent, size: size * .52),
+  );
 }
 
 class _PracticeModuleRoute extends StatelessWidget {
@@ -2124,15 +1979,99 @@ class _PracticeModuleRoute extends StatelessWidget {
   final Widget child;
   const _PracticeModuleRoute({required this.title, required this.child});
 
+  // Each bank keeps its own accent through its screens.
+  Color get _accent => switch (title) {
+    'Laboratorio' => FlowColors.lilac,
+    'Fármacos' => FlowColors.peach,
+    _ => accentViolet,
+  };
+
   @override
   Widget build(BuildContext context) => Theme(
-    data: navigationTheme(accent: accentViolet),
+    data: navigationTheme(accent: _accent),
     child: Scaffold(
       appBar: AppBar(title: Text(title)),
       body: Theme(
-        data: navigationTheme(accent: accentViolet),
+        data: navigationTheme(accent: _accent),
         child: child,
       ),
     ),
   );
+}
+
+/// A pending session, offered first so a study break never loses its place.
+class _ResumeStrip extends StatelessWidget {
+  const _ResumeStrip({required this.session, required this.onTap});
+  final StudySession session;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final (module, accent) = switch (session.moduleId) {
+      'pharmacology' => ('Fármacos', FlowColors.peach),
+      'clinical' => ('Clínica', FlowColors.blueBright),
+      _ => ('Laboratorio', FlowColors.lilac),
+    };
+    final done = session.attempts.length;
+    final total = session.limit <= 0 ? 1 : session.limit;
+    return FlowSurface(
+      key: const Key('hub-resume'),
+      onTap: onTap,
+      tint: Color.lerp(FlowColors.deep, accent, .14),
+      padding: const EdgeInsets.fromLTRB(
+        FlowSpace.lg,
+        FlowSpace.lg,
+        FlowSpace.lg,
+        FlowSpace.lg,
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [accent, Color.lerp(accent, FlowColors.violet, .45)!],
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: accent.withValues(alpha: .35),
+                  blurRadius: 18,
+                  spreadRadius: -4,
+                ),
+              ],
+            ),
+            child: const Icon(
+              Icons.play_arrow_rounded,
+              color: FlowColors.abyss,
+              size: 26,
+            ),
+          ),
+          const SizedBox(width: FlowSpace.lg),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                FlowEyebrow('Continuar donde quedaste', color: accent),
+                const SizedBox(height: FlowSpace.xs),
+                Text(
+                  '$module · pregunta ${done + 1} de ${session.limit}',
+                  style: FlowType.title.copyWith(fontSize: 15),
+                ),
+                const SizedBox(height: FlowSpace.sm),
+                FlowMeter(
+                  value: done / total,
+                  colors: [accent, Color.lerp(accent, FlowColors.white, .4)!],
+                  height: 4,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

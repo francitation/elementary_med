@@ -295,13 +295,13 @@ void main() {
           .where((item) => item['moduleId'] == 'clinical')
           .toList();
 
-      expect(catalog, hasLength(6244));
-      expect(eligible, hasLength(6151));
+      expect(catalog, hasLength(6996));
+      expect(eligible, hasLength(6896));
       expect(
         catalog.where((item) => item['status'] == 'pending'),
-        hasLength(93),
+        hasLength(100),
       );
-      expect(eligible.map((item) => item['id']).toSet(), hasLength(6151));
+      expect(eligible.map((item) => item['id']).toSet(), hasLength(6896));
       expect(eligible.any((item) => item['sourceMetadata']?['shortCode'] == 'CL-2251'), isFalse);
       expect(
         bank.clinicalFolders.map((folder) => folder['id']),
@@ -614,15 +614,15 @@ void main() {
     final bank = _clinicalBank();
     final selector = AdaptiveSelector(bank, random: Random(7));
     const expectedCounts = {
-      'asma': 26,
-      'epoc': 39,
-      'diagnostico_funcional': 11,
-      'neumonia': 56,
-      'tep': 26,
+      'asma': 37,
+      'epoc': 51,
+      'diagnostico_funcional': 14,
+      'neumonia': 63,
+      'tep': 28,
       'neumotorax': 19,
-      'tuberculosis': 50,
-      'infecciones_respiratorias': 141,
-      'derrame_pleural': 42,
+      'tuberculosis': 51,
+      'infecciones_respiratorias': 149,
+      'derrame_pleural': 43,
     };
 
     for (final entry in expectedCounts.entries) {
@@ -659,7 +659,7 @@ void main() {
       topic: 'respiratorio',
       moduleId: 'clinical',
     );
-    expect(allCandidates.length, 363);
+    expect(allCandidates.length, 366);
     expect(
       allCandidates.any((item) => pendingIds.contains(item['id'])),
       isFalse,
@@ -685,17 +685,17 @@ void main() {
       );
       expect(
         catalog.where((item) => item['clinicalTheme'] == 'tuberculosis'),
-        hasLength(48),
+        hasLength(50),
       );
       expect(
         catalog.where(
           (item) => item['clinicalTheme'] == 'infecciones_respiratorias',
         ),
-        hasLength(41),
+        hasLength(50),
       );
       expect(
         catalog.where((item) => item['clinicalTheme'] == 'derrame_pleural'),
-        hasLength(26),
+        hasLength(27),
       );
       expect(pleuralLaterality, isEmpty);
       expect(
@@ -704,7 +704,7 @@ void main() {
             'infecciones_respiratorias',
           ),
         ),
-        hasLength(143),
+        hasLength(152),
       );
     },
   );

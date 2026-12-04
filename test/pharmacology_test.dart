@@ -290,7 +290,7 @@ void main() {
     expect(
       adrenaline.sources.any(
         (source) =>
-            source.contains('Texto pegado.txt') &&
+            source.contains('Material docente aportado') &&
             source.contains('0.3–0.5 mg IM'),
       ),
       isTrue,

@@ -13,10 +13,12 @@ import '../domain/clinical_mastery.dart';
 import '../data/database.dart';
 import '../domain/policy.dart';
 import '../domain/clinical_priority.dart';
+import '../domain/story_mode.dart';
 import 'practice.dart';
 import 'level_progress.dart';
 import 'story_screens.dart';
 import 'home_experience.dart';
+import 'flow_helix.dart';
 import 'theme.dart';
 
 Future<void> openSession(
@@ -33,47 +35,8 @@ Future<void> openSession(
   int? sessionLimit,
   int? practiceDurationMs,
 }) async {
-  Future<void> pushPractice() => Navigator.of(
-    context,
-  ).push(flowRoute(context, (_) => const PracticeScreen()));
-  if (c.session != null && !c.session!.completed) {
-    final active = c.session!;
-    if (active.moduleId == moduleId) {
-      c.resume();
-      await pushPractice();
-      return;
-    }
-    final moduleName = switch (active.moduleId) {
-      'clinical' => 'Clínica',
-      'pharmacology' => 'Fármacos',
-      _ => 'Laboratorio',
-    };
-    final action = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: const Text('Hay una sesión en curso'),
-        content: Text(
-          'Puedes continuar $moduleName o finalizar esa sesión para iniciar otra. Las respuestas guardadas se conservarán.',
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(dialogContext, 'continue'),
-            child: const Text('Continuar sesión'),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(dialogContext, 'finish'),
-            child: const Text('Finalizar y abrir'),
-          ),
-        ],
-      ),
-    );
-    if (!context.mounted || action == null) return;
-    if (action == 'continue') {
-      c.resume();
-      await pushPractice();
-      return;
-    }
-    if (!await c.finish()) return;
+  if (!await settlePendingSession(context, c, moduleId: moduleId, mode: mode)) {
+    return;
   }
   final ok = await c.start(
     mode: mode,
@@ -89,8 +52,114 @@ Future<void> openSession(
     prepare: level == 0 || level == 4 || level == 5 || level == 6,
   );
   if (context.mounted && ok) {
-    await pushPractice();
+    await Navigator.of(
+      context,
+    ).push(flowRoute(context, (_) => const PracticeScreen()));
   }
+}
+
+/// Whether opening [moduleId] in [mode] simply continues the pending session.
+bool resumesPendingSession(StudyController c, String moduleId, String mode) {
+  final active = c.session;
+  return active != null &&
+      !active.completed &&
+      active.purpose != 'story' &&
+      active.moduleId == moduleId &&
+      active.mode == mode;
+}
+
+/// One line naming a session, e.g. «¡Zombiecitos! · Laboratorio · 4 de 20».
+String describeSession(StudySession session) {
+  if (session.purpose == 'story') {
+    final stage = StoryWorldCatalog.world1.stages
+        .where((s) => s.id == session.storyStageId)
+        .firstOrNull;
+    return 'Historia · ${stage?.title ?? 'partida guardada'}';
+  }
+  final module = switch (session.moduleId) {
+    'pharmacology' => 'Fármacos',
+    'clinical' => 'Clínica',
+    _ => 'Laboratorio',
+  };
+  final mode = switch (session.mode) {
+    'zombie' => '¡Zombiecitos! · ',
+    'study' => 'Modo estudio · ',
+    'manual' => 'Repaso dirigido · ',
+    _ => '',
+  };
+  return '$mode$module · pregunta ${session.attempts.length + 1} de ${session.limit}';
+}
+
+/// Continues the pending session, whatever it is.
+Future<void> resumePendingSession(BuildContext context, StudyController c) {
+  c.resume();
+  return Navigator.of(
+    context,
+  ).push(flowRoute(context, (_) => const PracticeScreen()));
+}
+
+/// Before starting [moduleId]/[mode]: continues a matching pending session,
+/// or asks whether to continue the other one or close it. Returns true when
+/// the caller should start its new session.
+Future<bool> settlePendingSession(
+  BuildContext context,
+  StudyController c, {
+  required String moduleId,
+  required String mode,
+}) async {
+  final active = c.session;
+  if (active == null || active.completed) return true;
+  if (resumesPendingSession(c, moduleId, mode)) {
+    await resumePendingSession(context, c);
+    return false;
+  }
+  final story = active.purpose == 'story';
+  final action = await showDialog<String>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      icon: Icon(
+        story ? Icons.shield_moon_outlined : Icons.bookmark_rounded,
+        size: 30,
+      ),
+      title: const Text('Tienes una sesión pendiente'),
+      content: Text(
+        story
+            ? '${describeSession(active)}. Si la abandonas para empezar otra, la etapa no suma estrellas.'
+            : '${describeSession(active)}. Si la terminas para empezar otra, tus respuestas guardadas se conservan.',
+        textAlign: TextAlign.center,
+      ),
+      // Two full-width choices, the new session first: it is what was asked.
+      actions: [
+        SizedBox(
+          width: double.infinity,
+          child: FilledButton(
+            key: const Key('pending-session-close'),
+            onPressed: () => Navigator.pop(dialogContext, 'close'),
+            child: Text(story ? 'Abandonar y empezar' : 'Terminar y empezar'),
+          ),
+        ),
+        SizedBox(
+          width: double.infinity,
+          child: TextButton(
+            onPressed: () => Navigator.pop(dialogContext, 'continue'),
+            child: const Text('Continuar la pendiente'),
+          ),
+        ),
+      ],
+    ),
+  );
+  if (!context.mounted || action == null) return false;
+  if (action == 'continue') {
+    await resumePendingSession(context, c);
+    return false;
+  }
+  if (await c.finish(abandon: true)) return true;
+  if (context.mounted) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('No se pudo cerrar la sesión pendiente.')),
+    );
+  }
+  return false;
 }
 
 class AppShell extends ConsumerStatefulWidget {
@@ -122,7 +191,7 @@ class _AppShellState extends ConsumerState<AppShell> {
                   TextButton(
                     onPressed: () async {
                       if (await c.retry() && context.mounted) {
-                        await openSession(context, c);
+                        await resumePendingSession(context, c);
                       } else {
                         c.clearSelectionError();
                       }
@@ -375,9 +444,7 @@ class HomeScreen extends ConsumerWidget {
           ],
         ),
         Panel(
-          child: Wrap(
-            spacing: 18,
-            runSpacing: 20,
+          child: FlowStatGrid(
             children: [
               Stat('${attempts.length}', 'tareas practicadas'),
               Stat(
@@ -425,47 +492,13 @@ class PharmacologyScreen extends ConsumerWidget {
     String? performanceFilter,
     Set<String>? concepts,
   }) async {
-    final active = c.session;
-    if (active != null && !active.completed) {
-      if (active.moduleId == 'pharmacology') {
-        c.resume();
-        if (context.mounted) {
-          await Navigator.of(
-            context,
-          ).push(flowRoute(context, (_) => const PracticeScreen()));
-        }
-        return;
-      }
-      final action = await showDialog<String>(
-        context: context,
-        builder: (dialogContext) => AlertDialog(
-          title: const Text('Hay una sesión en curso'),
-          content: Text(
-            active.moduleId == 'laboratory'
-                ? 'Puedes continuar Laboratorio o finalizar esa sesión para empezar Urgencias. Tus respuestas ya guardadas se conservarán.'
-                : 'Puedes continuar la sesión actual o finalizarla antes de empezar Urgencias. Tus respuestas ya guardadas se conservarán.',
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(dialogContext, 'continue'),
-              child: const Text('Continuar sesión'),
-            ),
-            FilledButton(
-              onPressed: () => Navigator.pop(dialogContext, 'finish'),
-              child: const Text('Finalizar y abrir'),
-            ),
-          ],
-        ),
-      );
-      if (!context.mounted || action == null) return;
-      if (action == 'continue') {
-        c.resume();
-        await Navigator.of(
-          context,
-        ).push(flowRoute(context, (_) => const PracticeScreen()));
-        return;
-      }
-      if (!await c.finish()) return;
+    if (!await settlePendingSession(
+      context,
+      c,
+      moduleId: 'pharmacology',
+      mode: 'quick',
+    )) {
+      return;
     }
     final ok = await c.start(
       moduleId: 'pharmacology',
@@ -528,173 +561,191 @@ class PharmacologyScreen extends ConsumerWidget {
         .isNotEmpty;
     final activePharm =
         c.session?.moduleId == 'pharmacology' && c.session?.completed == false;
-    final activeDose =
-        activePharm && c.session?.question.skillId == 'dose_recognition';
-    return Theme(
-      data: navigationTheme(accent: accentViolet),
-      child: PageBody(
-        children: [
-          Row(
+    Widget practiceCard({
+      required int index,
+      required String title,
+      required String body,
+      required String count,
+      required IconData countIcon,
+      required IconData icon,
+      required String label,
+      required VoidCallback? onPressed,
+      bool primary = false,
+    }) => Padding(
+      padding: const EdgeInsets.only(bottom: FlowSpace.md),
+      child: FlowReveal(
+        index: index,
+        child: Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Icon(
-                Icons.medication_rounded,
-                color: accentViolet,
-                size: 32,
+              Text(title, style: FlowType.title),
+              const SizedBox(height: AppSpace.xs),
+              Text(body, style: FlowType.body),
+              const SizedBox(height: AppSpace.md),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: FlowChip(count, icon: countIcon),
               ),
-              const SizedBox(width: AppSpace.sm),
-              Expanded(
-                child: Text(
-                  'Fármacos',
-                  style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                    color: accentViolet,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-              ),
+              const SizedBox(height: AppSpace.lg),
+              primary
+                  ? FilledButton.icon(
+                      onPressed: onPressed,
+                      icon: Icon(icon),
+                      label: Text(label),
+                    )
+                  // One filled call to action per screen; the rest stay quieter.
+                  : OutlinedButton.icon(
+                      onPressed: onPressed,
+                      icon: Icon(icon),
+                      label: Text(label),
+                    ),
             ],
           ),
-          const SizedBox(height: AppSpace.xs),
-          Text('Urgencias · Adultos · nombres genéricos'),
-          const SizedBox(height: AppSpace.lg),
-          FlowReadingSurface(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Reconocer el tratamiento',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: AppSpace.xs),
-                const Text(
-                  'Elige el medicamento indicado para cada situación de urgencia.',
-                ),
-                const SizedBox(height: AppSpace.lg),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    Tag('${concepts.length} objetivos de práctica'),
-                    Tag('${moduleAttempts.length} respuestas guardadas'),
-                  ],
-                ),
-                const SizedBox(height: AppSpace.lg),
-                Row(
-                  children: [
-                    Expanded(child: Stat(accuracy, 'aciertos completos')),
-                    Expanded(child: Stat('$partial', 'parciales')),
-                    Expanded(
-                      child: Stat(
-                        '${concepts.length - moduleAttempts.map((a) => a.question.conceptId).toSet().length}',
-                        'sin practicar',
+        ),
+      ),
+    );
+    final activeDose =
+        activePharm && c.session?.question.skillId == 'dose_recognition';
+    final unpracticed =
+        concepts.length -
+        moduleAttempts.map((a) => a.question.conceptId).toSet().length;
+    return Theme(
+      data: navigationTheme(accent: FlowColors.peach),
+      child: PageBody(
+        children: [
+          FlowReveal(
+            child: FlowSurface(
+              level: FlowLevel.hero,
+              glow: FlowColors.salmon,
+              tint: const Color(0xFF3A1F3D),
+              padding: const EdgeInsets.all(FlowSpace.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      const _AccentGlyph(
+                        icon: Icons.medication_rounded,
+                        accent: FlowColors.peach,
                       ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: AppSpace.lg),
-                FilledButton.icon(
-                  onPressed: c.busy || templates.isEmpty
-                      ? null
-                      : () => _open(context, c, concepts: treatmentConcepts),
-                  icon: Icon(
-                    activePharm ? Icons.play_arrow_rounded : Icons.bolt_rounded,
+                    ],
                   ),
-                  label: Text(
-                    activePharm
-                        ? activeDose
-                              ? 'Continuar práctica de dosis'
-                              : 'Continuar Urgencias'
-                        : 'Repasar tratamientos',
+                  const SizedBox(height: FlowSpace.lg),
+                  const Text('Fármacos', style: FlowType.headline),
+                  const SizedBox(height: FlowSpace.xs),
+                  const Text(
+                    'Urgencias · Adultos · nombres genéricos',
+                    style: FlowType.body,
                   ),
-                ),
-              ],
+                  const SizedBox(height: FlowSpace.lg),
+                  FlowFigureGroup(
+                    children: moduleAttempts.isEmpty
+                        ? [
+                            FlowFigure(
+                              value: '${concepts.length}',
+                              label: 'objetivos de práctica',
+                              size: 30,
+                              color: FlowColors.peach,
+                            ),
+                            const FlowFigure(
+                              value: '0',
+                              label: 'respuestas aún',
+                              size: 30,
+                            ),
+                          ]
+                        : [
+                            FlowFigure(
+                              value: accuracy,
+                              label: 'aciertos completos',
+                              size: 30,
+                            ),
+                            FlowFigure(
+                              value: '$partial',
+                              label: 'parciales',
+                              size: 30,
+                            ),
+                            FlowFigure(
+                              value: '$unpracticed',
+                              label: 'sin practicar',
+                              size: 30,
+                              color: FlowColors.peach,
+                            ),
+                          ],
+                  ),
+                ],
+              ),
             ),
           ),
-          const SizedBox(height: AppSpace.lg),
-          Panel(
-            color: nightSurface,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Reconocer dosis habituales',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: AppSpace.xs),
-                const Text(
-                  'Elige la pauta asociada a una indicación y vía concretas. Son dosis transcritas del material docente que aportaste para estudiar; confirma el protocolo local antes de aplicarlas. Aún no incluye cálculos ni preparación de infusiones.',
-                ),
-                const SizedBox(height: AppSpace.sm),
-                FilledButton.tonalIcon(
-                  onPressed: c.busy || doseTemplates.isEmpty
-                      ? null
-                      : () => _open(context, c, concepts: doseConcepts),
-                  icon: const Icon(Icons.straighten_rounded),
-                  label: Text(
-                    activePharm
-                        ? activeDose
-                              ? 'Continuar práctica de dosis'
-                              : 'Continuar sesión activa'
-                        : 'Practicar dosis',
-                  ),
-                ),
-                Text(
-                  '${doseTemplates.length} pautas · selección múltiple no requerida',
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 8),
-          Panel(
-            color: nightSurface,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  'Escribir dosis',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-                const SizedBox(height: AppSpace.xs),
-                const Text(
-                  'Ingresa el número o los límites del rango. La unidad y la vía quedan visibles. Las pautas vienen del material aportado; confirma el protocolo local antes de aplicarlas. No hay cálculos ni diluciones.',
-                ),
-                const SizedBox(height: AppSpace.sm),
-                FilledButton.tonalIcon(
-                  onPressed: c.busy || doseEntryTemplates.isEmpty
-                      ? null
-                      : () => _open(context, c, concepts: doseEntryConcepts),
-                  icon: const Icon(Icons.keyboard_alt_outlined),
-                  label: Text(
-                    activePharm
-                        ? 'Continuar sesión activa'
-                        : 'Practicar con teclado numérico',
-                  ),
-                ),
-                Text('${doseEntryTemplates.length} pautas escritas'),
-              ],
-            ),
-          ),
-          OutlinedButton.icon(
-            onPressed: c.busy || !errorsAvailable
+          const SizedBox(height: FlowSpace.md),
+          practiceCard(
+            index: 1,
+            title: 'Reconocer el tratamiento',
+            body:
+                'Elige el medicamento indicado para cada situación de urgencia.',
+            count: '${moduleAttempts.length} respuestas guardadas',
+            countIcon: Icons.history_rounded,
+            icon: activePharm ? Icons.play_arrow_rounded : Icons.bolt_rounded,
+            label: activePharm
+                ? activeDose
+                      ? 'Continuar práctica de dosis'
+                      : 'Continuar Urgencias'
+                : 'Repasar tratamientos',
+            primary: true,
+            onPressed: c.busy || templates.isEmpty
                 ? null
-                : () => _open(context, c, performanceFilter: 'errors'),
-            icon: const Icon(Icons.refresh_rounded),
-            label: const Text('Repasar errores y respuestas parciales'),
+                : () => _open(context, c, concepts: treatmentConcepts),
           ),
-          const SizedBox(height: 12),
-          Panel(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Cómo se corrige',
-                  style: TextStyle(fontWeight: FontWeight.w800),
-                ),
-                const SizedBox(height: AppSpace.xs),
-                const Text(
-                  'En las tarjetas de selección múltiple, elegir una parte de las respuestas correctas suma crédito parcial. Marcar una opción incorrecta deja esa tarjeta sin crédito. Las dosis no se evalúan todavía.',
-                ),
-              ],
+          practiceCard(
+            index: 2,
+            title: 'Reconocer dosis habituales',
+            body:
+                'Elige la pauta asociada a una indicación y vía concretas. Son dosis transcritas del material docente que aportaste para estudiar; confirma el protocolo local antes de aplicarlas. Aún no incluye cálculos ni preparación de infusiones.',
+            count: '${doseTemplates.length} pautas',
+            countIcon: Icons.format_list_bulleted_rounded,
+            icon: Icons.straighten_rounded,
+            label: activePharm
+                ? activeDose
+                      ? 'Continuar práctica de dosis'
+                      : 'Continuar sesión activa'
+                : 'Practicar dosis',
+            onPressed: c.busy || doseTemplates.isEmpty
+                ? null
+                : () => _open(context, c, concepts: doseConcepts),
+          ),
+          practiceCard(
+            index: 3,
+            title: 'Escribir dosis',
+            body:
+                'Ingresa el número o los límites del rango. La unidad y la vía quedan visibles. Las pautas vienen del material aportado; confirma el protocolo local antes de aplicarlas. No hay cálculos ni diluciones.',
+            count: '${doseEntryTemplates.length} pautas escritas',
+            countIcon: Icons.edit_note_rounded,
+            icon: Icons.keyboard_alt_outlined,
+            label: activePharm
+                ? 'Continuar sesión activa'
+                : 'Practicar con teclado numérico',
+            onPressed: c.busy || doseEntryTemplates.isEmpty
+                ? null
+                : () => _open(context, c, concepts: doseEntryConcepts),
+          ),
+          FlowReveal(
+            index: 4,
+            child: SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: c.busy || !errorsAvailable
+                    ? null
+                    : () => _open(context, c, performanceFilter: 'errors'),
+                icon: const Icon(Icons.refresh_rounded),
+                label: const Text('Repasar errores y respuestas parciales'),
+              ),
             ),
+          ),
+          const SizedBox(height: FlowSpace.lg),
+          const _QuietNote(
+            icon: Icons.rule_rounded,
+            text:
+                'Cómo se corrige: en las tarjetas de selección múltiple, elegir una parte de las respuestas correctas suma crédito parcial. Marcar una opción incorrecta deja esa tarjeta sin crédito. Las dosis no se evalúan todavía.',
           ),
         ],
       ),
@@ -710,78 +761,111 @@ class ClinicalAreaScreen extends ConsumerWidget {
     final bank = ref.watch(studyProvider).bank;
     final areas = bank.clinicalAreas;
     final studyCollections = bank.clinicalStudyCollections;
-    final theme = Theme.of(context);
-    final subjects = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('Materias', style: theme.textTheme.titleLarge),
-        const SizedBox(height: AppSpace.sm),
-        for (final area in areas)
-          Card(
-            child: ListTile(
+    void openArea(String title, String areaId) => Navigator.of(context).push(
+      flowRoute(context, (_) => _ClinicalRoute(title: title, areaId: areaId)),
+    );
+    final total = bank.clinicalEligibleQuestionIds.length;
+    final sorted = [...areas]
+      ..sort(
+        (a, b) =>
+            (b['questionCount'] as int).compareTo(a['questionCount'] as int),
+      );
+    final subjects = LayoutBuilder(
+      builder: (context, constraints) {
+        const gap = FlowSpace.md;
+        final textScale = MediaQuery.textScalerOf(context).scale(16) / 16;
+        final columns = textScale > 1.4 ? 1 : 2;
+        Widget tile(Map<String, dynamic> area, {bool lead = false}) =>
+            _SubjectTile(
               key: Key('clinical-area-${area['id']}'),
-              leading: const Icon(
-                Icons.folder_open_rounded,
-                color: accentViolet,
+              name: area['name'] as String,
+              count: area['questionCount'] as int,
+              share: total == 0 ? 0 : (area['questionCount'] as int) / total,
+              lead: lead,
+              onTap: () =>
+                  openArea(area['name'] as String, area['id'] as String),
+            );
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (sorted.isNotEmpty) ...[
+              FlowReveal(child: tile(sorted.first, lead: true)),
+              const SizedBox(height: gap),
+            ],
+            // Row by row so tiles beside each other share one height.
+            for (var r = 1; r < sorted.length; r += columns) ...[
+              if (r > 1) const SizedBox(height: gap),
+              IntrinsicHeight(
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (var k = r; k < r + columns; k++) ...[
+                      if (k > r) const SizedBox(width: gap),
+                      Expanded(
+                        child: k < sorted.length
+                            ? FlowReveal(index: k, child: tile(sorted[k]))
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ],
+                ),
               ),
-              title: Text(area['name'] as String),
-              subtitle: Text('${area['questionCount']} preguntas'),
-              trailing: const Icon(Icons.chevron_right_rounded),
-              onTap: () => Navigator.of(context).push(
-                flowRoute(
-                  context,
-                  (_) => _ClinicalRoute(
-                    title: area['name'] as String,
-                    areaId: area['id'] as String,
-                  ),
+            ],
+            const SizedBox(height: gap),
+            FlowReveal(
+              index: sorted.length,
+              child: FlowSurface(
+                key: const Key('clinical-area-all'),
+                level: FlowLevel.sunken,
+                onTap: () => openArea('Toda la materia', 'todo'),
+                semanticLabel: 'Toda la materia',
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.all_inclusive_rounded,
+                      color: FlowColors.ice,
+                    ),
+                    const SizedBox(width: FlowSpace.md),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text('Toda la materia', style: FlowType.title),
+                          Text(
+                            '${flowNumber(total)} preguntas · carga todos los bancos',
+                            style: FlowType.caption,
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Icon(
+                      Icons.arrow_forward_rounded,
+                      color: FlowColors.ice,
+                    ),
+                  ],
                 ),
               ),
             ),
-          ),
-        Card(
-          color: nightElevated,
-          child: ListTile(
-            key: const Key('clinical-area-all'),
-            leading: const Icon(
-              Icons.all_inclusive_rounded,
-              color: accentViolet,
-            ),
-            title: const Text('Toda la materia'),
-            subtitle: Text(
-              '${bank.clinicalEligibleQuestionIds.length} preguntas · carga todos los bancos',
-            ),
-            trailing: const Icon(Icons.chevron_right_rounded),
-            onTap: () => Navigator.of(context).push(
-              flowRoute(
-                context,
-                (_) => const _ClinicalRoute(
-                  title: 'Toda la materia',
-                  areaId: 'todo',
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
+          ],
+        );
+      },
     );
     final review = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text('Repaso por ensayos', style: theme.textTheme.titleLarge),
+        const Text('Repaso por ensayos', style: FlowType.title),
         const SizedBox(height: AppSpace.sm),
-        for (final collection in studyCollections)
-          Card(
-            child: ListTile(
+        for (final (i, collection) in studyCollections.indexed)
+          Padding(
+            padding: const EdgeInsets.only(bottom: FlowSpace.sm),
+            child: FlowSurface(
               key: Key('clinical-study-collection-${collection['id']}'),
-              leading: const Icon(
-                Icons.auto_awesome_rounded,
-                color: accentCyan,
+              padding: const EdgeInsets.fromLTRB(
+                FlowSpace.md,
+                FlowSpace.md,
+                FlowSpace.sm,
+                FlowSpace.md,
               ),
-              title: Text(collection['name'] as String),
-              subtitle: Text(
-                '${collection['questionCount'] ?? 0} preguntas · ${((collection['topics'] as List?) ?? const []).length} subtemas',
-              ),
-              trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(
                 flowRoute(
                   context,
@@ -792,23 +876,60 @@ class ClinicalAreaScreen extends ConsumerWidget {
                   ),
                 ),
               ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 40,
+                    height: 40,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: FlowColors.familyAt(i).withValues(alpha: .14),
+                      border: Border.all(
+                        color: FlowColors.familyAt(i).withValues(alpha: .35),
+                      ),
+                    ),
+                    child: Icon(
+                      flowTopicIcon(collection['name'] as String),
+                      size: 20,
+                      color: FlowColors.familyAt(i),
+                    ),
+                  ),
+                  const SizedBox(width: FlowSpace.md),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          collection['name'] as String,
+                          style: FlowType.title.copyWith(fontSize: 15),
+                        ),
+                        const SizedBox(height: 2),
+                        Text(
+                          '${flowNumber(collection['questionCount'] as num? ?? 0)} preguntas · ${((collection['topics'] as List?) ?? const []).length} subtemas',
+                          style: FlowType.caption,
+                        ),
+                      ],
+                    ),
+                  ),
+                  const Icon(
+                    Icons.chevron_right_rounded,
+                    color: FlowColors.mist,
+                  ),
+                ],
+              ),
             ),
           ),
       ],
     );
     return PageBody(
       children: [
-        FlowReadingSurface(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.medical_services_outlined, color: flowBlue),
-              const SizedBox(height: AppSpace.sm),
-              Text('Elige una materia', style: theme.textTheme.headlineMedium),
-            ],
-          ),
+        const Text('Elige una materia', style: FlowType.headline),
+        const SizedBox(height: FlowSpace.xs),
+        const Text(
+          'El tamaño de cada materia refleja su peso en el banco.',
+          style: FlowType.body,
         ),
-        const SizedBox(height: AppSpace.xl),
+        const SizedBox(height: FlowSpace.xl),
         LayoutBuilder(
           builder: (context, constraints) {
             if (studyCollections.isEmpty) return subjects;
@@ -836,6 +957,152 @@ class ClinicalAreaScreen extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// A subject sized by its weight in the bank. The largest leads as a wide
+/// tile with a protagonist figure; the rest share a two-column grid.
+class _SubjectTile extends StatelessWidget {
+  const _SubjectTile({
+    super.key,
+    required this.name,
+    required this.count,
+    required this.share,
+    required this.onTap,
+    this.lead = false,
+  });
+  final String name;
+  final int count;
+  final double share;
+  final bool lead;
+  final VoidCallback onTap;
+
+  static IconData iconFor(String name) => flowTopicIcon(name);
+
+  /// Each subject keeps one hue from the brand set, so the grid reads as a
+  /// family rather than a column of identical blue cards.
+  static Color accentFor(String name) {
+    final n = name.toLowerCase();
+    if (n.contains('interna')) return FlowColors.blueBright;
+    if (n.contains('especialidad')) return FlowColors.lilac;
+    if (n.contains('pediatr')) return FlowColors.amber;
+    if (n.contains('gine') || n.contains('obst')) return FlowColors.salmon;
+    if (n.contains('cirug')) return FlowColors.peach;
+    const hues = [FlowColors.ice, FlowColors.lilac, FlowColors.peach];
+    return hues[name.length % hues.length];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = accentFor(name);
+    final glyph = Container(
+      width: lead ? 48 : 36,
+      height: lead ? 48 : 36,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(lead ? 15 : 11),
+        color: accent.withValues(alpha: .16),
+        border: Border.all(color: accent.withValues(alpha: .3)),
+      ),
+      child: Icon(iconFor(name), color: accent, size: lead ? 26 : 20),
+    );
+    return FlowSurface(
+      level: lead ? FlowLevel.hero : FlowLevel.raised,
+      glow: accent,
+      onTap: onTap,
+      semanticLabel: '$name, $count preguntas',
+      padding: EdgeInsets.all(lead ? FlowSpace.xl : FlowSpace.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              glyph,
+              const Spacer(),
+              if (lead)
+                FlowFigure(
+                  value: flowNumber(count),
+                  label: 'preguntas',
+                  size: 36,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                ),
+            ],
+          ),
+          SizedBox(height: lead ? FlowSpace.lg : FlowSpace.md),
+          Text(
+            name,
+            style: lead
+                ? FlowType.headline.copyWith(fontSize: 24)
+                : FlowType.title.copyWith(fontSize: 16),
+          ),
+          if (!lead) ...[
+            const SizedBox(height: FlowSpace.xxs),
+            Text('${flowNumber(count)} preguntas', style: FlowType.caption),
+          ],
+          SizedBox(height: lead ? FlowSpace.md : FlowSpace.sm),
+          FlowMeter(
+            value: share,
+            height: 4,
+            colors: [accent.withValues(alpha: .7), accent],
+            semanticsLabel: 'Proporción del banco',
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// An icon set in a small lit tile: the glyph carries the accent.
+class _AccentGlyph extends StatelessWidget {
+  const _AccentGlyph({required this.icon, required this.accent});
+  final IconData icon;
+  final Color accent;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: 48,
+    height: 48,
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(15),
+      gradient: LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [accent.withValues(alpha: .26), accent.withValues(alpha: .06)],
+      ),
+      border: Border.all(color: accent.withValues(alpha: .3)),
+    ),
+    child: Icon(icon, color: accent, size: 25),
+  );
+}
+
+/// Progress before the first answer: a composed invitation, not a wall of
+/// zeros and dashes.
+class _ProgressEmpty extends StatelessWidget {
+  const _ProgressEmpty();
+
+  @override
+  Widget build(BuildContext context) => FlowSurface(
+    level: FlowLevel.hero,
+    glow: FlowColors.violet,
+    padding: const EdgeInsets.all(FlowSpace.xl),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        const SizedBox(
+          height: 120,
+          child: ExcludeSemantics(child: FlowHelix(progress: 0, pairs: 22)),
+        ),
+        const SizedBox(height: FlowSpace.md),
+        const FlowEyebrow('Aún sin datos'),
+        const SizedBox(height: FlowSpace.sm),
+        const Text('Tu progreso aparecerá aquí', style: FlowType.title),
+        const SizedBox(height: FlowSpace.xs),
+        Text(
+          'Cada respuesta ordena una partícula. Después de tu primera sesión verás precisión, fluidez y retención por tipo de práctica.',
+          style: FlowType.body,
+        ),
+      ],
+    ),
+  );
 }
 
 class _ClinicalRoute extends StatelessWidget {
@@ -1092,12 +1359,39 @@ class _ClinicalScreenState extends ConsumerState<ClinicalScreen> {
         : availableCount.clamp(0, 10).toInt();
 
     final topicPanel = Panel(
+      padding: const EdgeInsets.fromLTRB(
+        FlowSpace.sm,
+        FlowSpace.lg,
+        FlowSpace.sm,
+        FlowSpace.sm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            studyCollection == null ? 'Carpetas' : 'Subtemas',
-            style: Theme.of(context).textTheme.titleMedium,
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: FlowSpace.md),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  studyCollection == null ? 'Carpetas' : 'Subtemas',
+                  style: FlowType.title,
+                ),
+                if (studyCollection == null) ...[
+                  const SizedBox(height: FlowSpace.xxs),
+                  Text(
+                    selectedThemes.isEmpty
+                        ? 'Abre una carpeta y marca los temas que quieres practicar.'
+                        : '${selectedThemes.length} ${selectedThemes.length == 1 ? 'tema elegido' : 'temas elegidos'}',
+                    style: FlowType.caption.copyWith(
+                      color: selectedThemes.isEmpty
+                          ? FlowColors.mist
+                          : FlowColors.ice,
+                    ),
+                  ),
+                ],
+              ],
+            ),
           ),
           const SizedBox(height: AppSpace.xs),
           if (studyCollection != null) ...[
@@ -1149,12 +1443,7 @@ class _ClinicalScreenState extends ConsumerState<ClinicalScreen> {
                     .where(selectedThemes.contains)
                     .length;
                 final folderProgress = progressFor(folderThemes);
-                final folderColor = switch (folder['id']) {
-                  'respiratorio' => frenchBlue,
-                  'endocrinologia' => const Color(0xFFD7AEFF),
-                  'infeccioso' => const Color(0xFFFFD49A),
-                  _ => nightText,
-                };
+                const folderColor = FlowColors.white;
                 final subfolders = List<Map<String, dynamic>>.from(
                   folder['subfolders'] ?? const [],
                 );
@@ -1188,102 +1477,155 @@ class _ClinicalScreenState extends ConsumerState<ClinicalScreen> {
                   );
                 }
 
-                return ExpansionTile(
-                  key: PageStorageKey('clinical-folder-${folder['id']}'),
-                  initiallyExpanded: false,
-                  leading: Icon(Icons.folder_open_rounded, color: folderColor),
-                  title: _ClinicalTopicTitle(
-                    title: folder['name'] as String? ?? 'Temas',
-                    counts: folderProgress,
-                    color: folderColor,
-                  ),
-                  subtitle: _ClinicalMasteryBar(counts: folderProgress),
-                  children: [
-                    CheckboxListTile(
-                      key: Key('clinical-folder-all-${folder['id']}'),
-                      contentPadding: const EdgeInsets.only(left: 8),
-                      controlAffinity: ListTileControlAffinity.leading,
-                      activeColor: accentViolet,
-                      value: selectedInFolder > 0,
-                      onChanged: (value) => setState(() {
-                        if (value != true) {
-                          selectedThemes.removeAll(folderThemes);
-                        } else {
-                          selectedThemes.addAll(folderThemes);
-                        }
-                      }),
-                      title: Text(
-                        selectedInFolder == folderThemes.length
-                            ? 'Seleccionar todos'
-                            : 'Seleccionar todos ($selectedInFolder/${folderThemes.length})',
+                final hue = FlowColors.familyAt(folders.indexOf(folder));
+                // A tight leading slot: the default left a wide empty gutter.
+                return ListTileTheme.merge(
+                  minLeadingWidth: 24,
+                  horizontalTitleGap: 12,
+                  child: ExpansionTile(
+                    key: PageStorageKey('clinical-folder-${folder['id']}'),
+                    initiallyExpanded: false,
+                    shape: const Border(),
+                    collapsedShape: const Border(),
+                    tilePadding: const EdgeInsets.only(left: 8, right: 12),
+                    // The folder's dot becomes a count once topics are picked.
+                    leading: AnimatedContainer(
+                      duration: FlowMotion.of(context, FlowMotion.standard),
+                      curve: FlowMotion.settle,
+                      width: selectedInFolder > 0 ? 24 : 12,
+                      height: selectedInFolder > 0 ? 24 : 12,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: hue,
+                        boxShadow: [
+                          BoxShadow(
+                            color: hue.withValues(alpha: .5),
+                            blurRadius: 8,
+                          ),
+                        ],
                       ),
-                    ),
-                    for (final theme in folderThemes.where(
-                      (id) => !nestedThemes.contains(id),
-                    ))
-                      themeTile(theme),
-                    for (final subfolder in subfolders)
-                      Builder(
-                        builder: (context) {
-                          final ids =
-                              List<String>.from(
-                                subfolder['themeIds'] ?? const [],
-                              ).where(themeNames.containsKey).toList()..sort(
-                                (a, b) => themeName(a).compareTo(themeName(b)),
-                              );
-                          final selected = ids
-                              .where(selectedThemes.contains)
-                              .length;
-                          final counts = progressFor(ids);
-                          return ExpansionTile(
-                            key: PageStorageKey(
-                              'clinical-folder-${subfolder['id']}',
-                            ),
-                            initiallyExpanded: false,
-                            tilePadding: const EdgeInsets.only(
-                              left: 32,
-                              right: 16,
-                            ),
-                            leading: Icon(
-                              Icons.folder_open_rounded,
-                              color: folderColor,
-                            ),
-                            title: _ClinicalTopicTitle(
-                              title: subfolder['name'] as String? ?? 'Temas',
-                              color: folderColor,
-                              counts: counts,
-                            ),
-                            subtitle: _ClinicalMasteryBar(counts: counts),
-                            children: [
-                              CheckboxListTile(
-                                key: Key(
-                                  'clinical-folder-all-${subfolder['id']}',
-                                ),
-                                contentPadding: const EdgeInsets.only(left: 32),
-                                controlAffinity:
-                                    ListTileControlAffinity.leading,
-                                activeColor: accentViolet,
-                                value: selected > 0,
-                                onChanged: (value) => setState(() {
-                                  if (value != true) {
-                                    selectedThemes.removeAll(ids);
-                                  } else {
-                                    selectedThemes.addAll(ids);
-                                  }
-                                }),
-                                title: Text(
-                                  selected == ids.length
-                                      ? 'Seleccionar todos'
-                                      : 'Seleccionar todos ($selected/${ids.length})',
-                                ),
+                      child: selectedInFolder > 0
+                          ? Text(
+                              '$selectedInFolder',
+                              style: const TextStyle(
+                                fontFamily: 'Elemental',
+                                fontSize: 11,
+                                fontWeight: FontWeight.w900,
+                                color: FlowColors.abyss,
                               ),
-                              for (final theme in ids)
-                                themeTile(theme, indent: 48),
-                            ],
-                          );
-                        },
+                            )
+                          : null,
+                    ),
+                    title: _ClinicalTopicTitle(
+                      title: folder['name'] as String? ?? 'Temas',
+                      counts: folderProgress,
+                      color: folderColor,
+                    ),
+                    subtitle: _ClinicalMasteryBar(counts: folderProgress),
+                    children: [
+                      CheckboxListTile(
+                        key: Key('clinical-folder-all-${folder['id']}'),
+                        contentPadding: const EdgeInsets.only(left: 8),
+                        controlAffinity: ListTileControlAffinity.leading,
+                        activeColor: accentViolet,
+                        value: selectedInFolder > 0,
+                        onChanged: (value) => setState(() {
+                          if (value != true) {
+                            selectedThemes.removeAll(folderThemes);
+                          } else {
+                            selectedThemes.addAll(folderThemes);
+                          }
+                        }),
+                        title: Text(
+                          selectedInFolder == folderThemes.length
+                              ? 'Seleccionar todos'
+                              : 'Seleccionar todos ($selectedInFolder/${folderThemes.length})',
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: FlowColors.mist,
+                          ),
+                        ),
                       ),
-                  ],
+                      for (final theme in folderThemes.where(
+                        (id) => !nestedThemes.contains(id),
+                      ))
+                        themeTile(theme),
+                      for (final subfolder in subfolders)
+                        Builder(
+                          builder: (context) {
+                            final ids =
+                                List<String>.from(
+                                  subfolder['themeIds'] ?? const [],
+                                ).where(themeNames.containsKey).toList()..sort(
+                                  (a, b) =>
+                                      themeName(a).compareTo(themeName(b)),
+                                );
+                            final selected = ids
+                                .where(selectedThemes.contains)
+                                .length;
+                            final counts = progressFor(ids);
+                            return ExpansionTile(
+                              key: PageStorageKey(
+                                'clinical-folder-${subfolder['id']}',
+                              ),
+                              initiallyExpanded: false,
+                              shape: const Border(),
+                              collapsedShape: const Border(),
+                              tilePadding: const EdgeInsets.only(
+                                left: 32,
+                                right: 16,
+                              ),
+                              leading: Icon(
+                                Icons.folder_open_rounded,
+                                size: 20,
+                                color: hue,
+                              ),
+                              title: _ClinicalTopicTitle(
+                                title: subfolder['name'] as String? ?? 'Temas',
+                                color: folderColor,
+                                counts: counts,
+                              ),
+                              subtitle: _ClinicalMasteryBar(counts: counts),
+                              children: [
+                                CheckboxListTile(
+                                  key: Key(
+                                    'clinical-folder-all-${subfolder['id']}',
+                                  ),
+                                  contentPadding: const EdgeInsets.only(
+                                    left: 32,
+                                  ),
+                                  controlAffinity:
+                                      ListTileControlAffinity.leading,
+                                  activeColor: accentViolet,
+                                  value: selected > 0,
+                                  onChanged: (value) => setState(() {
+                                    if (value != true) {
+                                      selectedThemes.removeAll(ids);
+                                    } else {
+                                      selectedThemes.addAll(ids);
+                                    }
+                                  }),
+                                  title: Text(
+                                    selected == ids.length
+                                        ? 'Seleccionar todos'
+                                        : 'Seleccionar todos ($selected/${ids.length})',
+                                    style: const TextStyle(
+                                      fontSize: 14,
+                                      fontWeight: FontWeight.w600,
+                                      color: FlowColors.mist,
+                                    ),
+                                  ),
+                                ),
+                                for (final theme in ids)
+                                  themeTile(theme, indent: 48),
+                              ],
+                            );
+                          },
+                        ),
+                    ],
+                  ),
                 );
               },
             ),
@@ -1297,34 +1639,50 @@ class _ClinicalScreenState extends ConsumerState<ClinicalScreen> {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                'Tipo de sesión',
-                style: Theme.of(context).textTheme.titleMedium,
-              ),
-              const SizedBox(height: AppSpace.xs),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: [
-                  for (final choice in const {
-                    'ten': '10 preguntas',
-                    'unpracticed': 'Preguntas sin practicar',
-                    'timed_unpracticed': '10 minutos sin practicar',
-                    'errors': 'Repaso adaptativo',
-                    'timed': '15 minutos de preguntas',
-                  }.entries)
-                    ChoiceChip(
-                      key: Key('clinical-session-${choice.key}'),
-                      label: Text(
-                        choice.value,
-                        style: const TextStyle(fontFamily: 'Elemental'),
-                      ),
-                      selected: sessionType == choice.key,
-                      onSelected: (_) =>
-                          setState(() => sessionType = choice.key),
-                    ),
-                ],
-              ),
+              const Text('Tipo de sesión', style: FlowType.title),
+              const SizedBox(height: AppSpace.md),
+              for (final (key, icon, title, description) in const [
+                (
+                  'ten',
+                  Icons.bolt_rounded,
+                  '10 preguntas',
+                  'Una sesión corta con tus temas',
+                ),
+                (
+                  'unpracticed',
+                  Icons.fiber_new_outlined,
+                  'Preguntas sin practicar',
+                  'Solo lo que aún no has visto',
+                ),
+                (
+                  'timed_unpracticed',
+                  Icons.timer_outlined,
+                  '10 minutos sin practicar',
+                  'Preguntas nuevas contra reloj',
+                ),
+                (
+                  'errors',
+                  Icons.replay_rounded,
+                  'Repaso adaptativo',
+                  'Prioriza errores y lo pendiente',
+                ),
+                (
+                  'timed',
+                  Icons.hourglass_bottom_rounded,
+                  '15 minutos de preguntas',
+                  'Un bloque continuo con reloj',
+                ),
+              ]) ...[
+                FlowOptionTile(
+                  key: Key('clinical-session-$key'),
+                  icon: icon,
+                  title: title,
+                  description: description,
+                  selected: sessionType == key,
+                  onTap: () => setState(() => sessionType = key),
+                ),
+                const SizedBox(height: AppSpace.sm),
+              ],
             ],
           ),
 
@@ -1435,32 +1793,22 @@ class _ClinicalTopicTitle extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Row(
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Expanded(
-        child: Row(
-          children: [
-            Flexible(
-              child: Text(
-                title,
-                style: TextStyle(color: color, fontWeight: FontWeight.w700),
-              ),
-            ),
-            const SizedBox(width: AppSpace.xl),
-            Text(
-              '${_clinicalMasteryPercent(counts)} %',
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-          ],
+      Text(
+        title,
+        style: TextStyle(
+          color: color,
+          fontWeight: FontWeight.w800,
+          fontSize: 15,
+          height: 1.25,
         ),
       ),
-      const SizedBox(width: AppSpace.sm),
-      Flexible(
-        child: Text(
-          '${counts.values.fold(0, (sum, count) => sum + count)} preguntas',
-          textAlign: TextAlign.end,
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+      const SizedBox(height: FlowSpace.xxs),
+      Text(
+        '${_clinicalMasteryPercent(counts)} % · ${counts.values.fold(0, (sum, count) => sum + count)} preguntas',
+        style: FlowType.caption,
       ),
     ],
   );
@@ -1491,10 +1839,10 @@ class _ClinicalMasteryBar extends StatelessWidget {
       ClinicalMastery.unpracticed: 'sin practicar',
     };
     const colors = {
-      ClinicalMastery.learned: successBright,
-      ClinicalMastery.consolidated: Color(0xFFF4C65E),
-      ClinicalMastery.learning: Color(0xFF8363AE),
-      ClinicalMastery.unpracticed: Color(0xFF2B3953),
+      ClinicalMastery.learned: FlowColors.success,
+      ClinicalMastery.consolidated: FlowColors.amber,
+      ClinicalMastery.learning: FlowColors.blueBright,
+      ClinicalMastery.unpracticed: Color(0xFF1A2C52),
     };
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
@@ -1530,15 +1878,15 @@ class _ClinicalMasteryBar extends StatelessWidget {
                 ),
             ],
           ),
-          Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: Text(
+          // The four-way breakdown only once there is something to break down.
+          if (total > (counts[ClinicalMastery.unpracticed] ?? 0))
+            Text(
               labels.entries
+                  .where((entry) => counts[entry.key]! > 0)
                   .map((entry) => '${counts[entry.key]} ${entry.value}')
                   .join(' · '),
-              textAlign: TextAlign.end,
+              style: FlowType.caption,
             ),
-          ),
         ],
       ),
     );
@@ -1676,26 +2024,50 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
         : availableCount;
     return PageBody(
       children: [
-        FlowReadingSurface(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.science_outlined, color: flowBlue),
-              const SizedBox(height: AppSpace.md),
-              Text(
-                mode == 'manual'
-                    ? 'Dirige tu repaso'
-                    : '¿Qué quieres practicar?',
-                style: Theme.of(context).textTheme.headlineSmall,
-              ),
-              const SizedBox(height: AppSpace.xs),
-              Text(
-                mode == 'manual'
-                    ? 'Elige los temas y conceptos de esta sesión.'
-                    : 'Practica valores de referencia e interpretación de resultados.',
-                style: AppType.context,
-              ),
-            ],
+        FlowReveal(
+          child: FlowSurface(
+            level: FlowLevel.hero,
+            glow: FlowColors.violet,
+            tint: FlowColors.plum,
+            padding: const EdgeInsets.all(FlowSpace.xl),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const _AccentGlyph(
+                        icon: Icons.science_outlined,
+                        accent: FlowColors.lilac,
+                      ),
+                      const SizedBox(height: FlowSpace.lg),
+                      Text(
+                        mode == 'manual'
+                            ? 'Dirige tu repaso'
+                            : '¿Qué quieres practicar?',
+                        style: FlowType.headline.copyWith(fontSize: 24),
+                      ),
+                      const SizedBox(height: AppSpace.xs),
+                      Text(
+                        mode == 'manual'
+                            ? 'Elige los temas y conceptos de esta sesión.'
+                            : 'Practica valores de referencia e interpretación de resultados.',
+                        style: FlowType.body,
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: FlowSpace.md),
+                FlowFigure(
+                  value: '$count',
+                  label: 'disponibles',
+                  size: 36,
+                  color: FlowColors.lilac,
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                ),
+              ],
+            ),
           ),
         ),
         const SizedBox(height: AppSpace.lg),
@@ -1703,156 +2075,158 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Prioridad de automatización clínica',
-                style: TextStyle(fontWeight: FontWeight.w700),
+              const FlowEyebrow('Prioridad clínica'),
+              const SizedBox(height: FlowSpace.md),
+              FlowSegmented<ClinicalPriority>(
+                options: ClinicalPriority.values,
+                selected: ClinicalPriority.fromValue(clinicalPriorityLevel),
+                label: (priority) => priority.label,
+                minSegment: 88,
+                onChanged: (priority) {
+                  setState(() {
+                    clinicalPriorityLevel = priority.value;
+                    final validTopics = c.selector
+                        .candidates(
+                          c.history,
+                          clinicalPriorityLevel: clinicalPriorityLevel,
+                        )
+                        .map((template) => _topicForTemplate(c, template))
+                        .toSet();
+                    selectedTopics.removeWhere(
+                      (item) => !validTopics.contains(item),
+                    );
+                    selectedConcepts.clear();
+                    topic = selectedTopics.length == 1
+                        ? selectedTopics.first
+                        : null;
+                  });
+                  unawaited(c.rememberClinicalPriority(priority.value));
+                },
               ),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: ClinicalPriority.values.map((priority) {
-                  return ChoiceChip(
-                    label: Text(
-                      priority.label,
-                      style: const TextStyle(fontFamily: 'Elemental'),
-                    ),
-                    selected: clinicalPriorityLevel == priority.value,
-                    onSelected: (_) {
-                      setState(() {
-                        clinicalPriorityLevel = priority.value;
-                        final validTopics = c.selector
-                            .candidates(
-                              c.history,
-                              clinicalPriorityLevel: clinicalPriorityLevel,
-                            )
-                            .map((template) => _topicForTemplate(c, template))
-                            .toSet();
-                        selectedTopics.removeWhere(
-                          (item) => !validTopics.contains(item),
-                        );
-                        selectedConcepts.clear();
-                        topic = selectedTopics.length == 1
-                            ? selectedTopics.first
-                            : null;
-                      });
-                      unawaited(c.rememberClinicalPriority(priority.value));
-                    },
-                  );
-                }).toList(),
-              ),
-              const SizedBox(height: AppSpace.xs),
+              const SizedBox(height: FlowSpace.sm),
               const Text(
                 'Intermedio incluye Básico; Avanzado incluye ambos grupos.',
+                style: FlowType.caption,
               ),
-              const SizedBox(height: 16),
-              const Text(
-                'Habilidad de práctica · N0–N6',
-                style: TextStyle(fontWeight: FontWeight.w700),
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(height: FlowSpace.xl),
+              // Wraps under large text instead of overflowing.
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                alignment: WrapAlignment.spaceBetween,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: FlowSpace.sm,
                 children: [
-                  ChoiceChip(
-                    label: Text(
-                      mode == 'manual'
-                          ? 'Limpiar selección'
-                          : 'Repaso recomendado',
-                      style: const TextStyle(fontFamily: 'Elemental'),
-                    ),
-                    selected: selectedTopics.isEmpty,
-                    onSelected: (_) => setState(() {
-                      selectedTopics.clear();
-                      selectedConcepts.clear();
-                      topic = null;
-                      showTopicOptions = false;
-                    }),
-                  ),
-                  if (showTopicOptions ||
-                      selectedTopics.isNotEmpty ||
-                      mode == 'manual')
-                    ...availableTopics.map(
-                      (e) => ChoiceChip(
-                        label: Text(e.value),
-                        selected: selectedTopics.contains(e.key),
-                        onSelected: (_) => setState(() {
-                          showTopicOptions = true;
-                          if (selectedTopics.contains(e.key)) {
-                            selectedTopics.remove(e.key);
-                          } else {
-                            selectedTopics.add(e.key);
-                          }
-                          topic = selectedTopics.length == 1
-                              ? selectedTopics.first
-                              : null;
-                          selectedConcepts.clear();
-                        }),
+                  const FlowEyebrow('Laboratorios'),
+                  if (selectedTopics.isEmpty && mode != 'manual')
+                    TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: FlowColors.lilac,
+                      ),
+                      onPressed: () =>
+                          setState(() => showTopicOptions = !showTopicOptions),
+                      icon: Icon(
+                        showTopicOptions
+                            ? Icons.expand_less_rounded
+                            : Icons.tune_rounded,
+                        size: 18,
+                      ),
+                      label: Text(
+                        showTopicOptions
+                            ? 'Ocultar temas'
+                            : 'Elegir un laboratorio',
+                        style: const TextStyle(fontFamily: 'Elemental'),
                       ),
                     ),
                 ],
               ),
-              if (selectedTopics.isEmpty && mode != 'manual')
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: TextButton.icon(
-                    onPressed: () =>
-                        setState(() => showTopicOptions = !showTopicOptions),
-                    icon: const Icon(Icons.tune_rounded, size: 18),
-                    label: Text(
-                      showTopicOptions
-                          ? 'Ocultar temas'
-                          : 'Elegir un laboratorio',
-                      style: const TextStyle(fontFamily: 'Elemental'),
+              const SizedBox(height: FlowSpace.sm),
+              AnimatedSize(
+                // Never zero: AnimatedSize relayouts itself when the duration is.
+                duration: FlowMotion.reduced(context)
+                    ? const Duration(milliseconds: 1)
+                    : FlowMotion.emphasized,
+                curve: FlowMotion.enter,
+                alignment: Alignment.topLeft,
+                child: Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    ChoiceChip(
+                      label: Text(
+                        mode == 'manual'
+                            ? 'Limpiar selección'
+                            : 'Repaso recomendado',
+                        style: const TextStyle(fontFamily: 'Elemental'),
+                      ),
+                      selected: selectedTopics.isEmpty,
+                      onSelected: (_) => setState(() {
+                        selectedTopics.clear();
+                        selectedConcepts.clear();
+                        topic = null;
+                        showTopicOptions = false;
+                      }),
                     ),
-                  ),
+                    if (showTopicOptions ||
+                        selectedTopics.isNotEmpty ||
+                        mode == 'manual')
+                      ...availableTopics.map(
+                        (e) => ChoiceChip(
+                          label: Text(e.value),
+                          selected: selectedTopics.contains(e.key),
+                          onSelected: (_) => setState(() {
+                            showTopicOptions = true;
+                            if (selectedTopics.contains(e.key)) {
+                              selectedTopics.remove(e.key);
+                            } else {
+                              selectedTopics.add(e.key);
+                            }
+                            topic = selectedTopics.length == 1
+                                ? selectedTopics.first
+                                : null;
+                            selectedConcepts.clear();
+                          }),
+                        ),
+                      ),
+                  ],
                 ),
-              const SizedBox(height: AppSpace.xl),
-              Text(
-                'Nivel de práctica',
-                style: Theme.of(context).textTheme.titleMedium,
               ),
-              const SizedBox(height: 8),
-              DropdownButtonFormField<int>(
-                initialValue: level ?? -1,
-                isExpanded: true,
-                decoration: const InputDecoration(
-                  border: OutlineInputBorder(),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 14,
-                    vertical: 16,
-                  ),
-                ),
-                items: [
-                  const DropdownMenuItem(
-                    value: -1,
-                    child: Text('Adaptativo · recomendado'),
-                  ),
-                  ...List.generate(
-                    7,
-                    (i) => DropdownMenuItem(
-                      value: i,
-                      child: Text('$i. ${levelNames[i]}'),
-                    ),
-                  ),
-                ],
+              const SizedBox(height: FlowSpace.xl),
+              const FlowEyebrow('Nivel de práctica'),
+              const SizedBox(height: FlowSpace.md),
+              FlowSegmented<int>(
+                options: const [-1, 0, 1, 2, 3, 4, 5, 6],
+                selected: level ?? -1,
+                label: (v) => v == -1 ? 'Auto' : 'N$v',
+                minSegment: 34,
                 onChanged: (v) => setState(() {
                   level = v == -1 ? null : v;
                   selectedConcepts.clear();
                 }),
               ),
-              const SizedBox(height: AppSpace.sm),
-              Text(
-                'Sugerido: nivel ${recommendedLevel(c.history, topic: topic)}. Puedes combinar varios temas en el repaso dirigido.',
+              const SizedBox(height: FlowSpace.sm),
+              Text.rich(
+                TextSpan(
+                  children: [
+                    TextSpan(
+                      text: level == null
+                          ? 'Adaptativo'
+                          : 'N$level · ${levelNames[level!]}',
+                      style: const TextStyle(
+                        color: FlowColors.white,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    TextSpan(
+                      text:
+                          ' · sugerido: nivel ${recommendedLevel(c.history, topic: topic)}',
+                    ),
+                  ],
+                ),
+                style: FlowType.caption,
               ),
               if (mode == 'manual' && conceptOptions.isNotEmpty) ...[
-                const SizedBox(height: AppSpace.lg),
-                const Text(
-                  'Conceptos',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: FlowSpace.xl),
+                const FlowEyebrow('Conceptos'),
+                const SizedBox(height: FlowSpace.md),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -1874,12 +2248,9 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
                 ),
               ],
               if (mode == 'manual') ...[
-                const SizedBox(height: AppSpace.lg),
-                const Text(
-                  'Priorizar',
-                  style: TextStyle(fontWeight: FontWeight.w700),
-                ),
-                const SizedBox(height: 8),
+                const SizedBox(height: FlowSpace.xl),
+                const FlowEyebrow('Priorizar'),
+                const SizedBox(height: FlowSpace.md),
                 Wrap(
                   spacing: 8,
                   runSpacing: 8,
@@ -1914,9 +2285,9 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
             conceptName: (id) => _levelConceptName(c, id),
           ),
         ),
-        const SizedBox(height: AppSpace.lg),
-        Text('Elige tu momento', style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12),
+        const SizedBox(height: FlowSpace.xl),
+        Text('Elige tu momento', style: FlowType.title),
+        const SizedBox(height: FlowSpace.md),
         ...[
           (
             'quick',
@@ -1944,29 +2315,13 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
           ),
         ].map(
           (m) => Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Material(
-              color: mode == m.$1 ? nightElevated : nightSurface,
-              borderRadius: BorderRadius.circular(20),
-              child: ListTile(
-                minVerticalPadding: 14,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                leading: Icon(m.$4, color: accentViolet),
-                title: Text(
-                  m.$2,
-                  style: const TextStyle(fontWeight: FontWeight.w700),
-                ),
-                subtitle: Text(m.$3),
-                trailing: Icon(
-                  mode == m.$1
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_off,
-                  color: accentViolet,
-                ),
-                onTap: () => setState(() => mode = m.$1),
-              ),
+            padding: const EdgeInsets.only(bottom: FlowSpace.sm),
+            child: FlowOptionTile(
+              icon: m.$4,
+              title: m.$2,
+              description: m.$3,
+              selected: mode == m.$1,
+              onTap: () => setState(() => mode = m.$1),
             ),
           ),
         ),
@@ -1987,7 +2342,7 @@ class _LaboratoryScreenState extends ConsumerState<LaboratoryScreen> {
                 ),
           icon: const Icon(Icons.arrow_forward_rounded),
           label: Text(
-            c.session != null && !c.session!.completed
+            resumesPendingSession(c, 'laboratory', mode)
                 ? 'Continuar sesión pendiente'
                 : 'Comenzar sesión',
           ),
@@ -2043,11 +2398,12 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       PerformanceState.consolidated: 'Consolidado',
     };
     final stateColors = <PerformanceState, Color>{
-      PerformanceState.learning: nightMuted,
-      PerformanceState.acquisition: errorCoral,
-      PerformanceState.mastered: accentCyan,
-      PerformanceState.automated: successBright,
-      PerformanceState.consolidated: accentViolet,
+      // Ordinal ramp: grey → lilac → blue → ice → green (final state only).
+      PerformanceState.learning: FlowColors.slate,
+      PerformanceState.acquisition: FlowColors.lilac,
+      PerformanceState.mastered: FlowColors.blueBright,
+      PerformanceState.automated: FlowColors.ice,
+      PerformanceState.consolidated: FlowColors.success,
     };
     final stateCounts = <PerformanceState, int>{
       for (final state in PerformanceState.values)
@@ -2085,196 +2441,215 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
       data: navigationTheme(),
       child: PageBody(
         children: [
-          FlowReadingSurface(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+          const Text('Progreso de aprendizaje', style: FlowType.headline),
+          const SizedBox(height: FlowSpace.xs),
+          const Text(
+            'Revisa tus resultados por tipo de práctica.',
+            style: FlowType.body,
+          ),
+          const SizedBox(height: FlowSpace.lg),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            clipBehavior: Clip.none,
+            child: Row(
               children: [
-                const Icon(Icons.timeline_rounded, color: flowBlue),
-                const SizedBox(height: AppSpace.md),
-                Text(
-                  'Progreso de aprendizaje',
-                  style: Theme.of(context).textTheme.headlineMedium,
-                ),
-                const SizedBox(height: AppSpace.xs),
-                const Text(
-                  'Revisa tus resultados por tipo de práctica.',
-                  style: AppType.context,
-                ),
+                for (final (key, label) in const [
+                  ('adaptive', 'Adaptativa'),
+                  ('directed', 'Repaso dirigido'),
+                  ('zombie', '¡Zombiecitos!'),
+                  ('pharmacology', 'Fármacos'),
+                  ('clinical', 'Clínica'),
+                  ('all', 'Todo'),
+                ]) ...[
+                  ChoiceChip(
+                    label: Text(label),
+                    selected: origin == key,
+                    onSelected: (_) {
+                      FlowHaptics.select(FlowSound.select);
+                      setState(() => origin = key);
+                    },
+                  ),
+                  const SizedBox(width: FlowSpace.sm),
+                ],
               ],
             ),
           ),
-          const SizedBox(height: AppSpace.lg),
-          Panel(
-            color: nightSurface,
-            child: Row(
-              children: [
-                const Icon(Icons.insights_outlined, color: accentViolet),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Text(
+          const SizedBox(height: FlowSpace.lg),
+          if (attempts.isEmpty)
+            const FlowReveal(child: _ProgressEmpty())
+          else ...[
+            FlowReveal(
+              child: FlowSurface(
+                level: FlowLevel.hero,
+                glow: FlowColors.blueBright,
+                padding: const EdgeInsets.all(FlowSpace.xl),
+                child: Wrap(
+                  spacing: FlowSpace.xl,
+                  runSpacing: FlowSpace.lg,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    FlowResultRing(
+                      key: ValueKey(origin),
+                      correct: correct,
+                      errors: attempts.length - correct,
+                    ),
+                    Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const FlowEyebrow('Precisión total'),
+                        const SizedBox(height: FlowSpace.sm),
+                        FlowFigure(
+                          value: '${attempts.length}',
+                          label: 'tareas registradas',
+                          size: 36,
+                        ),
+                        const SizedBox(height: FlowSpace.md),
+                        Wrap(
+                          spacing: FlowSpace.sm,
+                          runSpacing: FlowSpace.sm,
+                          children: [
+                            FlowChip(
+                              '$correct correctas',
+                              icon: Icons.check_rounded,
+                              color: FlowColors.success,
+                            ),
+                            FlowChip(
+                              '${attempts.length - correct} incorrectas',
+                              icon: Icons.close_rounded,
+                              color: FlowColors.danger,
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: FlowSpace.md),
+            FlowReveal(
+              index: 1,
+              child: Panel(
+                child: FlowStatGrid(
+                  children: [
+                    Stat(
+                      time == null ? '—' : '${time.toStringAsFixed(1)} s',
+                      'mediana de aciertos',
+                    ),
+                    Stat(
+                      fluencyCandidates.isEmpty
+                          ? '—'
+                          : '${(fluent / fluencyCandidates.length * 100).round()}%',
+                      'fluidez en objetivo',
+                    ),
+                    Stat(
+                      retentionValues.isEmpty
+                          ? '—'
+                          : '$retentionConfirmed/${retentionValues.length}',
+                      'retención confirmada',
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: FlowSpace.md),
+          FlowReveal(
+            index: 2,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final pending = c.flags
+                    .where((f) => f.status == 'pending')
+                    .length;
+                final links = [
+                  (
+                    Icons.insights_outlined,
                     'Informes de aprendizaje',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const LearningReportsScreen(),
-                    ),
-                  ),
-                  child: const Text(
-                    'Ver',
-                    style: TextStyle(fontFamily: 'Elemental'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpace.lg),
-          Wrap(
-            spacing: 8,
-            children: [
-              ChoiceChip(
-                label: const Text(
-                  'Adaptativa',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'adaptive',
-                onSelected: (_) => setState(() => origin = 'adaptive'),
-              ),
-              ChoiceChip(
-                label: const Text(
-                  'Repaso dirigido',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'directed',
-                onSelected: (_) => setState(() => origin = 'directed'),
-              ),
-              ChoiceChip(
-                label: const Text(
-                  '¡Zombiecitos!',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'zombie',
-                onSelected: (_) => setState(() => origin = 'zombie'),
-              ),
-              ChoiceChip(
-                label: const Text(
-                  'Fármacos',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'pharmacology',
-                onSelected: (_) => setState(() => origin = 'pharmacology'),
-              ),
-              ChoiceChip(
-                label: const Text(
-                  'Clínica',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'clinical',
-                onSelected: (_) => setState(() => origin = 'clinical'),
-              ),
-              ChoiceChip(
-                label: const Text(
-                  'Todo',
-                  style: TextStyle(fontFamily: 'Elemental'),
-                ),
-                selected: origin == 'all',
-                onSelected: (_) => setState(() => origin = 'all'),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppSpace.lg),
-          Panel(
-            color: nightSurface,
-            child: Row(
-              children: [
-                const Icon(Icons.emoji_events_outlined, color: accentCyan),
-                const SizedBox(width: 12),
-                const Expanded(
-                  child: Text(
-                    'Mejores puntajes',
-                    style: TextStyle(fontWeight: FontWeight.w800),
-                  ),
-                ),
-                TextButton(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(
-                      builder: (_) => const PersonalScoresScreen(),
-                    ),
-                  ),
-                  child: const Text(
-                    'Ver',
-                    style: TextStyle(fontFamily: 'Elemental'),
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: AppSpace.lg),
-          if (c.flags.isNotEmpty)
-            Panel(
-              color: nightSurface,
-              child: Row(
-                children: [
-                  const Icon(Icons.flag_outlined, color: accentCyan),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(
-                      '${c.flags.where((f) => f.status == 'pending').length} observaciones médicas pendientes',
-                      style: const TextStyle(fontWeight: FontWeight.w700),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) => const ReviewFlagsScreen(),
+                    FlowColors.lilac,
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LearningReportsScreen(),
                       ),
                     ),
-                    child: const Text(
-                      'Ver',
-                      style: TextStyle(fontFamily: 'Elemental'),
+                  ),
+                  (
+                    Icons.emoji_events_outlined,
+                    'Mejores puntajes',
+                    FlowColors.amber,
+                    () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const PersonalScoresScreen(),
+                      ),
                     ),
                   ),
-                ],
-              ),
-            ),
-          if (c.flags.isNotEmpty) const SizedBox(height: AppSpace.lg),
-          Panel(
-            child: Wrap(
-              spacing: 16,
-              runSpacing: 18,
-              children: [
-                Stat('$correct', 'correctas'),
-                Stat('${attempts.length - correct}', 'incorrectas'),
-                Stat(
-                  attempts.isEmpty
-                      ? '—'
-                      : '${(correct / attempts.length * 100).round()}%',
-                  'precisión total',
-                ),
-                Stat(
-                  time == null ? '—' : '${time.toStringAsFixed(1)} s',
-                  'mediana de aciertos',
-                ),
-                Stat(
-                  fluencyCandidates.isEmpty
-                      ? '—'
-                      : '${(fluent / fluencyCandidates.length * 100).round()}%',
-                  'fluidez en objetivo',
-                ),
-                Stat(
-                  retentionValues.isEmpty
-                      ? '—'
-                      : '$retentionConfirmed/${retentionValues.length}',
-                  'retención confirmada',
-                ),
-              ],
+                  if (c.flags.isNotEmpty)
+                    (
+                      Icons.flag_outlined,
+                      '$pending observaciones médicas pendientes',
+                      FlowColors.peach,
+                      () => Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const ReviewFlagsScreen(),
+                        ),
+                      ),
+                    ),
+                ];
+                final columns = constraints.maxWidth >= 520 ? links.length : 2;
+                final width =
+                    (constraints.maxWidth - FlowSpace.md * (columns - 1)) /
+                    columns;
+                return Wrap(
+                  spacing: FlowSpace.md,
+                  runSpacing: FlowSpace.md,
+                  children: [
+                    for (final (icon, label, accent, onTap) in links)
+                      SizedBox(
+                        width: width,
+                        child: FlowSurface(
+                          onTap: onTap,
+                          semanticLabel: label,
+                          child: ConstrainedBox(
+                            // Two title lines, so side-by-side tiles match.
+                            constraints: BoxConstraints(
+                              minHeight:
+                                  76 *
+                                  MediaQuery.textScalerOf(context).scale(1),
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Icon(icon, color: accent),
+                                    const Spacer(),
+                                    Icon(
+                                      Icons.arrow_forward_rounded,
+                                      size: 18,
+                                      color: accent.withValues(alpha: .7),
+                                    ),
+                                  ],
+                                ),
+                                const SizedBox(height: FlowSpace.md),
+                                Text(
+                                  label,
+                                  style: FlowType.title.copyWith(fontSize: 15),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
             ),
           ),
-          const SizedBox(height: 12),
-          const Text(
-            'La precisión y la fluidez se muestran por separado. La retención solo se confirma con una recuperación correcta después de una pausa de al menos 7 días. Los intentos interrumpidos no cuentan para la velocidad.',
+          const SizedBox(height: FlowSpace.md),
+          const _QuietNote(
+            icon: Icons.info_outline_rounded,
+            text:
+                'La precisión y la fluidez se muestran por separado. La retención solo se confirma con una recuperación correcta después de una pausa de al menos 7 días. Los intentos interrumpidos no cuentan para la velocidad.',
           ),
           const SizedBox(height: AppSpace.lg),
           if (footprintEntries.isNotEmpty)
@@ -2283,15 +2658,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'ASPECTOS PARA REFORZAR',
-                    style: TextStyle(
-                      color: accentCyan,
-                      fontSize: 11,
-                      letterSpacing: 1.2,
-                      fontWeight: FontWeight.w800,
-                    ),
-                  ),
+                  const FlowEyebrow('Aspectos para reforzar'),
                   const SizedBox(height: AppSpace.xs),
                   const Text(
                     'El número indica cuántas respuestas evaluables se asociaron a cada aspecto.',
@@ -2319,15 +2686,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'ESTADO DEL CONOCIMIENTO',
-                  style: TextStyle(
-                    color: accentCyan,
-                    fontSize: 11,
-                    letterSpacing: 1.2,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
+                const FlowEyebrow('Estado del conocimiento'),
                 const SizedBox(height: AppSpace.xs),
                 const Text(
                   'Cada concepto avanza por evidencia de precisión, variantes y sesiones separadas. No es una certificación clínica.',
@@ -2359,15 +2718,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
-                        'LOGROS DE FLUJO',
-                        style: TextStyle(
-                          color: accentCyan,
-                          fontSize: 11,
-                          letterSpacing: 1.2,
-                          fontWeight: FontWeight.w800,
-                        ),
-                      ),
+                      const FlowEyebrow('Logros de flujo'),
                       const SizedBox(height: 4),
                       Text(
                         achievementTitle,
@@ -2386,14 +2737,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
             ),
           ),
           const SizedBox(height: AppSpace.xl),
-          const Text(
-            'Por tema y nivel',
-            style: TextStyle(
-              color: nightText,
-              fontSize: 21,
-              fontWeight: FontWeight.w700,
-            ),
-          ),
+          const Text('Por tema y nivel', style: FlowType.title),
           const SizedBox(height: AppSpace.lg),
           ...topicNames.entries.map((topic) {
             final list = attempts
@@ -2411,11 +2755,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                         Expanded(
                           child: Text(
                             topic.value,
-                            style: const TextStyle(
-                              color: nightText,
-                              fontSize: 17,
-                              fontWeight: FontWeight.w700,
-                            ),
+                            style: FlowType.title.copyWith(fontSize: 17),
                           ),
                         ),
                         Tag(
@@ -2426,11 +2766,7 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                       ],
                     ),
                     const SizedBox(height: 12),
-                    LinearProgressIndicator(
-                      value: list.isEmpty ? 0 : hits / list.length,
-                      minHeight: 6,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
+                    FlowMeter(value: list.isEmpty ? 0 : hits / list.length),
                     const SizedBox(height: AppSpace.lg),
                     ...List.generate(7, (i) {
                       final subset = list
@@ -2459,24 +2795,69 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
                           .whereType<ConceptSkillPerformance>()
                           .where((p) => p.retention == RetentionState.confirmed)
                           .length;
-                      return Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 6),
-                        child: Wrap(
-                          spacing: 12,
-                          runSpacing: 4,
-                          children: [
-                            Text(
-                              '$i. ${levelNames[i]}',
-                              style: const TextStyle(color: nightText),
-                            ),
-                            Text(
-                              subset.isEmpty
-                                  ? 'Sin intentos'
-                                  : '${subset.where((a) => a.correct).length}/${subset.length} aciertos · ${median == null ? '—' : '${median.toStringAsFixed(1)} s'}${mastered > 0 ? ' · $mastered automatizados' : ''}',
-                            ),
-                            if (retained > 0)
-                              Text('· $retained con retención confirmada'),
-                          ],
+                      final tried = subset.isNotEmpty;
+                      return Semantics(
+                        container: true,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 7),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: 34,
+                                child: Text(
+                                  'N$i',
+                                  style: FlowType.caption.copyWith(
+                                    fontWeight: FontWeight.w800,
+                                    color: tried
+                                        ? FlowColors.lilac
+                                        : FlowColors.slate,
+                                    height: 1.55,
+                                  ),
+                                ),
+                              ),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      levelNames[i],
+                                      style: TextStyle(
+                                        fontFamily: 'Elemental',
+                                        fontSize: 14,
+                                        height: 1.35,
+                                        color: tried
+                                            ? FlowColors.white
+                                            : FlowColors.mist,
+                                      ),
+                                    ),
+                                    if (tried)
+                                      Text(
+                                        [
+                                          median == null
+                                              ? 'sin tiempo'
+                                              : 'mediana ${median.toStringAsFixed(1)} s',
+                                          if (mastered > 0)
+                                            '$mastered automatizados',
+                                          if (retained > 0)
+                                            '$retained con retención confirmada',
+                                        ].join(' · '),
+                                        style: FlowType.caption,
+                                      ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(width: FlowSpace.md),
+                              Text(
+                                tried
+                                    ? '${subset.where((a) => a.correct).length}/${subset.length}'
+                                    : 'Sin intentos',
+                                style: tried
+                                    ? FlowType.figure.copyWith(fontSize: 15)
+                                    : FlowType.caption.copyWith(height: 1.55),
+                              ),
+                            ],
+                          ),
                         ),
                       );
                     }),
@@ -2684,7 +3065,6 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
     child: Scaffold(
       appBar: AppBar(
         title: const Text('Informes de aprendizaje'),
-        backgroundColor: nightCanvas,
         foregroundColor: nightText,
       ),
       body: FutureBuilder<Map<String, dynamic>>(
@@ -2704,66 +3084,127 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
           final reports = (state['reports'] as List).cast<Map>();
           final periods = (state['periods'] as List).cast<Map>();
           final active = state['accumulativeActive'] == true;
+          final towardNext = (state['completedTowardNext'] as num? ?? 0)
+              .toInt()
+              .clamp(0, 10);
           return ListView(
-            padding: const EdgeInsets.all(AppSpace.lg),
+            padding: const EdgeInsets.fromLTRB(
+              FlowSpace.lg,
+              FlowSpace.sm,
+              FlowSpace.lg,
+              FlowSpace.xxl,
+            ),
             children: [
-              Panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Práctica → Clínica',
-                      style: TextStyle(
-                        color: accentViolet,
-                        fontWeight: FontWeight.w800,
+              FlowReveal(
+                child: FlowSurface(
+                  level: FlowLevel.hero,
+                  glow: FlowColors.violet,
+                  padding: const EdgeInsets.all(FlowSpace.xl),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const FlowEyebrow('Práctica · Clínica'),
+                      const SizedBox(height: FlowSpace.md),
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          FlowFigure(
+                            value: '$towardNext',
+                            label: 'de 10 sesiones',
+                            size: 44,
+                          ),
+                          const SizedBox(width: FlowSpace.lg),
+                          const Expanded(
+                            child: Padding(
+                              padding: EdgeInsets.only(bottom: 4),
+                              child: Text(
+                                'Cada diez sesiones clínicas completas se genera un informe nuevo.',
+                                style: FlowType.caption,
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      '${state['completedTowardNext']} de 10 sesiones clínicas completas para el próximo informe.',
-                    ),
-                    if (_alertsEnabled case final enabled?)
-                      SwitchListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: const Text(
-                          'Avisarme cuando esté listo el informe',
+                      const SizedBox(height: FlowSpace.lg),
+                      FlowMeter(
+                        value: towardNext / 10,
+                        semanticsLabel:
+                            '$towardNext de 10 sesiones para el próximo informe',
+                      ),
+                      if (_alertsEnabled case final enabled?) ...[
+                        const SizedBox(height: FlowSpace.md),
+                        SwitchListTile(
+                          contentPadding: EdgeInsets.zero,
+                          title: const Text(
+                            'Avisarme cuando esté listo el informe',
+                            style: TextStyle(fontSize: 14),
+                          ),
+                          value: enabled,
+                          onChanged: _changingAlerts ? null : _setAlerts,
                         ),
-                        value: enabled,
-                        onChanged: _changingAlerts ? null : _setAlerts,
-                      ),
-                    const SizedBox(height: 10),
-                    Text(
-                      active
-                          ? 'Modo acumulativo activo. Los informes nuevos se guardarán en el período abierto.'
-                          : 'Se conservan los dos informes más recientes.',
-                    ),
-                    const SizedBox(height: 8),
-                    FilledButton.tonal(
-                      onPressed: _busy ? null : () => _togglePeriod(active),
-                      child: Text(
-                        active
-                            ? 'Detener informe acumulativo'
-                            : 'Iniciar informe acumulativo',
-                      ),
-                    ),
-                  ],
+                      ],
+                    ],
+                  ),
                 ),
               ),
-              const SizedBox(height: AppSpace.lg),
-              Text(
-                'Últimos informes',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
-              if (reports.isEmpty)
-                const Panel(
-                  child: Text(
-                    'Aún no hay diez sesiones clínicas completas. El contador se inicia con las sesiones guardadas que contienen intentos.',
+              const SizedBox(height: FlowSpace.md),
+              FlowReveal(
+                index: 1,
+                child: FlowSurface(
+                  level: FlowLevel.sunken,
+                  padding: const EdgeInsets.all(FlowSpace.lg),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Icon(
+                            active
+                                ? Icons.all_inclusive_rounded
+                                : Icons.history_rounded,
+                            size: 18,
+                            color: active ? FlowColors.lilac : FlowColors.mist,
+                          ),
+                          const SizedBox(width: FlowSpace.sm),
+                          Expanded(
+                            child: Text(
+                              active
+                                  ? 'Modo acumulativo activo. Los informes nuevos se guardarán en el período abierto.'
+                                  : 'Se conservan los dos informes más recientes.',
+                              style: FlowType.caption,
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: FlowSpace.md),
+                      SizedBox(
+                        width: double.infinity,
+                        child: OutlinedButton(
+                          onPressed: _busy ? null : () => _togglePeriod(active),
+                          child: Text(
+                            active
+                                ? 'Detener informe acumulativo'
+                                : 'Iniciar informe acumulativo',
+                          ),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+              ),
+              const SizedBox(height: FlowSpace.xl),
+              const Text('Últimos informes', style: FlowType.title),
+              const SizedBox(height: FlowSpace.md),
+              if (reports.isEmpty)
+                const _QuietNote(
+                  icon: Icons.insights_rounded,
+                  text:
+                      'Aún no hay diez sesiones clínicas completas. El contador se inicia con las sesiones guardadas que contienen intentos.',
                 )
               else
                 for (final entry in reports) ...[
                   _reportCard(Map<String, dynamic>.from(entry)),
+                  const SizedBox(height: FlowSpace.sm),
                   if (defaultTargetPlatform == TargetPlatform.android) ...[
                     Wrap(
                       spacing: 8,
@@ -2786,37 +3227,45 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
                     ),
                     const Text(
                       'Comparte los archivos JSON y Markdown o guárdalos para adjuntarlos en Análisis de aprendizaje.',
-                      style: TextStyle(fontSize: 12, color: nightMuted),
+                      style: FlowType.caption,
                     ),
                   ],
                   _exportButtons(
                     (format) =>
                         _exportReport(Map<String, dynamic>.from(entry), format),
                   ),
+                  const SizedBox(height: FlowSpace.lg),
                 ],
-              const SizedBox(height: AppSpace.lg),
-              Text(
-                'Períodos acumulativos',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 8),
+              const SizedBox(height: FlowSpace.xl),
+              const Text('Períodos acumulativos', style: FlowType.title),
+              const SizedBox(height: FlowSpace.md),
               if (periods.isEmpty)
-                const Panel(
-                  child: Text('Todavía no has guardado períodos acumulativos.'),
+                const _QuietNote(
+                  icon: Icons.all_inclusive_rounded,
+                  text: 'Todavía no has guardado períodos acumulativos.',
                 ),
               for (final period in periods) ...[
                 Panel(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(
-                        period['ended'] == true
-                            ? 'Período cerrado'
-                            : 'Período en curso',
-                        style: const TextStyle(fontWeight: FontWeight.w800),
-                      ),
-                      Text(
-                        '${(period['reportIds'] as List? ?? const []).length} informes',
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              period['ended'] == true
+                                  ? 'Período cerrado'
+                                  : 'Período en curso',
+                              style: FlowType.title.copyWith(fontSize: 16),
+                            ),
+                          ),
+                          FlowChip(
+                            '${(period['reportIds'] as List? ?? const []).length} informes',
+                            color: period['ended'] == true
+                                ? FlowColors.mist
+                                : FlowColors.lilac,
+                          ),
+                        ],
                       ),
                       const SizedBox(height: 4),
                       _exportButtons(
@@ -2855,6 +3304,14 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
     ),
   );
 
+  // Stored as ISO timestamps; people read dd/mm/aaaa.
+  String _day(Object? iso) {
+    final date = DateTime.tryParse('$iso')?.toLocal();
+    if (date == null) return '$iso';
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(date.day)}/${two(date.month)}/${date.year}';
+  }
+
   Widget _reportCard(Map<String, dynamic> report) {
     final metrics = Map<String, dynamic>.from(report['metrics'] as Map);
     final categories = report['byAnalysisCategory'] as Map? ?? const {};
@@ -2862,22 +3319,60 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${metrics['attempts']} intentos · ${metrics['accuracyPercent']}% de aciertos',
-            style: const TextStyle(fontWeight: FontWeight.w800),
+          FlowFigureGroup(
+            children: [
+              FlowFigure(
+                value: '${metrics['accuracyPercent']}%',
+                label: 'aciertos',
+                size: 32,
+                color: FlowColors.success,
+              ),
+              FlowFigure(
+                value: '${metrics['attempts']}',
+                label: 'intentos',
+                size: 32,
+              ),
+              FlowFigure(
+                value: '${metrics['uniqueQuestions']}',
+                label: 'preguntas únicas',
+                size: 32,
+              ),
+            ],
           ),
-          Text(
-            '${metrics['correct']} correctas · ${metrics['incorrect']} incorrectas',
+          const SizedBox(height: FlowSpace.lg),
+          Wrap(
+            spacing: FlowSpace.sm,
+            runSpacing: FlowSpace.sm,
+            children: [
+              FlowChip(
+                '${metrics['correct']} correctas',
+                icon: Icons.check_rounded,
+                color: FlowColors.success,
+              ),
+              FlowChip(
+                '${metrics['incorrect']} incorrectas',
+                icon: Icons.close_rounded,
+                color: FlowColors.danger,
+              ),
+              FlowChip(
+                '${metrics['repeats']} repeticiones',
+                color: FlowColors.mist,
+              ),
+              FlowChip(
+                '${metrics['noRecall']} «No recuerdo»',
+                color: FlowColors.mist,
+              ),
+              FlowChip(
+                '${metrics['timeouts']} tiempos agotados',
+                icon: Icons.timer_off_outlined,
+                color: FlowColors.mist,
+              ),
+            ],
           ),
+          const SizedBox(height: FlowSpace.md),
           Text(
-            '${metrics['uniqueQuestions']} preguntas únicas · ${metrics['repeats']} repeticiones',
-          ),
-          Text(
-            '${metrics['noRecall']} «No recuerdo» · ${metrics['timeouts']} tiempos agotados',
-          ),
-          Text(
-            'Sesiones ${report['periodStart']} — ${report['periodEnd']}',
-            style: const TextStyle(fontSize: 12, color: nightMuted),
+            'Sesiones del ${_day(report['periodStart'])} al ${_day(report['periodEnd'])}',
+            style: FlowType.caption,
           ),
           if (categories.isNotEmpty)
             ExpansionTile(
@@ -2886,11 +3381,15 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
               children: [
                 for (final category in categories.entries)
                   ListTile(
+                    contentPadding: EdgeInsets.zero,
                     title: Text(category.key.toString()),
                     subtitle: Text(
                       '${category.value['correct']}/${category.value['attempts']} aciertos · '
-                      '${category.value['incorrect']} errores · '
+                      '${category.value['incorrect']} errores',
+                    ),
+                    trailing: Text(
                       '${category.value['accuracyPercent']}%',
+                      style: FlowType.figure.copyWith(fontSize: 18),
                     ),
                   ),
               ],
@@ -2899,6 +3398,26 @@ class _LearningReportsScreenState extends ConsumerState<LearningReportsScreen> {
       ),
     );
   }
+}
+
+/// A calm inline note for empty sections: icon and caption on a sunken well.
+class _QuietNote extends StatelessWidget {
+  const _QuietNote({required this.icon, required this.text});
+  final IconData icon;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => FlowSurface(
+    level: FlowLevel.sunken,
+    padding: const EdgeInsets.all(FlowSpace.lg),
+    child: Row(
+      children: [
+        Icon(icon, size: 20, color: FlowColors.slate),
+        const SizedBox(width: FlowSpace.md),
+        Expanded(child: Text(text, style: FlowType.caption)),
+      ],
+    ),
+  );
 }
 
 class PersonalScoresScreen extends ConsumerWidget {
@@ -2922,50 +3441,86 @@ class PersonalScoresScreen extends ConsumerWidget {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Mejores puntajes'),
-          backgroundColor: nightCanvas,
           foregroundColor: nightText,
         ),
         body: SafeArea(
           child: ListView(
-            padding: const EdgeInsets.all(AppSpace.lg),
+            padding: const EdgeInsets.fromLTRB(
+              FlowSpace.lg,
+              FlowSpace.sm,
+              FlowSpace.lg,
+              FlowSpace.xxl,
+            ),
             children: [
               const Text(
                 'Tus 10 mejores por nivel, modalidad y tamaño de sesión.',
+                style: FlowType.body,
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: FlowSpace.lg),
               if (records.isEmpty)
-                const Panel(
-                  child: Text(
-                    'Completa una sesión puntuable para crear tu primer récord.',
+                FlowReveal(
+                  child: FlowSurface(
+                    level: FlowLevel.hero,
+                    glow: FlowColors.amber,
+                    tint: Color.lerp(FlowColors.deep, FlowColors.amber, .06),
+                    padding: const EdgeInsets.all(FlowSpace.xl),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const _AccentGlyph(
+                          icon: Icons.emoji_events_outlined,
+                          accent: FlowColors.amber,
+                        ),
+                        const SizedBox(height: FlowSpace.lg),
+                        Text(
+                          'Tu primer récord te espera',
+                          style: FlowType.headline.copyWith(fontSize: 24),
+                        ),
+                        const SizedBox(height: FlowSpace.xs),
+                        const Text(
+                          'Completa una sesión puntuable y tu marca aparecerá en este podio.',
+                          style: FlowType.body,
+                        ),
+                        const SizedBox(height: FlowSpace.lg),
+                        ExcludeSemantics(
+                          child: Opacity(
+                            opacity: .38,
+                            child: Column(
+                              children: [
+                                for (var rank = 1; rank <= 3; rank++)
+                                  _ScoreRow(rank: rank, score: null, date: '—'),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-              for (final group in groups.entries) ...[
-                Text(
-                  _categoryLabel(group.value.first),
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-                const SizedBox(height: 8),
-                Panel(
+              for (final (index, group) in groups.entries.indexed) ...[
+                FlowReveal(
+                  index: index,
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      for (var i = 0; i < group.value.length; i++)
-                        ListTile(
-                          contentPadding: EdgeInsets.zero,
-                          leading: CircleAvatar(
-                            backgroundColor: nightElevated,
-                            foregroundColor: accentViolet,
-                            child: Text('${i + 1}'),
-                          ),
-                          title: Text(
-                            '${group.value[i].score} puntos',
-                            style: const TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                          subtitle: Text(_date(group.value[i].completedAt)),
+                      FlowEyebrow(_categoryLabel(group.value.first)),
+                      const SizedBox(height: FlowSpace.md),
+                      Panel(
+                        child: Column(
+                          children: [
+                            for (var i = 0; i < group.value.length; i++)
+                              _ScoreRow(
+                                rank: i + 1,
+                                score: group.value[i].score,
+                                date: _date(group.value[i].completedAt),
+                              ),
+                          ],
                         ),
+                      ),
                     ],
                   ),
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: FlowSpace.xl),
               ],
             ],
           ),
@@ -2977,6 +3532,101 @@ class PersonalScoresScreen extends ConsumerWidget {
   String _categoryLabel(PersonalScoreRecord r) {
     final mode = r.mode == 'zombie' ? '¡Zombiecitos!' : 'Práctica';
     return 'N${r.level} · $mode · ${r.questionLimit} preguntas';
+  }
+}
+
+/// One leaderboard row: the podium ranks get a metal, the rest a quiet well.
+class _ScoreRow extends StatelessWidget {
+  const _ScoreRow({
+    required this.rank,
+    required this.score,
+    required this.date,
+  });
+  final int rank;
+  final int? score;
+  final String date;
+
+  @override
+  Widget build(BuildContext context) {
+    final medal = switch (rank) {
+      1 => const [FlowColors.amber, FlowColors.peach],
+      2 => const [FlowColors.ice, FlowColors.lilac],
+      3 => const [FlowColors.peach, FlowColors.salmon],
+      _ => null,
+    };
+    final lead = rank == 1;
+    return Semantics(
+      label: 'Puesto $rank: ${score ?? 0} puntos, $date',
+      excludeSemantics: true,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: FlowSpace.sm),
+        child: Row(
+          children: [
+            SizedBox(
+              width: 40,
+              child: Center(
+                child: Container(
+                  width: lead ? 40 : 32,
+                  height: lead ? 40 : 32,
+                  alignment: Alignment.center,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: medal == null ? FlowColors.raised : null,
+                    gradient: medal == null
+                        ? null
+                        : LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: medal,
+                          ),
+                    boxShadow: lead
+                        ? [
+                            BoxShadow(
+                              color: FlowColors.amber.withValues(alpha: .3),
+                              blurRadius: 16,
+                              spreadRadius: -4,
+                            ),
+                          ]
+                        : null,
+                  ),
+                  child: Text(
+                    '$rank',
+                    style: TextStyle(
+                      fontFamily: 'Elemental',
+                      fontWeight: FontWeight.w900,
+                      fontSize: lead ? 16 : 13,
+                      color: medal == null ? FlowColors.mist : FlowColors.abyss,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(width: FlowSpace.lg),
+            Expanded(child: Text(date, style: FlowType.caption)),
+            Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(text: score == null ? '—' : flowNumber(score!)),
+                  const TextSpan(
+                    text: ' pts',
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: FlowColors.slate,
+                      letterSpacing: 0,
+                    ),
+                  ),
+                ],
+              ),
+              style: FlowType.figure.copyWith(
+                fontSize: lead ? 24 : 18,
+                color: lead ? FlowColors.amber : FlowColors.white,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }
 
@@ -3030,7 +3680,7 @@ class _LearningSettingsScreenState
       data: navigationTheme(),
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Configuración de aprendizaje'),
+          title: const Text('Ajustes'),
           actions: [
             IconButton(
               tooltip: 'Progreso detallado',
@@ -3040,12 +3690,8 @@ class _LearningSettingsScreenState
                   builder: (_) => Theme(
                     data: navigationTheme(),
                     child: Scaffold(
-                      backgroundColor: nightCanvas,
-                      appBar: AppBar(
-                        title: const Text('Progreso'),
-                        backgroundColor: nightCanvas,
-                        foregroundColor: nightText,
-                      ),
+                      // The screen opens with its own large title.
+                      appBar: AppBar(foregroundColor: nightText),
                       body: const ProgressScreen(),
                     ),
                   ),
@@ -3061,94 +3707,123 @@ class _LearningSettingsScreenState
         ),
         body: PageBody(
           children: [
-            FlowReadingSurface(
-              child: Column(
+            FlowReveal(
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Icon(Icons.tune_rounded, color: flowBlue),
-                  const SizedBox(height: AppSpace.sm),
-                  Text(
-                    'Repaso adaptativo',
-                    style: Theme.of(context).textTheme.titleLarge,
+                  Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(15),
+                      color: FlowColors.blue.withValues(alpha: .14),
+                      border: Border.all(
+                        color: FlowColors.blue.withValues(alpha: .3),
+                      ),
+                    ),
+                    child: const Icon(
+                      Icons.tune_rounded,
+                      color: FlowColors.ice,
+                    ),
                   ),
-                  const SizedBox(height: AppSpace.xs),
-                  const Text(
-                    'Ajusta los criterios de dominio y los intervalos de repaso. Los cambios se guardan en este dispositivo.',
-                    style: AppType.context,
+                  const SizedBox(width: FlowSpace.lg),
+                  const Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        FlowEyebrow('Repaso adaptativo'),
+                        SizedBox(height: FlowSpace.sm),
+                        Text(
+                          'Configuración de aprendizaje',
+                          style: FlowType.headline,
+                        ),
+                        SizedBox(height: FlowSpace.xs),
+                        Text(
+                          'Ajusta los criterios de dominio y los intervalos de repaso. Los cambios se guardan en este dispositivo.',
+                          style: FlowType.body,
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),
             ),
-            const SizedBox(height: AppSpace.lg),
-            _sectionTitle('Dominio y automatización'),
-            _choicePanel(
-              title: 'Precisión mínima para considerar “dominado”',
-              value: draft.masteryAccuracyCutoff,
-              choices: const [0.80, 0.85, 0.90, 0.95],
-              label: (value) => '${(value * 100).round()}%',
-              onChanged: (value) => setState(
-                () => draft = draft.copyWith(masteryAccuracyCutoff: value),
-              ),
-            ),
-            _choicePanel(
-              title: 'Precisión mínima para “automatizado”',
-              value: draft.automatedAccuracyCutoff,
-              choices: const [0.90, 0.95, 0.98],
-              label: (value) => '${(value * 100).round()}%',
-              onChanged: (value) => setState(
-                () => draft = draft.copyWith(automatedAccuracyCutoff: value),
-              ),
-            ),
-            _choicePanel(
-              title: 'Aciertos dentro del objetivo de tiempo',
-              value: draft.automatedWithinTarget,
-              choices: const [0.60, 0.80, 0.90],
-              label: (value) => '${(value * 100).round()}%',
-              onChanged: (value) => setState(
-                () => draft = draft.copyWith(automatedWithinTarget: value),
-              ),
-            ),
-            const SizedBox(height: 12),
-            _sectionTitle('Espaciamiento y evidencia'),
-            Panel(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  const Text(
-                    'Secuencia de revisión (días)',
-                    style: TextStyle(fontWeight: FontWeight.w700),
+            const SizedBox(height: FlowSpace.xl),
+            FlowReveal(
+              index: 1,
+              child: _group('Dominio y automatización', [
+                _setting(
+                  title: 'Precisión mínima para considerar “dominado”',
+                  child: _percentChoice(
+                    draft.masteryAccuracyCutoff,
+                    const [0.80, 0.85, 0.90, 0.95],
+                    (value) =>
+                        draft = draft.copyWith(masteryAccuracyCutoff: value),
                   ),
-                  const SizedBox(height: 4),
-                  Text(spacingLabel, style: const TextStyle(color: nightMuted)),
-                  const SizedBox(height: AppSpace.sm),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      _spacingChoice(const [1, 3, 7, 14, 30]),
-                      _spacingChoice(const [1, 2, 4, 7, 14]),
-                      _spacingChoice(const [1, 3, 10, 21, 45]),
+                ),
+                _setting(
+                  title: 'Precisión mínima para “automatizado”',
+                  child: _percentChoice(
+                    draft.automatedAccuracyCutoff,
+                    const [0.90, 0.95, 0.98],
+                    (value) =>
+                        draft = draft.copyWith(automatedAccuracyCutoff: value),
+                  ),
+                ),
+                _setting(
+                  title: 'Aciertos dentro del objetivo de tiempo',
+                  child: _percentChoice(
+                    draft.automatedWithinTarget,
+                    const [0.60, 0.80, 0.90],
+                    (value) =>
+                        draft = draft.copyWith(automatedWithinTarget: value),
+                  ),
+                ),
+              ]),
+            ),
+            const SizedBox(height: FlowSpace.lg),
+            FlowReveal(
+              index: 2,
+              child: _group('Espaciamiento y evidencia', [
+                _setting(
+                  title: 'Secuencia de revisión (días)',
+                  detail: spacingLabel,
+                  child: FlowSegmented<String>(
+                    options: const [
+                      '1,3,7,14,30',
+                      '1,2,4,7,14',
+                      '1,3,10,21,45',
                     ],
+                    selected: draft.spacingDays.join(','),
+                    minSegment: 96,
+                    // Tight: the spaced sequence is in the detail line above.
+                    label: (value) => value.split(',').join('·'),
+                    onChanged: (value) => setState(
+                      () => draft = draft.copyWith(
+                        spacingDays: value.split(',').map(int.parse).toList(),
+                      ),
+                    ),
                   ),
-                ],
-              ),
+                ),
+                _setting(
+                  title: 'Días mínimos para confirmar retención',
+                  child: FlowSegmented<int>(
+                    options: const [3, 7, 14],
+                    selected: draft.retentionGapDays,
+                    label: (value) => '$value días',
+                    onChanged: (value) => setState(
+                      () => draft = draft.copyWith(retentionGapDays: value),
+                    ),
+                  ),
+                ),
+              ]),
             ),
-            const SizedBox(height: 12),
-            _choicePanel(
-              title: 'Días mínimos para confirmar retención',
-              value: draft.retentionGapDays.toDouble(),
-              choices: const [3, 7, 14],
-              label: (value) => '${value.round()} días',
-              onChanged: (value) => setState(
-                () => draft = draft.copyWith(retentionGapDays: value.round()),
-              ),
-            ),
-            const SizedBox(height: 8),
+            const SizedBox(height: FlowSpace.md),
             Text(
               'Política ${draft.version} · las sesiones nuevas guardarán esta versión. Las sesiones ya iniciadas conservan su configuración original.',
-              style: const TextStyle(fontSize: 12, color: nightMuted),
+              style: FlowType.caption,
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: FlowSpace.xl),
             FilledButton.icon(
               onPressed: saving ? null : _save,
               icon: saving
@@ -3157,66 +3832,113 @@ class _LearningSettingsScreenState
                       height: 18,
                       child: CircularProgressIndicator(strokeWidth: 2),
                     )
-                  : const Icon(Icons.save_outlined),
+                  : const Icon(Icons.check_rounded),
               label: Text(saving ? 'Guardando…' : 'Guardar configuración'),
             ),
+            // Sounds are an Android SoundPool; elsewhere the switch would do nothing.
+            if (defaultTargetPlatform == TargetPlatform.android) ...[
+              const SizedBox(height: FlowSpace.xxl),
+              _group('Sonido', [
+                SwitchListTile(
+                  key: const Key('ui-sounds-switch'),
+                  contentPadding: const EdgeInsets.symmetric(
+                    vertical: FlowSpace.sm,
+                  ),
+                  title: const Text(
+                    'Sonidos de la interfaz',
+                    style: TextStyle(
+                      color: FlowColors.white,
+                      fontWeight: FontWeight.w700,
+                      fontSize: 15,
+                    ),
+                  ),
+                  subtitle: const Text(
+                    'Toques suaves al elegir y al responder. Callan en modo silencio o vibración.',
+                    style: FlowType.caption,
+                  ),
+                  value: FlowSounds.enabled,
+                  onChanged: (on) {
+                    setState(() => FlowSounds.enabled = on);
+                    if (on) FlowSounds.play(FlowSound.select);
+                    final repository = ref.read(studyProvider).repository;
+                    if (repository is AppDatabase) {
+                      unawaited(
+                        repository.writeConfig('ui_sounds', on ? 'on' : 'off'),
+                      );
+                    }
+                  },
+                ),
+              ]),
+            ],
           ],
         ),
       ),
     );
   }
 
-  Widget _sectionTitle(String title) => Padding(
-    padding: const EdgeInsets.only(bottom: 10),
-    child: Text(
-      title,
-      style: const TextStyle(
-        color: nightText,
-        fontSize: 21,
-        fontWeight: FontWeight.w700,
+  Widget _group(String title, List<Widget> settings) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Padding(
+        padding: const EdgeInsets.only(
+          left: FlowSpace.xs,
+          bottom: FlowSpace.md,
+        ),
+        child: FlowEyebrow(title),
       ),
-    ),
-  );
-
-  Widget _choicePanel({
-    required String title,
-    required double value,
-    required List<num> choices,
-    required String Function(double) label,
-    required ValueChanged<double> onChanged,
-  }) => Padding(
-    padding: const EdgeInsets.only(bottom: 12),
-    child: Panel(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-          const SizedBox(height: AppSpace.sm),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final choice in choices)
-                ChoiceChip(
-                  label: Text(
-                    label(choice.toDouble()),
-                    style: const TextStyle(fontFamily: 'Elemental'),
-                  ),
-                  selected: (choice.toDouble() - value).abs() < .001,
-                  onSelected: (_) => onChanged(choice.toDouble()),
-                ),
+      Panel(
+        padding: const EdgeInsets.symmetric(horizontal: FlowSpace.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, setting) in settings.indexed) ...[
+              if (i > 0) const Divider(height: 1),
+              setting,
             ],
-          ),
-        ],
+          ],
+        ),
       ),
+    ],
+  );
+
+  Widget _setting({
+    required String title,
+    String? detail,
+    required Widget child,
+  }) => Padding(
+    padding: const EdgeInsets.symmetric(vertical: FlowSpace.lg),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(
+          title,
+          style: const TextStyle(
+            color: FlowColors.white,
+            fontWeight: FontWeight.w700,
+            fontSize: 15,
+          ),
+        ),
+        if (detail != null) ...[
+          const SizedBox(height: FlowSpace.xxs),
+          Text(detail, style: FlowType.caption),
+        ],
+        const SizedBox(height: FlowSpace.md),
+        child,
+      ],
     ),
   );
 
-  Widget _spacingChoice(List<int> values) => ChoiceChip(
-    label: Text(values.join(' · ')),
-    selected: draft.spacingDays.join(',') == values.join(','),
-    onSelected: (_) =>
-        setState(() => draft = draft.copyWith(spacingDays: values)),
+  Widget _percentChoice(
+    double value,
+    List<double> choices,
+    void Function(double) apply,
+  ) => FlowSegmented<double>(
+    options: choices,
+    selected: choices
+        .where((choice) => (choice - value).abs() < .001)
+        .firstOrNull,
+    label: (choice) => '${(choice * 100).round()}%',
+    onChanged: (choice) => setState(() => apply(choice)),
   );
 }
 
@@ -3237,102 +3959,185 @@ class _ReviewFlagsScreenState extends ConsumerState<ReviewFlagsScreen> {
         appBar: AppBar(title: const Text('Pendientes de revisión médica')),
         body: PageBody(
           children: [
-            const Text(
-              'Las preguntas con reportes pendientes se ocultan de la práctica. Las correcciones de contenido en Clínica pueden reactivarlas automáticamente. También puedes marcar un reporte como resuelto.',
+            const _QuietNote(
+              icon: Icons.visibility_off_outlined,
+              text:
+                  'Las preguntas con reportes pendientes se ocultan de la práctica. Las correcciones de contenido en Clínica pueden reactivarlas automáticamente. También puedes marcar un reporte como resuelto.',
             ),
-            const SizedBox(height: AppSpace.lg),
-            Wrap(
-              spacing: 8,
-              children: [
-                ChoiceChip(
-                  label: const Text('Pendientes'),
-                  selected: filter == 'pending',
-                  onSelected: (_) => setState(() => filter = 'pending'),
-                ),
-                ChoiceChip(
-                  label: const Text('Resueltas'),
-                  selected: filter == 'resolved',
-                  onSelected: (_) => setState(() => filter = 'resolved'),
-                ),
-                ChoiceChip(
-                  label: const Text('Todas'),
-                  selected: filter == 'all',
-                  onSelected: (_) => setState(() => filter = 'all'),
-                ),
-              ],
+            const SizedBox(height: FlowSpace.lg),
+            FlowSegmented<String>(
+              options: const ['pending', 'resolved', 'all'],
+              selected: filter,
+              label: (value) {
+                final count = value == 'all'
+                    ? c.flags.length
+                    : c.flags.where((flag) => flag.status == value).length;
+                final name = switch (value) {
+                  'pending' => 'Pendientes',
+                  'resolved' => 'Resueltas',
+                  _ => 'Todas',
+                };
+                return '$name · $count';
+              },
+              minSegment: 96,
+              onChanged: (value) => setState(() => filter = value),
             ),
-            const SizedBox(height: AppSpace.lg),
+            const SizedBox(height: FlowSpace.lg),
             if (flags.isEmpty)
-              const Panel(child: Text('No hay observaciones en este filtro.'))
+              const _QuietNote(
+                icon: Icons.task_alt_rounded,
+                text: 'No hay observaciones en este filtro.',
+              )
             else
-              ...flags.map(
-                (flag) => Padding(
-                  padding: const EdgeInsets.only(bottom: 12),
-                  child: Panel(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const Icon(Icons.flag_outlined, color: nightText),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _reasonLabel(flag.reason),
-                                style: Theme.of(context).textTheme.titleMedium,
-                              ),
-                            ),
-                            Tag('N${flag.level}', color: nightMuted),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          flag.prompt,
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
-                        const SizedBox(height: 4),
-                        SelectableText(
-                          'Código: ${c.bank.questionCode(flag.taskId)}',
-                          style: const TextStyle(
-                            color: nightMuted,
-                            fontSize: 11,
-                            fontFamily: 'monospace',
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        Text('Respuesta considerada: ${flag.consideredAnswer}'),
-                        if (flag.userAnswer != null)
-                          Text('Respuesta del usuario: ${flag.userAnswer}'),
-                        if (flag.note?.trim().isNotEmpty == true) ...[
-                          const SizedBox(height: AppSpace.xs),
-                          Text('Nota: ${flag.note}'),
-                        ],
-                        const SizedBox(height: AppSpace.lg),
-                        OutlinedButton.icon(
-                          onPressed: () async {
-                            await c.updateReviewFlagStatus(
-                              flag,
-                              flag.status == 'pending' ? 'resolved' : 'pending',
-                            );
-                          },
-                          icon: Icon(
-                            flag.status == 'pending'
-                                ? Icons.check_rounded
-                                : Icons.undo_rounded,
-                          ),
-                          label: Text(
-                            flag.status == 'pending'
-                                ? 'Marcar como resuelta'
-                                : 'Volver a pendientes',
-                          ),
-                        ),
-                      ],
+              for (final (index, flag) in flags.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: FlowSpace.md),
+                  child: FlowReveal(
+                    index: index.clamp(0, 6),
+                    child: _FlagCard(
+                      reason: _reasonLabel(flag.reason),
+                      level: flag.level,
+                      prompt: flag.prompt,
+                      code: c.bank.questionCode(flag.taskId),
+                      considered: flag.consideredAnswer,
+                      userAnswer: flag.userAnswer,
+                      note: flag.note,
+                      pending: flag.status == 'pending',
+                      onToggle: () => c.updateReviewFlagStatus(
+                        flag,
+                        flag.status == 'pending' ? 'resolved' : 'pending',
+                      ),
                     ),
                   ),
                 ),
-              ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _FlagCard extends StatelessWidget {
+  const _FlagCard({
+    required this.reason,
+    required this.level,
+    required this.prompt,
+    required this.code,
+    required this.considered,
+    required this.userAnswer,
+    required this.note,
+    required this.pending,
+    required this.onToggle,
+  });
+  final String reason, prompt, code, considered;
+  final String? userAnswer, note;
+  final int level;
+  final bool pending;
+  final Future<void> Function() onToggle;
+
+  @override
+  Widget build(BuildContext context) {
+    final tone = pending ? FlowColors.amber : FlowColors.success;
+    Widget answer(String label, String value, Color color) => Padding(
+      padding: const EdgeInsets.only(top: FlowSpace.sm),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          FlowEyebrow(label, color: color),
+          const SizedBox(height: 2),
+          Text(value, style: FlowType.body.copyWith(color: FlowColors.white)),
+        ],
+      ),
+    );
+    return Panel(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: 32,
+                height: 32,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: tone.withValues(alpha: .14),
+                  border: Border.all(color: tone.withValues(alpha: .45)),
+                ),
+                child: Icon(
+                  pending ? Icons.flag_rounded : Icons.check_rounded,
+                  size: 16,
+                  color: tone,
+                ),
+              ),
+              const SizedBox(width: FlowSpace.md),
+              Expanded(
+                child: Text(
+                  reason,
+                  style: FlowType.title.copyWith(fontSize: 16),
+                ),
+              ),
+              Tag('N$level', color: FlowColors.mist),
+            ],
+          ),
+          const SizedBox(height: FlowSpace.lg),
+          Text(
+            prompt,
+            style: const TextStyle(
+              fontFamily: 'Elemental',
+              fontSize: 15,
+              height: 1.35,
+              fontWeight: FontWeight.w700,
+              color: FlowColors.white,
+            ),
+          ),
+          const SizedBox(height: FlowSpace.md),
+          FlowSurface(
+            level: FlowLevel.sunken,
+            padding: const EdgeInsets.fromLTRB(
+              FlowSpace.lg,
+              FlowSpace.sm,
+              FlowSpace.lg,
+              FlowSpace.md,
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                answer('Respuesta considerada', considered, FlowColors.success),
+                if (userAnswer != null)
+                  answer(
+                    'Respuesta del usuario',
+                    userAnswer!,
+                    FlowColors.lilac,
+                  ),
+                if (note?.trim().isNotEmpty == true)
+                  answer('Nota', note!, FlowColors.mist),
+              ],
+            ),
+          ),
+          const SizedBox(height: FlowSpace.xs),
+          SelectableText(
+            'Código: $code',
+            style: const TextStyle(
+              color: FlowColors.slate,
+              fontSize: 11,
+              fontFamily: 'monospace',
+            ),
+          ),
+          const SizedBox(height: FlowSpace.xs),
+          Align(
+            alignment: Alignment.centerRight,
+            child: OutlinedButton.icon(
+              onPressed: onToggle,
+              icon: Icon(
+                pending ? Icons.check_rounded : Icons.undo_rounded,
+                size: 18,
+              ),
+              label: Text(
+                pending ? 'Marcar como resuelta' : 'Volver a pendientes',
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
